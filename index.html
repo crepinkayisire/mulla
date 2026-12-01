@@ -686,6 +686,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">{{acctView.name}}</span>
   </div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <sc-if value="{{acctNotLoan}}" hint-placeholder-val="{{ true }}">
     <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 0 4px;">
       <div style="padding: 14px; border-radius: 22px; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 6px 20px rgba(15, 27, 45, 0.08);">
         <svg width="200" height="200" viewBox="{{acctView.qrBox}}" role="img" aria-label="QR code for {{acctView.name}}" shape-rendering="crispEdges"><rect x="0" y="0" width="100%" height="100%" fill="#FFFFFF"></rect><path d="{{acctView.qr}}" fill="#0F1B2D"></path></svg>
@@ -693,6 +694,28 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <span style="font-size: 15px; color: #6B7280;">Scan to pay Aline Ingabire</span>
       <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: 0.5px;">{{acctView.numberText}}</span>
     </div>
+    </sc-if>
+    <sc-if value="{{acctIsLoan}}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
+        <sc-for list="{{loanTiles}}" as="lt" hint-placeholder-count="3">
+          <div style="border-radius: 14px; padding: 10px 12px; background: {{lt.bg}}; display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-size: 13px; color: #586474;">{{lt.label}}</span>
+            <span style="font-weight: 700; font-size: 15px; color: {{lt.color}};">{{lt.value}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Repayment schedule</span>
+      <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 14px;">
+        <sc-for list="{{loanSched}}" as="p" hint-placeholder-count="2">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: {{p.divider}};">
+            <span style="width: 28px; height: 28px; border-radius: 14px; background: #E1EEFA; color: #0F4C81; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{p.n}}</span>
+            <span style="display: flex; flex-direction: column; gap: 2px; flex: 1;"><span style="font-size: 15px; font-weight: 600;">{{p.amount}}</span><span style="font-size: 13px; color: #6B7280;">{{p.date}}</span></span>
+            <span style="padding: 4px 10px; border-radius: 10px; font-size: 13px; font-weight: 700; background: {{p.pillBg}}; color: {{p.pillFg}};">{{p.status}}</span>
+          </div>
+        </sc-for>
+        <sc-if value="{{loanNoSched}}" hint-placeholder-val="{{ false }}"><div style="padding: 16px 0; font-size: 15px; color: #6B7280;">No active loan. Your schedule will show here after you borrow.</div></sc-if>
+      </div>
+    </sc-if>
     <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 18px;">
       <sc-for list="{{acctRows}}" as="r" hint-placeholder-count="5">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: {{r.divider}};">
@@ -704,10 +727,15 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     <sc-if value="{{acctMsgShow}}" hint-placeholder-val="{{ false }}"><span style="align-self: center; font-size: 15px; font-weight: 600; color: {{brand}};">{{acctMsg}}</span></sc-if>
   </div>
   <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 10px;">
+    <sc-if value="{{acctNotLoan}}" hint-placeholder-val="{{ true }}">
     <div style="display: flex; gap: 10px;">
       <button onClick="{{copyAcct}}" style="flex: 1; height: 54px; border: 1.5px solid #C9D2DE; border-radius: 16px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 16px; cursor: pointer;">Copy number</button>
       <button onClick="{{shareAcct}}" style="flex: 1; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 8 5-5 5 5"></path><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg>Share details</button>
     </div>
+    </sc-if>
+    <sc-if value="{{acctIsLoan}}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{acctLoanAction}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer;">{{acctLoanActionLabel}}</button>
+    </sc-if>
   </div>
 </div>
 </sc-if>
@@ -854,13 +882,14 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
   </div>
 </div>
 </sc-if>
-<sc-if value="{{isGroups}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{isGroupsList}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
   <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
     <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
     <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">My groups</span>
   </div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <button onClick="{{openGroupNew}}" style="flex-shrink: 0; height: 52px; border-radius: 16px; border: 1.5px dashed #9AA6B5; background: transparent; color: {{brand}}; font-weight: 700; font-size: 16px; cursor: pointer;">+ Create a group</button>
     <sc-for list="{{groupCards}}" as="g" hint-placeholder-count="3">
       <div style="border: 1px solid #E5E7EB; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
         <button onClick="{{g.open}}" style="text-align: left; border: 0; background: transparent; padding: 0; display: flex; align-items: center; gap: 12px; cursor: pointer; color: #0F1B2D; font-family: inherit;">
@@ -1079,6 +1108,202 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 </div>
 </sc-if>
 
+<sc-if value="{{isSvc}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">{{svc.name}}</span>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <sc-if value="{{svc.multi}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Provider</span>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+          <sc-for list="{{svcProviders}}" as="pv" hint-placeholder-count="4">
+            <button onClick="{{pv.pick}}" aria-pressed="{{pv.pressed}}" style="display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 16px; border: {{pv.border}}; background: {{pv.bg}}; cursor: pointer; color: #0F1B2D; font-family: inherit; text-align: left;">
+              <sc-if value="{{pv.logo}}"><img src="{{pv.logo}}" alt="" style="width: 40px; height: 40px; border-radius: 11px; object-fit: cover; border: 1px solid #E5E7EB; box-sizing: border-box; flex-shrink: 0;"></sc-if><sc-if value="{{pv.noLogo}}"><span style="width: 40px; height: 40px; border-radius: 11px; background: #E1EEFA; color: #0F4C81; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><sc-if value="{{pv.i_phone}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg></sc-if><sc-if value="{{pv.i_wifi}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0"></path><path d="M5 12a10 10 0 0 1 14 0"></path><path d="M8.5 15.5a5 5 0 0 1 7 0"></path><circle cx="12" cy="19" r="1"></circle></svg></sc-if><sc-if value="{{pv.i_bolt}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></sc-if><sc-if value="{{pv.i_drop}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5z"></path></svg></sc-if><sc-if value="{{pv.i_tax}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="m9 14 6-6"></path><circle cx="9.5" cy="8.5" r="1"></circle><circle cx="14.5" cy="13.5" r="1"></circle></svg></sc-if><sc-if value="{{pv.i_gov}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M12 3 3 8h18z"></path><path d="M6 10v8M10 10v8M14 10v8M18 10v8"></path></svg></sc-if><sc-if value="{{pv.i_tv}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2"></rect><path d="M8 21h8"></path><path d="m9 2 3 3 3-3"></path></svg></sc-if><sc-if value="{{pv.i_play}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"></rect><path d="m10 9 5 3-5 3z"></path></svg></sc-if><sc-if value="{{pv.i_music}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg></sc-if><sc-if value="{{pv.i_game}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5"></rect><path d="M7 11v3M5.5 12.5h3"></path><circle cx="15.5" cy="11.5" r="1"></circle><circle cx="17.5" cy="13.5" r="1"></circle></svg></sc-if><sc-if value="{{pv.i_ticket}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"></path><path d="M14 7v10"></path></svg></sc-if><sc-if value="{{pv.i_shield}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg></sc-if><sc-if value="{{pv.i_gift}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M5 12v9h14v-9"></path><path d="M12 8v13"></path><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"></path></svg></sc-if></span></sc-if>
+              <span style="font-weight: 600; font-size: 15px; min-width: 0;">{{pv.name}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{svc.single}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid #E5E7EB; background: #F7F9FC;">
+        <sc-if value="{{svcProv.logo}}"><img src="{{svcProv.logo}}" alt="" style="width: 44px; height: 44px; border-radius: 12px; object-fit: cover; border: 1px solid #E5E7EB; box-sizing: border-box; flex-shrink: 0;"></sc-if><sc-if value="{{svcProv.noLogo}}"><span style="width: 44px; height: 44px; border-radius: 12px; background: #E1EEFA; color: #0F4C81; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><sc-if value="{{svcProv.i_phone}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg></sc-if><sc-if value="{{svcProv.i_wifi}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0"></path><path d="M5 12a10 10 0 0 1 14 0"></path><path d="M8.5 15.5a5 5 0 0 1 7 0"></path><circle cx="12" cy="19" r="1"></circle></svg></sc-if><sc-if value="{{svcProv.i_bolt}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></sc-if><sc-if value="{{svcProv.i_drop}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5z"></path></svg></sc-if><sc-if value="{{svcProv.i_tax}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="m9 14 6-6"></path><circle cx="9.5" cy="8.5" r="1"></circle><circle cx="14.5" cy="13.5" r="1"></circle></svg></sc-if><sc-if value="{{svcProv.i_gov}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M12 3 3 8h18z"></path><path d="M6 10v8M10 10v8M14 10v8M18 10v8"></path></svg></sc-if><sc-if value="{{svcProv.i_tv}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2"></rect><path d="M8 21h8"></path><path d="m9 2 3 3 3-3"></path></svg></sc-if><sc-if value="{{svcProv.i_play}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"></rect><path d="m10 9 5 3-5 3z"></path></svg></sc-if><sc-if value="{{svcProv.i_music}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg></sc-if><sc-if value="{{svcProv.i_game}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5"></rect><path d="M7 11v3M5.5 12.5h3"></path><circle cx="15.5" cy="11.5" r="1"></circle><circle cx="17.5" cy="13.5" r="1"></circle></svg></sc-if><sc-if value="{{svcProv.i_ticket}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"></path><path d="M14 7v10"></path></svg></sc-if><sc-if value="{{svcProv.i_shield}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg></sc-if><sc-if value="{{svcProv.i_gift}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M5 12v9h14v-9"></path><path d="M12 8v13"></path><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"></path></svg></sc-if></span></sc-if>
+        <span style="font-weight: 600; font-size: 17px;">{{svcProv.name}}</span>
+      </div>
+    </sc-if>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <label for="svc-field" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">{{svc.field}}</label>
+      <input id="svc-field" type="text" inputmode="{{svc.inputmode}}" autofocus="autofocus" value="{{svcFieldVal}}" onInput="{{onSvcField}}" placeholder="{{svc.placeholder}}" autocomplete="off" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%; width: 100%;">
+    </div>
+    <sc-if value="{{svcHasPkgs}}" hint-placeholder-val="{{ false }}">
+      <div role="radiogroup" aria-label="Package" style="display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">{{svc.pkgLabel}}</span>
+        <sc-for list="{{svcPkgs}}" as="k" hint-placeholder-count="3">
+          <button onClick="{{k.pick}}" role="radio" aria-checked="{{k.checked}}" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: {{k.border}}; background: {{k.bg}}; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+            <span style="display: flex; flex-direction: column; gap: 2px; flex: 1;"><span style="font-weight: 600; font-size: 16px;">{{k.name}}</span><span style="font-size: 14px; color: #6B7280;">{{k.sub}}</span></span>
+            <span style="font-weight: 700; font-size: 16px;">{{k.priceText}}</span>
+          </button>
+        </sc-for>
+        <span style="font-size: 13px; color: #6B7280;">Sample packages and prices for this prototype.</span>
+      </div>
+    </sc-if>
+    <sc-if value="{{svcNoPkgs}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <label for="svc-amount" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Amount</label>
+      <div style="display: flex; align-items: center; gap: 10px; height: 64px; border-radius: 16px; border: 1.5px solid #C9D2DE; background: #FFFFFF; padding: 0 16px;">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #586474;">RWF</span>
+        <input id="svc-amount" type="text" inputmode="numeric" pattern="[0-9]*" value="{{svcAmtText}}" onInput="{{onSvcAmt}}" placeholder="0" autocomplete="off" style="flex: 1; min-width: 0; height: 56px; border: 0; outline: none; background: transparent; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; color: #0F1B2D; text-align: right;">
+      </div>
+      <span style="font-size: 14px; color: {{svcHintColor}};">{{svcHint}}</span>
+    </div>
+    </sc-if>
+  </div>
+  <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 10px;">
+    <button onClick="{{svcContinue}}" disabled="{{svcBlocked}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer; opacity: {{svcOpacity}};">Continue</button>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isAirtime}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Airtime & bundles</span>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <div role="tablist" aria-label="Who is it for" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 4px; border-radius: 14px; background: #EEF2F7;">
+      <button role="tab" aria-selected="{{airMe.sel}}" onClick="{{airMe.pick}}" style="height: 42px; border: 0; border-radius: 11px; background: {{airMe.bg}}; box-shadow: {{airMe.shadow}}; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer;">My number</button>
+      <button role="tab" aria-selected="{{airOther.sel}}" onClick="{{airOther.pick}}" style="height: 42px; border: 0; border-radius: 11px; background: {{airOther.bg}}; box-shadow: {{airOther.shadow}}; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer;">Someone else</button>
+    </div>
+    <sc-if value="{{airIsOther}}" hint-placeholder-val="{{ false }}">
+      <input id="air-number" type="tel" inputmode="numeric" autofocus="autofocus" value="{{airNumText}}" onInput="{{onAirNum}}" placeholder="078 000 0000" aria-label="Phone number" autocomplete="off" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%; width: 100%; font-size: 20px; font-family: 'Space Grotesk', sans-serif; font-weight: 600;">
+    </sc-if>
+    <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid #E5E7EB; background: #F7F9FC;">
+      <sc-if value="{{airNet.logo}}"><img src="{{airNet.logo}}" alt="" style="width: 42px; height: 42px; border-radius: 12px; object-fit: cover; border: 1px solid #E5E7EB; box-sizing: border-box;"></sc-if>
+      <sc-if value="{{airNet.noLogo}}"><span style="width: 42px; height: 42px; border-radius: 12px; background: #E1EEFA; color: #0F4C81; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg></span></sc-if>
+      <span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-weight: 600; font-size: 17px;">{{airNumDisplay}}</span><span style="font-size: 14px; color: #6B7280;">{{airNet.label}}</span></span>
+    </div>
+    <sc-if value="{{airReady}}" hint-placeholder-val="{{ false }}">
+      <div role="tablist" aria-label="What to buy" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: #EEF2F7;">
+        <button role="tab" aria-selected="{{airTab_airtime.sel}}" onClick="{{airTab_airtime.pick}}" style="height: 40px; border: 0; border-radius: 11px; background: {{airTab_airtime.bg}}; box-shadow: {{airTab_airtime.shadow}}; color: #0F1B2D; font-weight: 600; font-size: 14px; cursor: pointer;">Airtime</button><button role="tab" aria-selected="{{airTab_data.sel}}" onClick="{{airTab_data.pick}}" style="height: 40px; border: 0; border-radius: 11px; background: {{airTab_data.bg}}; box-shadow: {{airTab_data.shadow}}; color: #0F1B2D; font-weight: 600; font-size: 14px; cursor: pointer;">Data</button><button role="tab" aria-selected="{{airTab_voice.sel}}" onClick="{{airTab_voice.pick}}" style="height: 40px; border: 0; border-radius: 11px; background: {{airTab_voice.bg}}; box-shadow: {{airTab_voice.shadow}}; color: #0F1B2D; font-weight: 600; font-size: 14px; cursor: pointer;">Voice</button><button role="tab" aria-selected="{{airTab_sms.sel}}" onClick="{{airTab_sms.pick}}" style="height: 40px; border: 0; border-radius: 11px; background: {{airTab_sms.bg}}; box-shadow: {{airTab_sms.shadow}}; color: #0F1B2D; font-weight: 600; font-size: 14px; cursor: pointer;">SMS</button>
+      </div>
+      <sc-if value="{{airTabIsAirtime}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <label for="air-amount" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Amount</label>
+      <div style="display: flex; align-items: center; gap: 10px; height: 64px; border-radius: 16px; border: 1.5px solid #C9D2DE; background: #FFFFFF; padding: 0 16px;">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #586474;">RWF</span>
+        <input id="air-amount" type="text" inputmode="numeric" pattern="[0-9]*" value="{{airAmtText}}" onInput="{{onAirAmt}}" placeholder="0" autocomplete="off" style="flex: 1; min-width: 0; height: 56px; border: 0; outline: none; background: transparent; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; color: #0F1B2D; text-align: right;">
+      </div>
+      <span style="font-size: 14px; color: {{airHintColor}};">{{airHint}}</span>
+    </div>
+      </sc-if>
+      <sc-if value="{{airTabIsPack}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <sc-for list="{{airPacks}}" as="k" hint-placeholder-count="3">
+            <button onClick="{{k.pick}}" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid #E5E7EB; background: #FFFFFF; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+              <span style="display: flex; flex-direction: column; gap: 2px; flex: 1;"><span style="font-weight: 600; font-size: 16px;">{{k.name}}</span><span style="font-size: 14px; color: #6B7280;">{{k.sub}}</span></span>
+              <span style="font-weight: 700; font-size: 16px;">{{k.priceText}}</span>
+              <span style="color: #6B7280;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span>
+            </button>
+          </sc-for>
+          <span style="font-size: 13px; color: #6B7280;">Sample bundles. Prices and names will come from MTN and Airtel.</span>
+        </div>
+      </sc-if>
+    </sc-if>
+  </div>
+  <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 10px;">
+    <sc-if value="{{airTabIsAirtime}}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{airContinue}}" disabled="{{airBlocked}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer; opacity: {{airOpacity}};">Continue</button>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isUssd}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">How to buy</span>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 18px; border: 1px solid #E5E7EB;">
+      <sc-if value="{{airNet.logo}}"><img src="{{airNet.logo}}" alt="" style="width: 48px; height: 48px; border-radius: 13px; object-fit: cover; border: 1px solid #E5E7EB; box-sizing: border-box;"></sc-if>
+      <span style="display: flex; flex-direction: column; gap: 2px; flex: 1;"><span style="font-weight: 700; font-size: 17px;">{{pack.name}}</span><span style="font-size: 14px; color: #6B7280;">{{pack.sub}}</span></span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px;">{{pack.priceText}}</span>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px; border-radius: 18px; background: #F3F8FD;">
+      <span style="font-size: 14px; color: #6B7280;">Dial this code on {{airNumDisplay}}</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 36px; letter-spacing: 1px;">{{pack.code}}</span>
+      <button onClick="{{copyUssd}}" style="height: 40px; padding: 0 16px; border: 1.5px solid #C9D2DE; border-radius: 20px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer;">{{ussdCopyLabel}}</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <sc-for list="{{ussdSteps}}" as="st" hint-placeholder-count="4">
+        <div style="display: flex; gap: 12px; align-items: flex-start;">
+          <span style="width: 28px; height: 28px; border-radius: 14px; background: {{brand}}; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{st.n}}</span>
+          <span style="font-size: 16px; line-height: 1.45; padding-top: 3px;">{{st.text}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <span style="font-size: 13px; color: #6B7280;">Sample codes. Check the latest codes with MTN and Airtel before launch.</span>
+  </div>
+  <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 10px;">
+    <button onClick="{{ussdSendAirtime}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer;">Send {{pack.priceText}} airtime to this number</button>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isGroupNew}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Create a group</span>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <label for="gn-name" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Group name</label>
+      <input id="gn-name" type="text" autofocus="autofocus" value="{{gnName}}" onInput="{{onGnName}}" maxlength="40" placeholder="e.g. Family savings" autocomplete="off" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%; width: 100%;">
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <label for="gn-goal" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Goal</label>
+      <div style="display: flex; align-items: center; gap: 10px; height: 64px; border-radius: 16px; border: 1.5px solid #C9D2DE; background: #FFFFFF; padding: 0 16px;">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #586474;">RWF</span>
+        <input id="gn-goal" type="text" inputmode="numeric" pattern="[0-9]*" value="{{gnGoalText}}" onInput="{{onGnGoal}}" placeholder="0" autocomplete="off" style="flex: 1; min-width: 0; height: 56px; border: 0; outline: none; background: transparent; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; color: #0F1B2D; text-align: right;">
+      </div>
+      <span style="font-size: 14px; color: {{gnHintColor}};">{{gnGoalHint}}</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <label for="gn-each" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Each member pays</label>
+      <div style="display: flex; align-items: center; gap: 10px; height: 64px; border-radius: 16px; border: 1.5px solid #C9D2DE; background: #FFFFFF; padding: 0 16px;">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #586474;">RWF</span>
+        <input id="gn-each" type="text" inputmode="numeric" pattern="[0-9]*" value="{{gnEachText}}" onInput="{{onGnEach}}" placeholder="0" autocomplete="off" style="flex: 1; min-width: 0; height: 56px; border: 0; outline: none; background: transparent; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; color: #0F1B2D; text-align: right;">
+      </div>
+      <span style="font-size: 14px; color: {{gnHintColor}};">{{gnEachHint}}</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+      <sc-for list="{{gnCadences}}" as="o" hint-placeholder-count="2">
+        <button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 46px; border-radius: 14px; border: {{o.border}}; background: {{o.bg}}; color: {{o.color}}; font-weight: 600; font-size: 15px; cursor: pointer;">{{o.label}}</button>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Members · {{gnCount}}</span>
+        <button onClick="{{gnToggleAll}}" style="height: 36px; padding: 0 6px; border: 0; background: transparent; color: {{brand}}; font-weight: 600; font-size: 15px; cursor: pointer;">{{gnAllLabel}}</button>
+      </div>
+      <sc-for list="{{gnContacts}}" as="c" hint-placeholder-count="5">
+        <button onClick="{{c.toggle}}" role="checkbox" aria-checked="{{c.checked}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{c.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 10px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+          <span style="width: 40px; height: 40px; border-radius: 20px; background: {{c.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;">{{c.short}}</span>
+          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1;"><span style="font-weight: 500; font-size: 16px;">{{c.name}}</span><span style="font-size: 14px; color: #6B7280;">{{c.phone}}</span></span>
+          <span style="width: 26px; height: 26px; border-radius: 8px; border: 2px solid {{c.boxBorder}}; background: {{c.boxBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-sizing: border-box; flex-shrink: 0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"></path></svg></span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+  <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 10px;">
+    <button onClick="{{gnCreate}}" disabled="{{gnBlocked}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer; opacity: {{gnOpacity}};">{{gnCta}}</button>
+  </div>
+</div>
+</sc-if>
+
 <!-- ============ TRANSACTION DETAILS ============ -->
 <sc-if value="{{isTxn}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
@@ -1114,42 +1339,26 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 
 <!-- ============ BUY ============ -->
 <sc-if value="{{isBuy}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #F3F6FA;">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
   <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
     <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
-    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Buy</span>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Buy</span>
   </div>
-  <div style="padding: 4px 20px 12px;">
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
     <label style="display: flex; align-items: center; gap: 10px; height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 14px;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#586474" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Search services</span>
-      <input type="search" onInput="{{onBuySearch}}" placeholder="Airtime, electricity, Irembo…" style="flex: 1; min-width: 0; height: 48px; border: 0; outline: none; background: transparent; font-size: 17px; color: #0F1B2D; font-family: inherit;">
+      <input type="search" onInput="{{onBuySearch}}" value="{{buyQuery}}" placeholder="Search services" aria-label="Search services" style="flex: 1; min-width: 0; height: 48px; border: 0; outline: none; background: transparent; font-size: 17px; color: #0F1B2D; font-family: inherit;">
     </label>
-  </div>
-  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px 28px; display: flex; flex-direction: column; gap: 18px;">
-    <sc-for list="{{buyGroups}}" as="g" hint-placeholder-count="3">
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">{{g.title}}</span>
-        <div style="background: #FFFFFF; border: 1px solid #E0E6EE; border-radius: 20px; padding: 2px 8px;">
-          <sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
-            <button onClick="{{it.pick}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{it.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 12px 8px; cursor: pointer; color: #0F1B2D;">
-              <sc-if value="{{it.single}}"><img src="{{it.logo}}" alt="" style="width: 42px; height: 42px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid #E5E7EB; box-sizing: border-box;"></sc-if>
-              <sc-if value="{{it.multi}}"><span style="width: 42px; height: 42px; display: grid; grid-template-columns: repeat(2, 20px); gap: 2px; align-content: center; justify-content: center; flex-shrink: 0;"><sc-for list="{{it.miniLogos}}" as="ml" hint-placeholder-count="4"><img src="{{ml.logo}}" alt="" style="width: 20px; height: 20px; border-radius: 5px; object-fit: cover; border: 1px solid #E5E7EB; box-sizing: border-box;"></sc-for></span></sc-if>
-              <sc-if value="{{it.noLogo}}"><span style="width: 42px; height: 42px; border-radius: 12px; background: {{it.bg}}; color: #0F1B2D; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;">{{it.short}}</span></sc-if>
-              <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
-                <span style="font-weight: 600; font-size: 16px;">{{it.name}}</span>
-                <span style="font-size: 14px; color: #586474;">{{it.phone}}</span>
-              </span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#586474" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
-            </button>
-          </sc-for>
-        </div>
-      </div>
-    </sc-for>
-    <sc-if value="{{buyEmpty}}" hint-placeholder-val="{{ false }}">
-      <span style="padding: 24px 0; text-align: center; font-size: 16px; color: #586474;">Nothing matches that search yet.</span>
-    </sc-if>
-    <span style="font-size: 14px; line-height: 1.5; color: #586474;">These are proposed services for Mulla, subject to provider integrations and commercial agreements.</span>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+      <sc-for list="{{svcTiles}}" as="t" hint-placeholder-count="12">
+        <button onClick="{{t.open}}" style="height: 104px; border: 1px solid #E5E7EB; border-radius: 18px; background: #FFFFFF; color: #0F1B2D; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; font-family: inherit; padding: 6px;">
+          <span style="width: 48px; height: 48px; border-radius: 16px; background: #E1EEFA; color: #0F4C81; display: flex; align-items: center; justify-content: center;"><sc-if value="{{t.i_phone}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg></sc-if><sc-if value="{{t.i_wifi}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0"></path><path d="M5 12a10 10 0 0 1 14 0"></path><path d="M8.5 15.5a5 5 0 0 1 7 0"></path><circle cx="12" cy="19" r="1"></circle></svg></sc-if><sc-if value="{{t.i_bolt}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></sc-if><sc-if value="{{t.i_drop}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5z"></path></svg></sc-if><sc-if value="{{t.i_tax}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="m9 14 6-6"></path><circle cx="9.5" cy="8.5" r="1"></circle><circle cx="14.5" cy="13.5" r="1"></circle></svg></sc-if><sc-if value="{{t.i_gov}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M12 3 3 8h18z"></path><path d="M6 10v8M10 10v8M14 10v8M18 10v8"></path></svg></sc-if><sc-if value="{{t.i_tv}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2"></rect><path d="M8 21h8"></path><path d="m9 2 3 3 3-3"></path></svg></sc-if><sc-if value="{{t.i_play}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"></rect><path d="m10 9 5 3-5 3z"></path></svg></sc-if><sc-if value="{{t.i_music}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg></sc-if><sc-if value="{{t.i_game}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5"></rect><path d="M7 11v3M5.5 12.5h3"></path><circle cx="15.5" cy="11.5" r="1"></circle><circle cx="17.5" cy="13.5" r="1"></circle></svg></sc-if><sc-if value="{{t.i_ticket}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"></path><path d="M14 7v10"></path></svg></sc-if><sc-if value="{{t.i_shield}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg></sc-if><sc-if value="{{t.i_gift}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M5 12v9h14v-9"></path><path d="M12 8v13"></path><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"></path></svg></sc-if></span>
+          <span style="font-weight: 600; font-size: 14px; line-height: 1.2; text-align: center;">{{t.name}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <sc-if value="{{svcEmpty}}" hint-placeholder-val="{{ false }}"><span style="text-align: center; padding: 20px 0; font-size: 16px; color: #6B7280;">Nothing matches that search yet.</span></sc-if>
+    <span style="font-size: 13px; line-height: 1.5; color: #6B7280;">These are proposed services for Mulla, subject to provider integrations and commercial agreements.</span>
   </div>
 </div>
 </sc-if>
@@ -1813,6 +2022,39 @@ var GROUPS = [
   { id: 'g3', name: 'Kigali Tech Circle', mono: 'KT', bg: '#DCEBFB', fg: '#0F3F66', cadence: '8 members · RWF 50,000 monthly', target: 50000, saved: 150000, month: 0, number: '441090350093',
     members: [{ name: 'Fabrice Nkurunziza', short: 'FN', bg: '#DCEBFB', total: 250000 }, { name: 'Alice Mukamurenzi', short: 'AM', bg: '#FCE3C4', total: 200000 }, { name: 'Innocent Kalisa', short: 'IK', bg: '#E5E7EB', total: 200000 }, { name: 'Jeanne Uwera', short: 'JU', bg: '#E8E0F5', total: 150000 }, { name: 'Olivier Habineza', short: 'OH', bg: '#E5E7EB', total: 100000 }, { name: 'Yvonne Umutoni', short: 'YU', bg: '#FDF0C2', total: 100000 }, { name: 'Josiane Mukeshimana', short: 'JM', bg: '#FBE3E3', total: 50000 }] }
 ];
+var PNAME = { mtn: 'MTN', airtel: 'Airtel', canalbox: 'Canalbox', liquid: 'Liquid', reg: 'REG / EUCL', wasac: 'WASAC', rra: 'RRA', irembo: 'Irembo', dstv: 'DStv', gotv: 'GOtv', startimes: 'StarTimes', canalplus: 'Canal+',
+  netflix: 'Netflix', showmax: 'Showmax', spotify: 'Spotify', applemusic: 'Apple Music', playstation: 'PlayStation', xbox: 'Xbox', steam: 'Steam', mutuelle: 'Mutuelle de Santé', rssb: 'RSSB', cinema: 'Cinema', events: 'Events', bus: 'Bus' };
+var NOLOGO = { cinema: 'ticket', events: 'ticket', bus: 'ticket' };
+var SERVICES = [
+  { id: 'airtime', name: 'Airtime', icon: 'phone', kind: 'airtime' },
+  { id: 'internet', name: 'Internet', icon: 'wifi', providers: ['canalbox', 'liquid', 'mtn', 'airtel'], field: 'Customer or router number', placeholder: 'e.g. 4410 2286', pkgLabel: 'Choose a package',
+    pkgs: { canalbox: [['20 Mbps', 'Unlimited · 1 month', 25000], ['50 Mbps', 'Unlimited · 1 month', 40000], ['100 Mbps', 'Unlimited · 1 month', 60000]], liquid: [['Home 10 Mbps', 'Unlimited · 1 month', 30000], ['Home 25 Mbps', 'Unlimited · 1 month', 50000]],
+      mtn: [['4G Home 50 GB', '30 days', 15000], ['4G Home 100 GB', '30 days', 25000], ['4G Home Unlimited', '30 days', 40000]], airtel: [['Home 4G 60 GB', '30 days', 15000], ['Home 4G Unlimited', '30 days', 35000]] } },
+  { id: 'electricity', name: 'Electricity', icon: 'bolt', providers: ['reg'], field: 'Meter number', placeholder: '11 digit meter number' },
+  { id: 'water', name: 'Water bill', icon: 'drop', providers: ['wasac'], field: 'Customer number', placeholder: 'Your WASAC customer number' },
+  { id: 'taxes', name: 'Taxes', icon: 'tax', providers: ['rra'], field: 'Tax reference or TIN', placeholder: 'e.g. 123456789' },
+  { id: 'irembo', name: 'Irembo', icon: 'gov', providers: ['irembo'], field: 'Irembo billing ID', placeholder: 'e.g. 880012345678' },
+  { id: 'tv', name: 'TV', icon: 'tv', providers: ['dstv', 'gotv', 'startimes', 'canalplus'], field: 'Smart card number', placeholder: 'Number on your decoder card', pkgLabel: 'Choose a package',
+    pkgs: { dstv: [['Access', '1 month', 12000], ['Family', '1 month', 20000], ['Compact', '1 month', 35000]], gotv: [['Lite', '1 month', 4000], ['Value', '1 month', 8000], ['Plus', '1 month', 12000]],
+      startimes: [['Nova', '1 month', 3000], ['Basic', '1 month', 6000], ['Smart', '1 month', 10000]], canalplus: [['Access', '1 month', 10000], ['Evasion', '1 month', 18000], ['Tout Canal', '1 month', 40000]] } },
+  { id: 'streaming', name: 'Streaming', icon: 'play', providers: ['netflix', 'showmax'], field: 'Account email', placeholder: 'you@example.com', inputmode: 'email', pkgLabel: 'Choose a plan',
+    pkgs: { netflix: [['Mobile', '1 month', 4500], ['Basic', '1 month', 9000], ['Standard', '1 month', 14000]], showmax: [['Mobile', '1 month', 3500], ['Entertainment', '1 month', 7000], ['Pro', '1 month', 15000]] } },
+  { id: 'music', name: 'Music', icon: 'music', providers: ['spotify', 'applemusic'], field: 'Account email', placeholder: 'you@example.com', inputmode: 'email', pkgLabel: 'Choose a plan',
+    pkgs: { spotify: [['Individual', '1 month', 4000], ['Duo', '1 month', 5500], ['Family', '1 month', 6500]], applemusic: [['Individual', '1 month', 5000], ['Family', '1 month', 8000]] } },
+  { id: 'gaming', name: 'Gaming (betting)', icon: 'game', providers: ['playstation', 'xbox', 'steam'], field: 'Account email or ID', placeholder: 'Your gaming account', inputmode: 'email', pkgLabel: 'Choose a top-up',
+    pkgs: { playstation: [['PlayStation Store credit', 'Digital code', 14000], ['PlayStation Store credit', 'Digital code', 28000]], xbox: [['Xbox gift card', 'Digital code', 14000], ['Xbox gift card', 'Digital code', 28000]], steam: [['Steam Wallet', 'Digital code', 7000], ['Steam Wallet', 'Digital code', 28000]] } },
+  { id: 'tickets', name: 'Tickets', icon: 'ticket', providers: ['cinema', 'events', 'bus'], field: 'Phone for your tickets', placeholder: '078 000 0000', inputmode: 'tel', pkgLabel: 'Choose tickets',
+    pkgs: { cinema: [['Standard seat', 'Any film this week', 5000], ['VIP seat', 'Any film this week', 8000]], events: [['Regular', 'Next concert', 10000], ['VIP', 'Next concert', 25000]], bus: [['Kigali to Musanze', 'One way', 3000], ['Kigali to Huye', 'One way', 3500], ['Kigali to Rubavu', 'One way', 4500]] } },
+  { id: 'insurance', name: 'Insurance', icon: 'shield', providers: ['mutuelle', 'rssb'], field: 'Household or member number', placeholder: 'Member number' },
+  { id: 'giftcards', name: 'Gift Cards', icon: 'gift', field: "Recipient's phone number", placeholder: '078 000 0000', inputmode: 'tel', pkgLabel: 'Choose an amount',
+    pkgs: { none: [['Mulla gift card', 'Sent by SMS', 5000], ['Mulla gift card', 'Sent by SMS', 10000], ['Mulla gift card', 'Sent by SMS', 20000], ['Mulla gift card', 'Sent by SMS', 50000]] } }
+];
+var AIR_PACKS = {
+  mtn: { data: [['Daily 1 GB', '24 hours', 500], ['Weekly 3 GB', '7 days', 1500], ['Monthly 10 GB', '30 days', 5000], ['Monthly 30 GB', '30 days', 10000]], voice: [['Daily 30 min', '24 hours', 300], ['Weekly 100 min', '7 days', 1000], ['Monthly 300 min', '30 days', 3000]], sms: [['Daily 100 SMS', '24 hours', 100], ['Weekly 500 SMS', '7 days', 500]] },
+  airtel: { data: [['Daily 1.5 GB', '24 hours', 500], ['Weekly 4 GB', '7 days', 1500], ['Monthly 12 GB', '30 days', 5000]], voice: [['Daily 40 min', '24 hours', 300], ['Weekly 120 min', '7 days', 1000], ['Monthly 350 min', '30 days', 3000]], sms: [['Daily 150 SMS', '24 hours', 100], ['Weekly 600 SMS', '7 days', 500]] }
+};
+var USSD = { mtn: { data: '*345#', voice: '*140#', sms: '*140#' }, airtel: { data: '*175#', voice: '*180#', sms: '*180#' } };
+var MENU = { data: 'Internet bundles', voice: 'Voice packs', sms: 'SMS bundles' };
 var NOTIF_SEED = [
   { id: 'n1', type: 'in', title: 'You received RWF 35,000', body: 'From Eric Nshimiyimana to your current account', at: txAt(0, 9, 14) },
   { id: 'n2', type: 'req', title: 'Divine Uwase requested RWF 6,000', body: 'For: Lunch on Friday. Tap to pay.', at: txAt(0, 8, 2) },
@@ -1829,7 +2071,8 @@ var INIT = {
   stmtPeriod: 'month', stmtFrom: '', stmtTo: '', stmtDest: 'download', stmtEmail: '', stmtWa: '', stmtFormat: 'pdf',
   reqAmt: '', reqItems: [], reqNote: '', reqMode: false, reqNext: 1, notifRead: {},
   loanMode: 'borrow', loanInput: '', termsOk: false, planTerm: 1,
-  groupsState: {}, groupId: 'g1', moveKind: 'topup', moveAcct: 'current', moveAmt: '', acctKey: 'current', acctMsg: '', groupMonth: 20000,
+  groupsState: {}, groupId: 'g1', customGroups: [], svcId: 'internet', svcProv: '', svcField: '', svcPkg: -1, svcAmt: '', airFor: 'me', airNum: '', airTab: 'airtime', airAmt: '', airPack: 0, ussdCopied: false,
+  gnName: '', gnGoal: '', gnEach: '', gnCadence: 'monthly', gnMembers: {}, moveKind: 'topup', moveAcct: 'current', moveAmt: '', acctKey: 'current', acctMsg: '', groupMonth: 20000,
 
   activeCard: 'current', personalSaved: 85000, payMode: false,
   tab: 'home', overlay: null, prev: null,
@@ -2286,7 +2529,7 @@ class Component extends DCLogic {
     var acctParty = function (k) { var a = ACCTS[k]; return { name: a.name, line: fmtAcct(a.number) + ' · Mulla', mono: a.mono, bg: '#DCEBFB', fg: '#0F3F66', inst: 'Mulla', number: fmtAcct(a.number), logo: 'logos/mulla.webp', noLogo: false }; };
     var owed = loan ? loan.total - loan.paid : 0;
     var gState = s.groupsState || {};
-    var GLIST = GROUPS.map(function (g) {
+    var GLIST = GROUPS.concat(s.customGroups || []).map(function (g) {
       var extra = gState[g.id] || {};
       var st = g.id === 'g1' ? { saved: s.saved, month: s.groupMonth || 0, debt: extra.debt || 0 } : { saved: extra.saved != null ? extra.saved : g.saved, month: extra.month != null ? extra.month : g.month, debt: extra.debt || 0 };
       var need = Math.max(0, g.target - st.month), cap = Math.max(0, Math.floor(st.saved * 2 / 5000) * 5000 - st.debt);
@@ -2369,7 +2612,7 @@ class Component extends DCLogic {
       acceptPlan: function () {
         var dueT = shortDay(firstDue);
         var nl = loan ? Object.assign({}, loan, { principal: loan.principal + lAmt, total: loan.total + pTotal, term: pt, installment: Math.round((owed + pTotal) / pt), due: dueT })
-          : { principal: lAmt, total: pTotal, paid: 0, term: pt, installment: pInst, due: dueT };
+          : { principal: lAmt, total: pTotal, paid: 0, term: pt, installment: pInst, due: dueT, start: Date.now() };
         var add = self.addTxn(s, 'loan', 'Mulla loan', lAmt);
         set(Object.assign({ balance: s.balance + lAmt, loan: nl, overlay: 'done', doneKind: 'loanBorrow', doneInfo: { amt: lAmt }, afterDone: 'loan', loanMode: 'repay', loanInput: '',
           receipt: { amount: fmt(lAmt), ref: 'MUL' + Date.now().toString(36).toUpperCase().slice(-8), rows: [['From', 'Mulla Loans'], ['To', 'Current account'], ['Bank/Wallet', 'Mulla'], ['Account number', fmtAcct(ACCTS.current.number)], ['Service fee', fmt(pTotal - lAmt)], ['Total to repay', fmt(pTotal)], ['Payments', pt + ' × ' + fmt(pInst)], ['First payment', dayText(firstDue)]] },
@@ -2489,7 +2732,7 @@ class Component extends DCLogic {
     V2.shareAcct = function () { shareText('My Mulla account', 'Pay me on Mulla\nName: Aline Ingabire\n' + av.name + ': ' + fmtAcct(av.number) + '\neKash: ' + MY_EKASH, 'acctMsg', 'Details copied. Paste them anywhere to share.'); };
 
     // ---- groups + leaderboard
-    V2.isGroups = ov === 'groups';
+    V2.isGroupsList = ov === 'groups';
     V2.groupCards = GLIST.map(function (g) { return Object.assign({ name: g.name, mono: g.mono, bg: g.bg, fg: g.fg, cadence: g.cadence, savedText: fmtH(g.saved),
       monthText: fmt(g.month) + ' / ' + fmt(g.target), pct: Math.min(100, Math.round(g.month / g.target * 100)) + '%', open: openBoard(g.id) }, groupBtns(g)); });
     var everyone = curGroup.members.map(function (m) { return Object.assign({}, m, { me: false }); }).concat([{ name: 'You', short: 'AI', bg: '#BFDDF6', total: curGroup.saved, me: true }]);
@@ -2651,11 +2894,180 @@ class Component extends DCLogic {
     var buyItem = BUY.filter(function (b) { return b.id === s.buyItemId; })[0] || { name: '', providers: [] };
     V2.isBuyProvider = ov === 'buyProvider'; V2.buyItem = buyItem;
     V2.buyProviders = (buyItem.providers || []).map(function (pv) { return Object.assign({}, pv, { pick: function () { set({ sendTo: pv.id, amountStr: '', overlay: 'sendAmount', amountMode: 'send', payMode: true, buyMode: true, fromContacts: false, fromProvider: true }); } }); });
+
+    // ================= v4: buy services, airtime, create group, loan schedule =================
+    var segOf = function (on) { return { bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 3px rgba(15, 27, 45, 0.15)' : 'none', sel: on ? 'true' : 'false' }; };
+    var iconFlags = function (icon) { var o = {}; ['phone', 'wifi', 'bolt', 'drop', 'tax', 'gov', 'tv', 'play', 'music', 'game', 'ticket', 'shield', 'gift'].forEach(function (k) { o['i_' + k] = k === icon; }); return o; };
+    var provObj = function (k, svcIcon) { return Object.assign({ key: k, name: PNAME[k] || k, logo: NOLOGO[k] || !k ? '' : 'logos/' + k + '.webp', noLogo: !!(NOLOGO[k] || !k) }, iconFlags(NOLOGO[k] || svcIcon)); };
+    var bq = (s.buyQuery || '').trim().toLowerCase();
+    var tiles = SERVICES.filter(function (sv) { return !bq || (sv.name + ' ' + (sv.providers || []).map(function (k) { return PNAME[k]; }).join(' ')).toLowerCase().indexOf(bq) >= 0; });
+    V2.svcTiles = tiles.map(function (sv) { return Object.assign({ name: sv.name, open: function () {
+      if (sv.kind === 'airtime') set({ overlay: 'airtime', prev: 'buy', airFor: 'me', airNum: '', airTab: 'airtime', airAmt: '' });
+      else set({ overlay: 'svc', prev: 'buy', svcId: sv.id, svcProv: (sv.providers || [''])[0], svcField: '', svcPkg: -1, svcAmt: '' });
+    } }, iconFlags(sv.icon)); });
+    V2.svcEmpty = tiles.length === 0; V2.buyQuery = s.buyQuery || '';
+    // service screen
+    var sv = SERVICES.filter(function (x) { return x.id === s.svcId; })[0] || SERVICES[1];
+    var provs = sv.providers || [];
+    var pk = s.svcProv || provs[0] || 'none';
+    var pkgList = sv.pkgs ? (sv.pkgs[pk] || sv.pkgs.none || []) : null;
+    var svPkg = pkgList && s.svcPkg >= 0 ? pkgList[s.svcPkg] : null;
+    var svAmt = pkgList ? (svPkg ? svPkg[2] : 0) : (parseInt(s.svcAmt || '0', 10) || 0);
+    var svField = (s.svcField || '').trim();
+    var svOver = svAmt > s.balance;
+    var svcBlocked = svField.length < 4 || svAmt <= 0 || svOver;
+    var svProvObj = provObj(provs.length ? pk : '', sv.icon);
+    Object.assign(V2, {
+      isSvc: ov === 'svc',
+      svc: { name: sv.name, field: sv.field || 'Account number', placeholder: sv.placeholder || '', inputmode: sv.inputmode || 'text', pkgLabel: sv.pkgLabel || 'Choose a package', multi: provs.length > 1, single: provs.length === 1 },
+      svcProv: svProvObj,
+      svcProviders: provs.map(function (k) { var on = k === pk; return Object.assign(provObj(k, sv.icon), { pressed: on ? 'true' : 'false', border: on ? '2px solid ' + brand : '1px solid #E5E7EB', bg: on ? '#F3F8FD' : '#FFFFFF', pick: function () { set({ svcProv: k, svcPkg: -1 }); } }); }),
+      svcFieldVal: s.svcField || '', onSvcField: function (e) { set({ svcField: e.target.value.slice(0, 40) }); },
+      svcHasPkgs: !!pkgList, svcNoPkgs: !pkgList,
+      svcPkgs: (pkgList || []).map(function (p, i) { return Object.assign({ name: p[0], sub: p[1], priceText: fmt(p[2]), pick: function () { set({ svcPkg: i }); } }, radioOf(i === s.svcPkg)); }),
+      svcAmtText: !pkgList && svAmt > 0 ? svAmt.toLocaleString('en-US') : '', onSvcAmt: function (e) { set({ svcAmt: digitsOf(e.target.value) }); },
+      svcHint: svOver ? 'That\'s more than your balance' : 'Available: ' + fmt(s.balance), svcHintColor: svOver ? '#B42318' : '#586474',
+      svcBlocked: svcBlocked, svcOpacity: svcBlocked ? '0.45' : '1',
+      svcContinue: function () { if (!svcBlocked) set({ overlay: 'confirm', confirmKind: 'svc', pin: '' }); }
+    });
+    // airtime
+    var myNum = MY_EKASH.replace(/\s/g, '');
+    var airNum = s.airFor === 'other' ? digitsOf(s.airNum, 10) : myNum;
+    var net = /^07[89]/.test(airNum) ? 'mtn' : /^07[23]/.test(airNum) ? 'airtel' : '';
+    var airReady = airNum.length === 10 && !!net;
+    var aTab = s.airTab || 'airtime';
+    var aAmt = parseInt(s.airAmt || '0', 10) || 0, aOver = aAmt > s.balance;
+    var airBlocked = !airReady || aAmt < 100 || aOver;
+    var packs = airReady && aTab !== 'airtime' ? AIR_PACKS[net][aTab] : [];
+    var pack = airReady && aTab !== 'airtime' ? (AIR_PACKS[net][aTab][s.airPack] || AIR_PACKS[net][aTab][0]) : null;
+    var airNetObj = net ? { logo: 'logos/' + net + '.webp', noLogo: false, label: (net === 'mtn' ? 'MTN Rwanda' : 'Airtel Rwanda') + (s.airFor === 'other' ? '' : ' · my number') } : { logo: '', noLogo: true, label: airNum.length ? 'Enter a 10-digit MTN or Airtel number' : 'Enter the phone number' };
+    var tabOf = function (t) { return Object.assign(segOf(t === aTab), { pick: function () { set({ airTab: t, airAmt: '' }); } }); };
+    var netName = net === 'mtn' ? 'MTN' : 'Airtel';
+    Object.assign(V2, {
+      isAirtime: ov === 'airtime', isUssd: ov === 'ussd',
+      airMe: Object.assign(segOf(s.airFor !== 'other'), { pick: function () { set({ airFor: 'me' }); } }),
+      airOther: Object.assign(segOf(s.airFor === 'other'), { pick: function () { set({ airFor: 'other' }); } }),
+      airIsOther: s.airFor === 'other', airNumText: fmtAcct(digitsOf(s.airNum, 10)), onAirNum: function (e) { set({ airNum: digitsOf(e.target.value, 10) }); },
+      airNumDisplay: airNum ? fmtAcct(airNum) : '—', airNet: airNetObj, airReady: airReady,
+      airTab_airtime: tabOf('airtime'), airTab_data: tabOf('data'), airTab_voice: tabOf('voice'), airTab_sms: tabOf('sms'),
+      airTabIsAirtime: aTab === 'airtime', airTabIsPack: aTab !== 'airtime',
+      airAmtText: aAmt > 0 ? aAmt.toLocaleString('en-US') : '', onAirAmt: function (e) { set({ airAmt: digitsOf(e.target.value) }); },
+      airHint: aOver ? 'That\'s more than your balance' : 'From your current account · ' + fmt(s.balance) + ' available', airHintColor: aOver ? '#B42318' : '#586474',
+      airBlocked: airBlocked, airOpacity: airBlocked ? '0.45' : '1',
+      airContinue: function () { if (!airBlocked) set({ overlay: 'confirm', confirmKind: 'airtime', pin: '', airPackSel: null }); },
+      airPacks: packs.map(function (p, i) { return { name: p[0], sub: p[1], priceText: fmt(p[2]), pick: function () { set({ overlay: 'ussd', airPack: i, ussdCopied: false }); } }; }),
+      pack: pack ? { name: pack[0], sub: netName + ' · ' + pack[1], priceText: fmt(pack[2]), code: USSD[net][aTab] } : { name: '', sub: '', priceText: '', code: '' },
+      ussdSteps: pack ? [
+        { n: '1', text: 'Make sure ' + fmtAcct(airNum) + ' has at least ' + fmt(pack[2]) + ' airtime. You can send it from Mulla below.' },
+        { n: '2', text: 'On that phone, dial ' + USSD[net][aTab] + '.' },
+        { n: '3', text: 'Choose ' + MENU[aTab] + ', then ' + pack[0] + ' (' + pack[1] + ').' },
+        { n: '4', text: 'Confirm with your ' + netName + ' PIN. The bundle is paid from the airtime.' }
+      ] : [],
+      ussdCopyLabel: s.ussdCopied ? 'Code copied' : 'Copy code',
+      copyUssd: function () { if (pack) copyText(USSD[net][aTab], true, 'ussdCopied'); },
+      ussdSendAirtime: function () { if (pack) set({ overlay: 'confirm', confirmKind: 'airtime', pin: '', airAmt: String(pack[2]), airPackSel: { name: pack[0], code: USSD[net][aTab], menu: MENU[aTab] } }); }
+    });
+    // confirm/receipt for svc + airtime
+    var acctLabel = sv.field || 'Account number';
+    if (ck === 'svc') {
+      V2.confirmLead = 'You are paying'; V2.confirmAmount = fmt(svAmt); V2.confirmCta = 'Pay ' + fmt(svAmt);
+      var svPairs = [['From', 'Current account'], ['To', provs.length ? PNAME[pk] : sv.name], ['Bank/Wallet', 'Mulla Pay'], [acctLabel, svField]].concat(svPkg ? [['Package', svPkg[0] + ' · ' + svPkg[1]]] : []).concat([['Fee', 'Free']]);
+      V2.confirmRows = rowsOf(svPairs);
+    }
+    var airPairs = [['From', 'Current account'], ['To', fmtAcct(airNum)], ['Bank/Wallet', netName], ['Account number', fmtAcct(airNum)], ['Fee', 'Free']];
+    if (ck === 'airtime') {
+      var aa = parseInt(s.airAmt || '0', 10) || 0;
+      V2.confirmLead = s.airPackSel ? 'Airtime for ' + s.airPackSel.name : 'Airtime top-up'; V2.confirmAmount = fmt(aa); V2.confirmCta = 'Send ' + fmt(aa) + ' airtime';
+      V2.confirmRows = rowsOf(airPairs);
+    }
+    var v2Confirm = V2.confirm;
+    V2.confirm = function () {
+      if (pin.length < 5) return;
+      var ref = 'MUL' + Date.now().toString(36).toUpperCase().slice(-8);
+      if (ck === 'svc') {
+        var add = self.addTxn(s, 'out', (provs.length ? PNAME[pk] + ' · ' : '') + sv.name, -svAmt);
+        set(Object.assign({ balance: s.balance - svAmt, overlay: 'done', doneKind: 'svcDone', doneInfo: { amt: svAmt, name: sv.name, prov: provs.length ? PNAME[pk] : '' }, afterDone: null, pin: '', shareMsg: '',
+          receipt: { amount: fmt(svAmt), ref: ref, rows: svPairs.concat(sv.id === 'electricity' ? [['Token', '4821 0937 5512 8846 2201']] : []) } }, add));
+        return;
+      }
+      if (ck === 'airtime') {
+        var aa2 = parseInt(s.airAmt || '0', 10) || 0;
+        var add2 = self.addTxn(s, 'out', 'Airtime · ' + netName + ' ' + fmtAcct(airNum), -aa2);
+        set(Object.assign({ balance: s.balance - aa2, overlay: 'done', doneKind: 'airDone', doneInfo: { amt: aa2, num: fmtAcct(airNum), pack: s.airPackSel }, afterDone: null, pin: '', shareMsg: '',
+          receipt: { amount: fmt(aa2), ref: ref, rows: airPairs.concat(s.airPackSel ? [['Next step', 'Dial ' + s.airPackSel.code + ' › ' + s.airPackSel.menu + ' › ' + s.airPackSel.name]] : []) } }, add2));
+        return;
+      }
+      v2Confirm();
+    };
+    var di4 = s.doneInfo || {};
+    if (s.doneKind === 'svcDone') { V2.doneTitle = 'Payment complete'; V2.doneBody = 'Your ' + (di4.name || '').toLowerCase() + ' payment' + (di4.prov ? ' to ' + di4.prov : '') + ' is done.'; }
+    if (s.doneKind === 'airDone') { V2.doneTitle = 'Airtime sent'; V2.doneBody = di4.pack ? 'Now dial ' + di4.pack.code + ' on ' + di4.num + ' and choose ' + di4.pack.menu + ', then ' + di4.pack.name + '.' : fmt(di4.amt || 0) + ' airtime is on ' + di4.num + '.'; }
+    if (s.doneKind === 'groupNew') { V2.doneTitle = 'Group created'; V2.doneBody = 'Invites sent to ' + (di4.count || 0) + ' members on Mulla and by SMS.'; }
+    // create group
+    var gm = s.gnMembers || {};
+    var gCount = CONTACTS.filter(function (c) { return gm[c.id]; }).length;
+    var gEach = parseInt(s.gnEach || '0', 10) || 0, gGoal = parseInt(s.gnGoal || '0', 10) || 0;
+    var gnBlocked = !(s.gnName || '').trim() || gEach <= 0 || gCount === 0;
+    var cad = s.gnCadence || 'monthly';
+    Object.assign(V2, {
+      isGroupNew: ov === 'groupNew',
+      openGroupNew: function () { set({ overlay: 'groupNew', gnName: '', gnGoal: '', gnEach: '', gnCadence: 'monthly', gnMembers: {} }); },
+      gnName: s.gnName || '', onGnName: function (e) { set({ gnName: e.target.value.slice(0, 40) }); },
+      gnGoalText: gGoal ? gGoal.toLocaleString('en-US') : '', onGnGoal: function (e) { set({ gnGoal: digitsOf(e.target.value) }); }, gnGoalHint: 'What the group is saving towards (optional)',
+      gnEachText: gEach ? gEach.toLocaleString('en-US') : '', onGnEach: function (e) { set({ gnEach: digitsOf(e.target.value) }); },
+      gnEachHint: gEach && gCount ? 'The group saves ' + fmt(gEach * (gCount + 1)) + ' every ' + (cad === 'weekly' ? 'week' : 'month') : 'How much each member puts in', gnHintColor: '#586474',
+      gnCadences: [['weekly', 'Weekly'], ['monthly', 'Monthly']].map(function (c) { return Object.assign({ label: c[1], pick: function () { set({ gnCadence: c[0] }); } }, chipOf(c[0] === cad)); }),
+      gnCount: String(gCount), gnAllLabel: gCount === CONTACTS.length ? 'Clear all' : 'Select all',
+      gnToggleAll: function () { var m = {}; if (gCount !== CONTACTS.length) CONTACTS.forEach(function (c) { m[c.id] = true; }); set({ gnMembers: m }); },
+      gnContacts: CONTACTS.map(function (c, i) { var on = !!gm[c.id]; return Object.assign({}, c, { checked: on ? 'true' : 'false', boxBorder: on ? brand : '#9AA6B5', boxBg: on ? brand : '#FFFFFF', divider: i === CONTACTS.length - 1 ? '0' : '1px solid #F0F1F3',
+        toggle: function () { var m = Object.assign({}, gm); if (m[c.id]) delete m[c.id]; else m[c.id] = true; set({ gnMembers: m }); } }); }),
+      gnBlocked: gnBlocked, gnOpacity: gnBlocked ? '0.45' : '1', gnCta: gCount ? 'Create and invite ' + gCount + (gCount > 1 ? ' members' : ' member') : 'Create group',
+      gnCreate: function () {
+        if (gnBlocked) return;
+        var name = s.gnName.trim(), words = name.split(/\s+/);
+        var mem = CONTACTS.filter(function (c) { return gm[c.id]; });
+        var id = 'cg' + ((s.customGroups || []).length + 1);
+        var g = { id: id, name: name, mono: (words[0].charAt(0) + (words[1] ? words[1].charAt(0) : words[0].charAt(1) || '')).toUpperCase(), bg: '#DCEBFB', fg: '#0F3F66',
+          cadence: (mem.length + 1) + ' members · ' + fmt(gEach) + ' ' + cad + (gGoal ? ' · goal ' + fmt(gGoal) : ''), target: cad === 'weekly' ? gEach * 4 : gEach, saved: 0, month: 0,
+          number: '4410903' + String(50100 + (s.customGroups || []).length), members: mem.map(function (c) { return { name: c.name, short: c.short, bg: c.bg, total: 0 }; }) };
+        set({ customGroups: (s.customGroups || []).concat([g]), overlay: 'done', doneKind: 'groupNew', doneInfo: { count: mem.length }, afterDone: 'groups', shareMsg: '',
+          receipt: { amount: '', ref: '', rows: [['Group', name], ['Members', mem.map(function (c) { return c.name.split(' ')[0]; }).join(', ')], ['Each member pays', fmt(gEach) + ' ' + cad]].concat(gGoal ? [['Goal', fmt(gGoal)]] : []).concat([['Invites sent by', 'Mulla and SMS']]) } });
+      }
+    });
+    // loan details + schedule
+    var isLoanAcct = (s.acctKey || 'current') === 'loan';
+    V2.acctIsLoan = isLoanAcct; V2.acctNotLoan = !isLoanAcct;
+    if (isLoanAcct) {
+      var sched = [], paidLeft = loan ? loan.paid : 0, dueFound = false, dueNow = 0, notYet = 0;
+      if (loan) {
+        var n = loan.term || 1, each = Math.round(loan.total / n), start = loan.start || Date.now();
+        for (var i = 0; i < n; i++) {
+          var amtI = i === n - 1 ? loan.total - each * (n - 1) : each;
+          var cover = Math.min(paidLeft, amtI); paidLeft -= cover;
+          var dd = new Date(start); dd.setDate(dd.getDate() + 30 * (i + 1));
+          var st, bgc, fgc;
+          if (cover >= amtI - 1) { st = 'Paid'; bgc = '#E1EEFA'; fgc = '#0F4C81'; }
+          else if (!dueFound) { dueFound = true; dueNow = amtI - cover; st = cover > 0 ? 'Due · ' + fmt(amtI - cover) + ' left' : 'Due'; bgc = '#FDF0C2'; fgc = '#5C4300'; }
+          else { notYet += amtI - cover; st = 'Not yet due'; bgc = '#F3F4F6'; fgc = '#4B5563'; }
+          sched.push({ n: String(i + 1), amount: fmt(amtI), date: dayText(dd), status: st, pillBg: bgc, pillFg: fgc, divider: i === n - 1 ? '0' : '1px solid #F0F1F3' });
+        }
+      }
+      V2.loanSched = sched; V2.loanNoSched = !loan;
+      V2.loanTiles = [{ label: 'Repaid', value: fmt(loan ? loan.paid : 0), bg: '#E1EEFA', color: '#0F4C81' }, { label: 'Due now', value: fmt(dueNow), bg: '#FDF0C2', color: '#5C4300' }, { label: 'Not yet due', value: fmt(notYet), bg: '#F3F4F6', color: '#1F2937' }];
+      V2.acctRows = rowsOf([['Account name', 'Aline Ingabire'], ['Account number', fmtAcct(ACCTS.loan.number)], ['Lender', 'Mulla Loans'], ['Borrowed', fmt(loan ? loan.principal : 0)], ['Service fee', fmt(loan ? loan.total - loan.principal : 0)],
+        ['Total to repay', fmt(loan ? loan.total : 0)], ['You owe', fmt(owed)], ['Term', loan ? loan.term + (loan.term > 1 ? ' months' : ' month') : '—'], ['Loan limit', fmt(s.limit)], ['Status', loan ? 'Active' : 'No active loan']]);
+      V2.acctLoanActionLabel = owed > 0 ? 'Make a payment' : 'Borrow';
+      V2.acctLoanAction = function () { set({ overlay: 'loan', prev: null, loanMode: owed > 0 ? 'repay' : 'borrow', loanInput: '' }); };
+    }
     // ---- back
     V2.back = function () {
       var p = s.prev, ret = (p === 'notifs' || p === 'buy' || p === 'board' || p === 'groups') ? p : null;
       if (ov === 'notifs') { set({ overlay: null }); return; }
-      if (ov === 'buyProvider') { set({ overlay: 'buy' }); return; }
+      if (ov === 'buyProvider' || ov === 'svc' || ov === 'airtime') { set({ overlay: 'buy' }); return; }
+      if (ov === 'ussd') { set({ overlay: 'airtime' }); return; }
+      if (ov === 'groupNew') { set({ overlay: 'groups' }); return; }
+      if (ov === 'confirm' && ck === 'svc') { set({ overlay: 'svc', pin: '' }); return; }
+      if (ov === 'confirm' && ck === 'airtime') { set({ overlay: s.airPackSel ? 'ussd' : 'airtime', pin: '' }); return; }
       if (ov === 'board') { set({ overlay: p === 'groups' ? 'groups' : p === 'notifs' ? 'notifs' : null, prev: p === 'groups' ? null : null }); return; }
       if (ov === 'groups') { set({ overlay: null, prev: null }); return; }
       if (ov === 'move' || ov === 'acct' || ov === 'request' || ov === 'stmt' || ov === 'loan') { set({ overlay: ret, prev: ret === 'board' ? 'groups' : null }); return; }
