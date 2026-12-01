@@ -482,6 +482,46 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 </div>
 </sc-if>
 
+<!-- ============ BUY ============ -->
+<sc-if value="{{isBuy}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #F4F6F2;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #10201A; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Buy</span>
+  </div>
+  <div style="padding: 4px 20px 12px;">
+    <label style="display: flex; align-items: center; gap: 10px; height: 52px; border-radius: 14px; border: 1px solid #CBD3CC; background: #FFFFFF; padding: 0 14px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56655D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Search services</span>
+      <input type="search" onInput="{{onBuySearch}}" placeholder="Airtime, electricity, Irembo…" style="flex: 1; min-width: 0; height: 48px; border: 0; outline: none; background: transparent; font-size: 17px; color: #10201A; font-family: inherit;">
+    </label>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px 28px; display: flex; flex-direction: column; gap: 18px;">
+    <sc-for list="{{buyGroups}}" as="g" hint-placeholder-count="3">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #56655D;">{{g.title}}</span>
+        <div style="background: #FFFFFF; border: 1px solid #E2E7E1; border-radius: 20px; padding: 2px 8px;">
+          <sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+            <button onClick="{{it.pick}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{it.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 12px 8px; cursor: pointer; color: #10201A;">
+              <span style="width: 42px; height: 42px; border-radius: 12px; background: {{it.bg}}; color: #10201A; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;">{{it.short}}</span>
+              <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
+                <span style="font-weight: 600; font-size: 16px;">{{it.name}}</span>
+                <span style="font-size: 14px; color: #56655D;">{{it.phone}}</span>
+              </span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56655D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+    <sc-if value="{{buyEmpty}}" hint-placeholder-val="{{ false }}">
+      <span style="padding: 24px 0; text-align: center; font-size: 16px; color: #56655D;">Nothing matches that search yet.</span>
+    </sc-if>
+    <span style="font-size: 14px; line-height: 1.5; color: #56655D;">These are proposed services for Mulla, subject to provider integrations and commercial agreements.</span>
+  </div>
+</div>
+</sc-if>
+
 <!-- ============ CONTACTS ============ -->
 <sc-if value="{{isContacts}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #F4F6F2;">
@@ -975,12 +1015,39 @@ var BILLERS = [
   { id: 'b3', name: 'Airtime top-up', short: 'AT', phone: 'Any Rwandan number', bg: '#CDEB6A' },
   { id: 'b4', name: 'TV subscription', short: 'TV', phone: 'Smart card number needed', bg: '#EBDDF3' }
 ];
-var BUY = [
-  { id: 'b3', name: 'Airtime', short: 'AT', phone: 'MTN or Airtel, any number', bg: '#CDEB6A' },
-  { id: 'd1', name: 'Data bundles', short: 'DB', phone: 'Daily, weekly and monthly', bg: '#D6E4F7' },
-  { id: 'b1', name: 'Electricity token', short: 'EL', phone: 'Cash power, meter number needed', bg: '#FCE3C4' },
-  { id: 'b4', name: 'TV subscription', short: 'TV', phone: 'Smart card number needed', bg: '#EBDDF3' }
+var BUY_GROUPS = [
+  { title: 'Phone & internet', bg: '#DCEBFB', items: [
+    ['Airtime', 'MTN, Airtel'], ['Voice Packs', 'MTN, Airtel'], ['Data Bundles', 'MTN, Airtel'], ['SMS Bundles', 'MTN, Airtel'],
+    ['Internet', 'Canalbox, Liquid Telecom, MTN, Airtel'] ] },
+  { title: 'Home & utilities', bg: '#FCE3C4', items: [
+    ['Electricity', 'REG / EUCL'], ['Water', 'WASAC'], ['Cooking Gas', 'Refills and deliveries'], ['Waste Collection', 'Monthly collection fees'] ] },
+  { title: 'TV & entertainment', bg: '#EBDDF3', items: [
+    ['Television', 'DStv, GOtv, StarTimes, Canal+'], ['Streaming', 'Netflix, Showmax'], ['Music', 'Spotify, Apple Music'], ['Gaming', 'PlayStation, Xbox, Steam'] ] },
+  { title: 'Tickets', bg: '#D6E4F7', items: [
+    ['Cinema Tickets', 'Movies near you'], ['Event Tickets', 'Concerts, sports and shows'], ['Bus Tickets', 'Intercity and regional'] ] },
+  { title: 'Getting around', bg: '#CDEB6A', items: [
+    ['Transport Card', 'Tap&Go'], ['Taxi & Moto', 'Yego, Move'], ['Fuel', 'SP, RUBiS, Engen, TotalEnergies'], ['EV Charging', 'Charging stations'], ['Parking', 'Street and paid parking'] ] },
+  { title: 'Government', bg: '#E3EAE4', items: [
+    ['Government Services', 'Irembo'], ['Taxes', 'RRA'], ['Traffic Fines', 'RNP'] ] },
+  { title: 'Insurance & pension', bg: '#FCEFD9', items: [
+    ['Health Insurance', 'Mutuelle de Santé'], ['Pension Contributions', 'RSSB, EjoHeza'], ['Insurance', 'Motor, home, life and more'] ] },
+  { title: 'Money', bg: '#E3F0E7', items: [
+    ['Loan Repayments', 'Your Mulla loan', 'repay'], ['Savings', 'Your Mulla savings account', 'savings'], ['SACCO Contributions', 'Your SACCO account'] ] },
+  { title: 'Education', bg: '#D6E4F7', items: [
+    ['School Fees', 'Primary and secondary'], ['University Fees', 'Tuition and registration'] ] },
+  { title: 'Shopping & lifestyle', bg: '#EBDDF3', items: [
+    ['Gift Cards', 'For friends and family'], ['Food Delivery', 'Restaurants near you'], ['Groceries', 'Supermarkets and markets'], ['Pharmacy', 'Medicine and health'],
+    ['Merchant Payments', 'Pay any Mulla merchant'], ['Memberships & Subscriptions', 'Gyms, clubs and more'], ['Donations', 'Churches and charities'] ] }
 ];
+var BUY = [];
+BUY_GROUPS.forEach(function (g, gi) {
+  g.items = g.items.map(function (it, ii) {
+    var words = it[0].replace(/&/g, ' ').split(/\s+/).filter(Boolean);
+    var o = { id: 'buy-' + gi + '-' + ii, name: it[0], phone: it[1], action: it[2] || null, bg: g.bg,
+      short: (words[0].charAt(0) + (words[1] ? words[1].charAt(0) : words[0].charAt(1))).toUpperCase() };
+    BUY.push(o); return o;
+  });
+});
 var ACCOUNTS = ['current', 'savings', 'group', 'loan'];
 var CARD_BG = { current: '#DCEBFB', loan: '#CFE3F8', savings: '#C3DBF5', group: '#B7D3F1' };
 var INIT = {
@@ -988,7 +1055,7 @@ var INIT = {
   tab: 'home', overlay: null, prev: null,
   balance: 248500, hidden: false,
   saved: 50000, groupPaid: 7, youPaid: false,
-  buyMode: false, limit: 150000, loan: { principal: 100000, total: 106000, paid: 53000, term: 2, installment: 53000, due: 'Wed, 30 Dec' },
+  buyMode: false, buyQuery: '', limit: 150000, loan: { principal: 100000, total: 106000, paid: 53000, term: 2, installment: 53000, due: 'Wed, 30 Dec' },
   amountMode: 'send', topupTarget: 'current', fromContacts: false,
   sendTo: 'c1', amountStr: '',
   confirmKind: null, doneKind: null, doneInfo: null,
@@ -1047,7 +1114,8 @@ class Component extends DCLogic {
     var goTab = function (tab) { return function () { set({ tab: tab, overlay: null }); }; };
     var open = function (o, extra) { set(Object.assign({ overlay: o, prev: ov }, extra || {})); };
     var back = function () {
-      if (ov === 'sendAmount') set({ overlay: s.amountMode === 'topup' ? null : (s.fromContacts ? 'contacts' : 'sendPick') });
+      if (ov === 'sendAmount') set({ overlay: s.buyMode ? 'buy' : s.amountMode === 'topup' ? null : (s.fromContacts ? 'contacts' : 'sendPick') });
+      else if (ov === 'confirm' && s.confirmKind === 'repay' && s.prev === 'buy') set({ overlay: 'buy' });
       else if (ov === 'confirm' && (s.confirmKind === 'send' || s.confirmKind === 'topup')) set({ overlay: 'sendAmount' });
       else if (ov === 'confirm' && s.confirmKind === 'contribute' && s.prev === 'group') set({ overlay: 'group' });
       else set({ overlay: null });
@@ -1177,7 +1245,18 @@ class Component extends DCLogic {
     var tabW = function (t) { return s.tab === t ? '600' : '500'; };
 
     // stacked account cards
-    var topup = function (k) { return function () { open('sendAmount', { amountMode: 'topup', topupTarget: k, amountStr: '' }); }; };
+    var topup = function (k) { return function () { open('sendAmount', { amountMode: 'topup', topupTarget: k, amountStr: '', buyMode: false }); }; };
+    var q = (s.buyQuery || '').trim().toLowerCase();
+    var buyGroups = BUY_GROUPS.map(function (g) {
+      var items = g.items.filter(function (it) { return !q || (it.name + ' ' + it.phone + ' ' + g.title).toLowerCase().indexOf(q) >= 0; });
+      return { title: g.title, items: items.map(function (it, i) {
+        return Object.assign({}, it, { divider: i === items.length - 1 ? '0' : '1px solid #EDF0EC', pick: function () {
+          if (it.action === 'repay' && loan) { set({ overlay: 'confirm', confirmKind: 'repay', prev: 'buy' }); return; }
+          if (it.action === 'savings') { set({ overlay: 'sendAmount', amountMode: 'topup', topupTarget: 'savings', amountStr: '', buyMode: true }); return; }
+          set({ sendTo: it.id, amountStr: '', overlay: 'sendAmount', amountMode: 'send', payMode: true, buyMode: true, fromContacts: false });
+        } });
+      }) };
+    }).filter(function (g) { return g.items.length > 0; });
     var fmtH = function (n) { return s.hidden ? 'RWF ••••••' : fmt(n); };
     var loanLeft = loan ? loan.total - loan.paid : 0;
     var ACC = {
@@ -1223,7 +1302,9 @@ class Component extends DCLogic {
       loanStatValue: loan ? fmt(loan.total - loan.paid) : fmt(s.limit),
 
       cards: cards, dots: dots, onCardScroll: onCardScroll,
-      openBuy: function () { open('sendPick', { amountStr: '', payMode: true, buyMode: true, amountMode: 'send', fromContacts: false }); },
+      openBuy: function () { open('buy', { buyQuery: '' }); },
+      isBuy: ov === 'buy', buyGroups: buyGroups, buyEmpty: buyGroups.length === 0,
+      onBuySearch: function (e) { set({ buyQuery: (e && e.target && e.target.value) || '' }); },
       openSend: function () { open('sendPick', { amountStr: '', payMode: false, buyMode: false, amountMode: 'send', fromContacts: false }); },
       openRequest: function () { open('receive', { copied: false }); },
       openContacts: function () { open('contacts'); },
