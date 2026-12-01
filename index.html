@@ -1962,7 +1962,7 @@ BUY_GROUPS.forEach(function (g, gi) {
     BUY.push(o); return o;
   });
 });
-var ACCOUNTS = ['current', 'savings', 'group', 'loan'];
+var ACCOUNTS = ['current', 'loan', 'group', 'savings'];
 var CARD_BG = { current: '#DCEBFB', loan: '#CFE3F8', savings: '#C3DBF5', group: '#B7D3F1' };
 function txAt(daysAgo, h, m) { var d = new Date(); d.setHours(h, m, 0, 0); d.setDate(d.getDate() - daysAgo); return d.getTime(); }
 var MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
