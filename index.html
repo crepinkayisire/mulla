@@ -97,9 +97,9 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <span style="width: 56px; height: 56px; border-radius: 28px; border: 1.5px solid rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17"></path><path d="M16 17H7V8"></path></svg></span>
       <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;">Request</span>
     </button>
-    <button onClick="{{openContacts}}" style="border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; color: #FFFFFF;">
-      <span style="width: 56px; height: 56px; border-radius: 28px; border: 1.5px solid rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.3c2.1.7 3.5 2.8 3.5 5.7"></path></svg></span>
-      <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;">Contacts</span>
+    <button onClick="{{openBuy}}" style="border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; color: #FFFFFF;">
+      <span style="width: 56px; height: 56px; border-radius: 28px; border: 1.5px solid rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg></span>
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;">Buy</span>
     </button>
     <button onClick="{{openMore}}" style="border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; color: #FFFFFF;">
       <span style="width: 56px; height: 56px; border-radius: 28px; border: 1.5px solid rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>
@@ -527,7 +527,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
             <sc-if value="{{m.iLoans}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M12 3 3 8h18z"></path><path d="M6 10v8M10 10v8M14 10v8M18 10v8"></path></svg></sc-if>
             <sc-if value="{{m.iGroups}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.3c2.1.7 3.5 2.8 3.5 5.7"></path></svg></sc-if>
             <sc-if value="{{m.iActivity}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"></path><path d="M4 6h.01M4 12h.01M4 18h.01"></path></svg></sc-if>
-            <sc-if value="{{m.iAirtime}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg></sc-if>
+            <sc-if value="{{m.iContacts}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.3c2.1.7 3.5 2.8 3.5 5.7"></path></svg></sc-if>
           </span>
           {{m.label}}
         </button>
@@ -975,6 +975,12 @@ var BILLERS = [
   { id: 'b3', name: 'Airtime top-up', short: 'AT', phone: 'Any Rwandan number', bg: '#CDEB6A' },
   { id: 'b4', name: 'TV subscription', short: 'TV', phone: 'Smart card number needed', bg: '#EBDDF3' }
 ];
+var BUY = [
+  { id: 'b3', name: 'Airtime', short: 'AT', phone: 'MTN or Airtel, any number', bg: '#CDEB6A' },
+  { id: 'd1', name: 'Data bundles', short: 'DB', phone: 'Daily, weekly and monthly', bg: '#D6E4F7' },
+  { id: 'b1', name: 'Electricity token', short: 'EL', phone: 'Cash power, meter number needed', bg: '#FCE3C4' },
+  { id: 'b4', name: 'TV subscription', short: 'TV', phone: 'Smart card number needed', bg: '#EBDDF3' }
+];
 var ACCOUNTS = ['current', 'savings', 'group', 'loan'];
 var CARD_BG = { current: '#DCEBFB', loan: '#CFE3F8', savings: '#C3DBF5', group: '#B7D3F1' };
 var INIT = {
@@ -982,7 +988,7 @@ var INIT = {
   tab: 'home', overlay: null, prev: null,
   balance: 248500, hidden: false,
   saved: 50000, groupPaid: 7, youPaid: false,
-  limit: 150000, loan: { principal: 100000, total: 106000, paid: 53000, term: 2, installment: 53000, due: 'Wed, 30 Dec' },
+  buyMode: false, limit: 150000, loan: { principal: 100000, total: 106000, paid: 53000, term: 2, installment: 53000, due: 'Wed, 30 Dec' },
   amountMode: 'send', topupTarget: 'current', fromContacts: false,
   sendTo: 'c1', amountStr: '',
   confirmKind: null, doneKind: null, doneInfo: null,
@@ -1015,8 +1021,8 @@ class Component extends DCLogic {
     var headTop = brand.toUpperCase() === '#1670B0' ? '#1F86C6' : brand;
     var ov = s.overlay;
     var amt = parseInt(s.amountStr || '0', 10) || 0;
-    var contact = CONTACTS.concat(BILLERS).filter(function (c) { return c.id === s.sendTo; })[0] || CONTACTS[0];
-    var pickSource = s.payMode ? BILLERS : CONTACTS;
+    var contact = CONTACTS.concat(BILLERS, BUY).filter(function (c) { return c.id === s.sendTo; })[0] || CONTACTS[0];
+    var pickSource = s.buyMode ? BUY : s.payMode ? BILLERS : CONTACTS;
     var loan = s.loan;
     var groupPaid = s.groupPaid + (s.youPaid ? 1 : 0);
 
@@ -1100,7 +1106,7 @@ class Component extends DCLogic {
     var confirm = function () {
       if (ck === 'send') {
         var add = self.addTxn(s, 'out', (s.payMode ? '' : 'To ') + contact.name, -amt);
-        set(Object.assign({ balance: s.balance - amt, overlay: 'done', doneKind: s.payMode ? 'pay' : 'send', doneInfo: { amt: amt, name: contact.name } }, add));
+        set(Object.assign({ balance: s.balance - amt, overlay: 'done', doneKind: s.buyMode ? 'buy' : s.payMode ? 'pay' : 'send', doneInfo: { amt: amt, name: contact.name } }, add));
       } else if (ck === 'contribute') {
         var add2 = self.addTxn(s, 'save', 'Abaturanyi Savings', -10000);
         set(Object.assign({ balance: s.balance - 10000, saved: s.saved + 10000, youPaid: true, overlay: 'done', doneKind: 'contribute' }, add2));
@@ -1127,6 +1133,7 @@ class Component extends DCLogic {
     // done content
     var dk = s.doneKind, di = s.doneInfo || {}, doneTitle = 'Done', doneBody = '';
     if (dk === 'topup') { doneTitle = 'Top-up complete'; doneBody = fmt(di.amt || 0) + ' has been added to your ' + (di.name || '') + '.'; }
+    else if (dk === 'buy') { doneTitle = 'Purchase complete'; doneBody = fmt(di.amt || 0) + ' of ' + (di.name || '') + ' bought. Your receipt is in Activity.'; }
     else if (dk === 'pay') { doneTitle = 'Payment made'; doneBody = fmt(di.amt || 0) + ' paid for ' + (di.name || '') + '. Your receipt is in Activity.'; }
     else if (dk === 'send') { doneTitle = 'Money sent'; doneBody = fmt(di.amt || 0) + ' is on its way to ' + (di.name || '') + '. They\'ll get a text right away.'; }
     else if (dk === 'contribute') { doneTitle = 'Contribution paid'; doneBody = 'Your week 6 payment to Abaturanyi Savings is in. ' + groupPaid + ' of 12 members have paid.'; }
@@ -1216,15 +1223,16 @@ class Component extends DCLogic {
       loanStatValue: loan ? fmt(loan.total - loan.paid) : fmt(s.limit),
 
       cards: cards, dots: dots, onCardScroll: onCardScroll,
-      openSend: function () { open('sendPick', { amountStr: '', payMode: false, amountMode: 'send', fromContacts: false }); },
+      openBuy: function () { open('sendPick', { amountStr: '', payMode: true, buyMode: true, amountMode: 'send', fromContacts: false }); },
+      openSend: function () { open('sendPick', { amountStr: '', payMode: false, buyMode: false, amountMode: 'send', fromContacts: false }); },
       openRequest: function () { open('receive', { copied: false }); },
       openContacts: function () { open('contacts'); },
       openMore: function () { open('more'); },
       isContacts: ov === 'contacts', isMore: ov === 'more',
-      contactRows: CONTACTS.map(function (c, i) { return Object.assign({}, c, { divider: i === CONTACTS.length - 1 ? '0' : '1px solid #EDF0EC', send: function () { set({ sendTo: c.id, amountStr: '', overlay: 'sendAmount', amountMode: 'send', payMode: false, fromContacts: true }); } }); }),
+      contactRows: CONTACTS.map(function (c, i) { return Object.assign({}, c, { divider: i === CONTACTS.length - 1 ? '0' : '1px solid #EDF0EC', send: function () { set({ sendTo: c.id, amountStr: '', overlay: 'sendAmount', amountMode: 'send', payMode: false, buyMode: false, fromContacts: true }); } }); }),
       moreItems: [
-        { label: 'Pay bills', iPay: true, go: function () { open('sendPick', { amountStr: '', payMode: true, amountMode: 'send', fromContacts: false }); } },
-        { label: 'Airtime', iAirtime: true, go: function () { set({ sendTo: 'b3', amountStr: '', overlay: 'sendAmount', amountMode: 'send', payMode: true, fromContacts: false }); } },
+        { label: 'Pay bills', iPay: true, go: function () { open('sendPick', { amountStr: '', payMode: true, buyMode: false, amountMode: 'send', fromContacts: false }); } },
+        { label: 'Contacts', iContacts: true, go: function () { open('contacts'); } },
         { label: 'Borrow', iBorrow: true, go: function () { open('loanApply', { loanAmt: Math.min(50000, s.limit), loanTerm: 1 }); } },
         { label: 'Loans', iLoans: true, go: goTab('loans') },
         { label: 'Savings groups', iGroups: true, go: goTab('groups') },
@@ -1233,10 +1241,11 @@ class Component extends DCLogic {
       amountTo: isTopup ? tgt : contact,
       amountTitle: isTopup ? 'Top up ' + tgt.name : 'How much?',
       openPay: function () { open('sendPick', { amountStr: '', payMode: true }); },
-      pickTitle: s.payMode ? 'Pay a bill' : 'Send money',
-      pickInputLabel: s.payMode ? 'Search billers' : 'Phone number or name',
-      pickPlaceholder: s.payMode ? 'Electricity, water, airtime…' : '078 000 0000',
+      pickTitle: s.buyMode ? 'Buy' : s.payMode ? 'Pay a bill' : 'Send money',
+      pickInputLabel: s.buyMode ? 'What do you want to buy?' : s.payMode ? 'Search billers' : 'Phone number or name',
+      pickPlaceholder: s.buyMode ? 'Airtime, data, electricity…' : s.payMode ? 'Electricity, water, airtime…' : '078 000 0000',
       pickListLabel: s.payMode ? 'Popular' : 'Recent',
+      buyMode: s.buyMode,
       openReceive: function () { open('receive', { copied: false }); },
       openGroup: function () { open('group'); },
       openLoanApply: function () { open('loanApply', { loanAmt: Math.min(50000, s.limit), loanTerm: 1 }); },
