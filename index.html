@@ -65,9 +65,10 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     <div style="position: relative; margin: 0 -20px; display: flex; flex-direction: column; gap: 12px;">
       <div class="mulla-scroll" onScroll="{{onCardScroll}}" aria-label="Your accounts" style="display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; padding: 0 20px; -webkit-overflow-scrolling: touch;">
         <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
-          <div style="flex: 0 0 316px; height: 216px; box-sizing: border-box; scroll-snap-align: start; border-radius: 24px; padding: 16px 16px 16px 18px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px rgba(8, 40, 80, 0.18); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between;">
+          <div style="position: relative; flex: 0 0 316px; height: 172px; box-sizing: border-box; scroll-snap-align: start; border-radius: 24px; padding: 16px 16px 16px 18px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px rgba(8, 40, 80, 0.18); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between;">
             <div style="display: flex; align-items: center; gap: 4px;">
-              <button onClick="{{c.details}}" aria-label="{{c.name}} details" style="flex: 1; min-width: 0; text-align: left; border: 0; background: transparent; padding: 0; color: #FFFFFF; display: flex; align-items: center; gap: 10px; cursor: pointer; font-family: inherit;">
+              <button onClick="{{c.details}}" aria-label="{{c.name}} details" style="position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border: 0; border-radius: 24px; background: transparent; cursor: pointer; padding: 0;"></button>
+              <div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; pointer-events: none;">
                 <span style="width: 36px; height: 36px; border-radius: 12px; background: rgba(255, 255, 255, 0.22); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                   <sc-if value="{{c.isCurrent}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"></rect><path d="M3 10h18"></path><path d="M16 14.5h2"></path></svg></sc-if>
                   <sc-if value="{{c.isLoan}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg></sc-if>
@@ -78,20 +79,16 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
                   <span style="font-weight: 600; font-size: 17px;">{{c.name}}</span>
                   <span style="font-size: 13px; color: rgba(255, 255, 255, 0.88); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{c.acctLine}}</span>
                 </span>
-              </button>
+              </div>
               <sc-if value="{{c.isCurrent}}">
-                <button onClick="{{toggleHide}}" aria-label="{{hideLabel}}" style="width: 44px; height: 44px; margin-right: -6px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;">
+                <button onClick="{{toggleHide}}" aria-label="{{hideLabel}}" style="position: relative; z-index: 2; width: 44px; height: 44px; margin-right: -6px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;">
                   <sc-if value="{{balShown}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if><sc-if value="{{balHidden}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2"></path><path d="M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7c1.9 0 3.6-.6 5-1.5"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></sc-if>
                 </button>
               </sc-if>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 2px;">
+            <div style="display: flex; flex-direction: column; gap: 2px; pointer-events: none;">
               <span style="font-size: 15px; color: rgba(255, 255, 255, 0.88);">{{c.label}}</span>
               <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.8px; line-height: 1.15;">{{c.big}}</span>
-            </div>
-            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
-              <button onClick="{{c.primary}}" style="height: 42px; border: 0; border-radius: 21px; background: #FFFFFF; color: #0F3F66; font-weight: 700; font-size: 15px; cursor: pointer;">{{c.primaryLabel}}</button>
-              <button onClick="{{c.secondary}}" style="height: 42px; border: 1.5px solid rgba(255, 255, 255, 0.85); border-radius: 21px; background: transparent; color: #FFFFFF; font-weight: 600; font-size: 15px; cursor: pointer;">{{c.secondaryLabel}}</button>
             </div>
           </div>
         </sc-for>
@@ -699,6 +696,14 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: 0.5px;">{{acctView.numberText}}</span>
     </div>
     </sc-if>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+      <span style="font-size: 15px; color: #6B7280;">{{acctBalLabel}}</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -1px;">{{acctBalText}}</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+      <button onClick="{{acctTopup}}" style="height: 52px; border: 0; border-radius: 26px; background: {{brand}}; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer;">Top up</button>
+      <button onClick="{{acctWithdraw}}" style="height: 52px; border: 1.5px solid #C9D2DE; border-radius: 26px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 16px; cursor: pointer;">Withdraw</button>
+    </div>
     <sc-if value="{{acctIsLoan}}" hint-placeholder-val="{{ false }}">
       <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
         <sc-for list="{{loanTiles}}" as="lt" hint-placeholder-count="3">
@@ -2657,7 +2662,7 @@ class Component extends DCLogic {
       if (pin.length < 5) return;
       var base = { pin: '', receiptHidden: false, shareMsg: '', receipt: { amount: confirmAmountNow, rows: confirmPairs, items: ck === 'sendForm' ? sendItemsClean : null, ref: 'MUL' + Date.now().toString(36).toUpperCase().slice(-8) } };
       if (ck === 'move') {
-        var upd = { overlay: 'done', doneKind: mk === 'topup' ? 'moveTopup' : mk === 'gborrow' ? 'gBorrow' : 'moveWithdraw', doneInfo: { amt: mAmt, name: mk === 'gborrow' ? curGroup.name : moveTo.name }, afterDone: (s.prev === 'board' || s.prev === 'groups') ? s.prev : null };
+        var upd = { overlay: 'done', doneKind: mk === 'topup' ? 'moveTopup' : mk === 'gborrow' ? 'gBorrow' : 'moveWithdraw', doneInfo: { amt: mAmt, name: mk === 'gborrow' ? curGroup.name : moveTo.name }, afterDone: (s.prev === 'board' || s.prev === 'groups' || s.prev === 'acct') ? s.prev : null };
         var gs = Object.assign({}, gState), cg = Object.assign({}, gs[curGroup.id] || {});
         var add;
         if (mk === 'topup' && ma === 'current') { upd.balance = s.balance + mAmt; add = self.addTxn(s, 'in', 'Top-up from MTN MoMo', mAmt); }
@@ -2720,7 +2725,7 @@ class Component extends DCLogic {
       current: { name: 'Current account', acctLine: 'Acc ' + fmtAcct(ACCTS.current.number), label: 'Available balance', big: fmtH(s.balance), primaryLabel: 'Top up', primary: openMove('topup', 'current'), secondaryLabel: 'Withdraw', secondary: openMove('withdraw', 'current'), details: openAcct('current') },
       savings: { name: 'Savings account', acctLine: 'Acc ' + fmtAcct(ACCTS.savings.number), label: 'Saved', big: fmtH(s.personalSaved), primaryLabel: 'Top up', primary: openMove('topup', 'savings'), secondaryLabel: 'Withdraw', secondary: openMove('withdraw', 'savings'), details: openAcct('savings') },
       group: { name: 'Group account', acctLine: GLIST.length + ' groups', label: 'Your contributions', big: fmtH(groupTotal), primaryLabel: 'Top up', primary: openGroups, secondaryLabel: 'Borrow', secondary: openGroups, details: openGroups },
-      loan: { name: 'Loan account', acctLine: 'Acc ' + fmtAcct(ACCTS.loan.number), label: 'You owe', big: fmtH(owed), primaryLabel: owed > 0 ? 'Repay' : 'Borrow', primary: openLoan(owed > 0 ? 'repay' : 'borrow'), secondaryLabel: 'Details', secondary: openAcct('loan'), details: openLoan(owed > 0 ? 'repay' : 'borrow') }
+      loan: { name: 'Loan account', acctLine: 'Acc ' + fmtAcct(ACCTS.loan.number), label: 'You owe', big: fmtH(owed), primaryLabel: owed > 0 ? 'Repay' : 'Borrow', primary: openLoan(owed > 0 ? 'repay' : 'borrow'), secondaryLabel: 'Details', secondary: openAcct('loan'), details: openAcct('loan') }
     };
     V2.cards = ACCOUNTS.map(function (k) { return Object.assign({}, cardDefs[k], { isCurrent: k === 'current', isLoan: k === 'loan', isSavings: k === 'savings', isGroup: k === 'group' }); });
     V2.balShown = !s.hidden; V2.balHidden = !!s.hidden;
@@ -2736,6 +2741,8 @@ class Component extends DCLogic {
     acctPairs = acctPairs.concat([['Status', 'Active'], ['Opened', 'Wed, 12 Mar 2025']]);
     V2.acctRows = rowsOf(acctPairs);
     V2.acctMsg = s.acctMsg || ''; V2.acctMsgShow = !!s.acctMsg;
+    V2.acctBalLabel = ak === 'savings' ? 'Saved' : 'Available balance'; V2.acctBalText = fmtH(bal(ak));
+    V2.acctTopup = openMove('topup', ak === 'savings' ? 'savings' : 'current'); V2.acctWithdraw = openMove('withdraw', ak === 'savings' ? 'savings' : 'current');
     V2.copyAcct = function () { copyText(av.number, 'Account number copied', 'acctMsg'); };
     V2.shareAcct = function () { shareText('My Mulla account', 'Pay me on Mulla\nName: Aline Ingabire\n' + av.name + ': ' + fmtAcct(av.number) + '\neKash: ' + MY_EKASH, 'acctMsg', 'Details copied. Paste them anywhere to share.'); };
 
@@ -3079,7 +3086,7 @@ class Component extends DCLogic {
     V2.openBorrow = function () { set({ overlay: 'loan', prev: null, loanMode: 'borrow', loanInput: '' }); };
     // ---- back
     V2.back = function () {
-      var p = s.prev, ret = (p === 'notifs' || p === 'buy' || p === 'board' || p === 'groups') ? p : null;
+      var p = s.prev, ret = (p === 'notifs' || p === 'buy' || p === 'board' || p === 'groups' || p === 'acct') ? p : null;
       if (ov === 'notifs') { set({ overlay: null }); return; }
       if (ov === 'buyProvider' || ov === 'svc' || ov === 'airtime') { set({ overlay: 'buy' }); return; }
       if (ov === 'ussd') { set({ overlay: 'airtime' }); return; }
