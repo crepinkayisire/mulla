@@ -797,22 +797,18 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     </sc-if>
     <sc-if value="{{secGroups}}" hint-placeholder-val="{{ false }}">
       <sc-for list="{{groupCards}}" as="g" hint-placeholder-count="3">
-        <div style="flex-shrink: 0; border: 1px solid #E5E7EB; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
-          <button onClick="{{g.open}}" style="width: 100%; text-align: left; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; cursor: pointer; color: #0F1B2D; font-family: inherit; padding: 0;">
+        <button onClick="{{g.open}}" style="width: 100%; text-align: left; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; cursor: pointer; color: #0F1B2D; font-family: inherit; flex-shrink: 0; border: 1px solid #E5E7EB; border-radius: 20px; padding: 16px; flex-direction: column; align-items: stretch; gap: 12px;">
+          <span style="display: flex; align-items: center; gap: 12px;">
             <span style="width: 44px; height: 44px; border-radius: 14px; background: {{g.bg}}; color: {{g.fg}}; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{g.mono}}</span>
             <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><span style="font-weight: 700; font-size: 17px;">{{g.name}}</span><span style="font-size: 14px; color: #6B7280;">{{g.cadence}}</span></span>
             <span style="color: #9AA6B5;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span>
-          </button>
+          </span>
           <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 24px;">{{g.savedText}}</span>
-          <div style="display: flex; flex-direction: column; gap: 6px;">
-            <div style="height: 6px; border-radius: 3px; background: #EEF2F7; overflow: hidden;"><div style="height: 6px; border-radius: 3px; background: {{brand}}; width: {{g.pct}};"></div></div>
+          <span style="display: flex; flex-direction: column; gap: 6px;">
+            <span style="display: block; height: 6px; border-radius: 3px; background: #EEF2F7; overflow: hidden;"><span style="display: block; height: 6px; border-radius: 3px; background: {{btnBg}}; width: {{g.pct}};"></span></span>
             <span style="font-size: 14px; color: #6B7280;">This month · {{g.monthText}}</span>
-          </div>
-          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
-            <button onClick="{{g.topup}}" style="height: 44px; border: 0; border-radius: 22px; background: {{btnBg}}; color: #FFFFFF; font-weight: 700; font-size: 15px; cursor: pointer;">Top up</button>
-            <button onClick="{{g.borrow}}" disabled="{{g.borrowOff}}" style="height: 44px; border: 1.5px solid #C9D2DE; border-radius: 22px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer; opacity: {{g.borrowOpacity}};">Borrow</button>
-          </div>
-        </div>
+          </span>
+        </button>
       </sc-for>
       <button onClick="{{openGroupNew}}" style="flex-shrink: 0; height: 52px; border-radius: 16px; border: 1.5px dashed #9AA6B5; background: transparent; color: {{btnBg}}; font-weight: 700; font-size: 16px; cursor: pointer;">+ Create a group</button>
     </sc-if>
@@ -1062,8 +1058,8 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <div style="height: 8px; border-radius: 4px; background: #EEF2F7; overflow: hidden;"><div style="height: 8px; border-radius: 4px; background: {{brand}}; width: {{bd.pct}};"></div></div>
       <span style="font-size: 14px; color: #6B7280;">{{bd.borrowLine}}</span>
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
-          <button onClick="{{bd.topup}}" style="height: 44px; border: 0; border-radius: 22px; background: {{btnBg}}; color: #FFFFFF; font-weight: 700; font-size: 15px; cursor: pointer;">Top up</button>
-          <button onClick="{{bd.borrow}}" disabled="{{bd.borrowOff}}" style="height: 44px; border: 1.5px solid #C9D2DE; border-radius: 22px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer; opacity: {{bd.borrowOpacity}};">Borrow</button>
+          <button onClick="{{bd.b1}}" disabled="{{bd.b1Off}}" style="height: 46px; border: 0; border-radius: 23px; background: {{btnBg}}; color: #FFFFFF; font-weight: 700; font-size: 15px; cursor: pointer; opacity: {{bd.b1Op}};">{{bd.b1Label}}</button>
+          <button onClick="{{bd.b2}}" disabled="{{bd.b2Off}}" style="height: 46px; border: 1.5px solid #C9D2DE; border-radius: 23px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer; opacity: {{bd.b2Op}};">{{bd.b2Label}}</button>
         </div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 8px;">
@@ -1671,19 +1667,18 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     </div>
     <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Your groups</span>
     <sc-for list="{{glGroups}}" as="g" hint-placeholder-count="3">
-      <div style="flex-shrink: 0; border: 1px solid #E5E7EB; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
-        <div style="display: flex; align-items: center; gap: 12px;">
+      <button onClick="{{g.open}}" style="width: 100%; text-align: left; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; cursor: pointer; color: #0F1B2D; font-family: inherit; flex-shrink: 0; border: 1px solid #E5E7EB; border-radius: 20px; padding: 16px; flex-direction: column; align-items: stretch; gap: 10px;">
+        <span style="display: flex; align-items: center; gap: 12px;">
           <span style="width: 44px; height: 44px; border-radius: 14px; background: {{g.bg}}; color: {{g.fg}}; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{g.mono}}</span>
-          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><span style="font-weight: 700; font-size: 16px;">{{g.name}}</span><span style="font-size: 14px; color: #6B7280;">{{g.cadence}}</span></span>
-        </div>
-        <span style="font-size: 14px; color: #6B7280;">{{g.label}}</span>
+          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><span style="font-weight: 700; font-size: 16px;">{{g.name}}</span><span style="font-size: 14px; color: #6B7280;">{{g.label}}</span></span>
+          <span style="color: #9AA6B5;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span>
+        </span>
         <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 24px;">{{g.amount}}</span>
-        <span style="font-size: 14px; color: #3E4A5A;">{{g.sub}}</span>
-        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
-          <button onClick="{{g.repay}}" disabled="{{g.repayOff}}" style="height: 44px; border: 0; border-radius: 22px; background: {{btnBg}}; color: #FFFFFF; font-weight: 700; font-size: 15px; cursor: pointer; opacity: {{g.repayOp}};">Repay</button>
-          <button onClick="{{g.borrow}}" disabled="{{g.borrowOff}}" style="height: 44px; border: 1.5px solid #C9D2DE; border-radius: 22px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer; opacity: {{g.borrowOp}};">Borrow</button>
-        </div>
-      </div>
+        <span style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="display: block; height: 6px; border-radius: 3px; background: #EEF2F7; overflow: hidden;"><span style="display: block; height: 6px; border-radius: 3px; background: {{g.barColor}}; width: {{g.pct}};"></span></span>
+          <span style="font-size: 14px; color: #6B7280;">{{g.sub}}</span>
+        </span>
+      </button>
     </sc-for>
     <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Borrowing and repayments</span>
     <div style="display: flex; flex-direction: column;">
@@ -1756,22 +1751,18 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     </div>
     <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Your groups</span>
       <sc-for list="{{groupCards}}" as="g" hint-placeholder-count="3">
-        <div style="flex-shrink: 0; border: 1px solid #E5E7EB; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
-          <button onClick="{{g.open}}" style="width: 100%; text-align: left; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; cursor: pointer; color: #0F1B2D; font-family: inherit; padding: 0;">
+        <button onClick="{{g.open}}" style="width: 100%; text-align: left; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; cursor: pointer; color: #0F1B2D; font-family: inherit; flex-shrink: 0; border: 1px solid #E5E7EB; border-radius: 20px; padding: 16px; flex-direction: column; align-items: stretch; gap: 12px;">
+          <span style="display: flex; align-items: center; gap: 12px;">
             <span style="width: 44px; height: 44px; border-radius: 14px; background: {{g.bg}}; color: {{g.fg}}; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{g.mono}}</span>
             <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><span style="font-weight: 700; font-size: 17px;">{{g.name}}</span><span style="font-size: 14px; color: #6B7280;">{{g.cadence}}</span></span>
             <span style="color: #9AA6B5;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span>
-          </button>
+          </span>
           <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 24px;">{{g.savedText}}</span>
-          <div style="display: flex; flex-direction: column; gap: 6px;">
-            <div style="height: 6px; border-radius: 3px; background: #EEF2F7; overflow: hidden;"><div style="height: 6px; border-radius: 3px; background: {{brand}}; width: {{g.pct}};"></div></div>
+          <span style="display: flex; flex-direction: column; gap: 6px;">
+            <span style="display: block; height: 6px; border-radius: 3px; background: #EEF2F7; overflow: hidden;"><span style="display: block; height: 6px; border-radius: 3px; background: {{btnBg}}; width: {{g.pct}};"></span></span>
             <span style="font-size: 14px; color: #6B7280;">This month · {{g.monthText}}</span>
-          </div>
-          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
-            <button onClick="{{g.topup}}" style="height: 44px; border: 0; border-radius: 22px; background: {{btnBg}}; color: #FFFFFF; font-weight: 700; font-size: 15px; cursor: pointer;">Top up</button>
-            <button onClick="{{g.borrow}}" disabled="{{g.borrowOff}}" style="height: 44px; border: 1.5px solid #C9D2DE; border-radius: 22px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer; opacity: {{g.borrowOpacity}};">Borrow</button>
-          </div>
-        </div>
+          </span>
+        </button>
       </sc-for>
       <button onClick="{{openGroupNew}}" style="flex-shrink: 0; height: 52px; border-radius: 16px; border: 1.5px dashed #9AA6B5; background: transparent; color: {{btnBg}}; font-weight: 700; font-size: 16px; cursor: pointer;">+ Create a group</button>
     <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Group savings history</span>
@@ -3407,18 +3398,18 @@ class Component extends DCLogic {
     var moveTo = mk === 'topup' ? acctParty(ma) : (ma === 'current' ? MOMO : acctParty('current'));
     if (ma === 'group') {
       var gp = { name: curGroup.name, line: curGroup.cadence, mono: curGroup.mono, bg: curGroup.bg, fg: curGroup.fg, inst: 'Mulla', number: fmtAcct(curGroup.number), logo: '', noLogo: true };
-      if (mk === 'gborrow') { moveFrom = gp; moveTo = acctParty('current'); } else if (mk === 'grepay') { moveFrom = acctParty('current'); moveTo = gp; } else moveTo = gp;
+      if (mk === 'gborrow') { moveFrom = gp; moveTo = acctParty('current'); } else if (mk === 'grepay') { moveFrom = acctParty('current'); moveTo = gp; } else if (mk === 'gwithdraw') { moveFrom = gp; moveTo = acctParty('current'); } else moveTo = gp;
     }
     var mAmt = parseInt(s.moveAmt || '0', 10) || 0;
-    var srcBal = mk === 'grepay' ? Math.min(s.balance, curGroup.debt || 0) : mk === 'gborrow' ? curGroup.cap : (mk === 'topup' && ma === 'current') ? Infinity : bal(mk === 'topup' ? 'current' : ma);
+    var srcBal = mk === 'gwithdraw' ? curGroup.saved : mk === 'grepay' ? Math.min(s.balance, curGroup.debt || 0) : mk === 'gborrow' ? curGroup.cap : (mk === 'topup' && ma === 'current') ? Infinity : bal(mk === 'topup' ? 'current' : ma);
     var mOver = mAmt > srcBal;
     var moveBlocked = mAmt <= 0 || mOver;
     Object.assign(V2, {
       isMove: ov === 'move', moveFrom: moveFrom, moveTo: moveTo,
-      moveTitle: mk === 'grepay' ? 'Repay group loan' : mk === 'gborrow' ? 'Borrow from group' : mk === 'topup' ? 'Top up ' + (ma === 'group' ? curGroup.name : ACCTS[ma].name.toLowerCase()) : 'Withdraw',
+      moveTitle: mk === 'gwithdraw' ? 'Withdraw from group' : mk === 'grepay' ? 'Repay group loan' : mk === 'gborrow' ? 'Borrow from group' : mk === 'topup' ? 'Top up ' + (ma === 'group' ? curGroup.name : ACCTS[ma].name.toLowerCase()) : 'Withdraw',
       moveAmountText: mAmt > 0 ? mAmt.toLocaleString('en-US') : '',
       onMoveAmount: function (e) { set({ moveAmt: digitsOf(e.target.value) }); },
-      moveHint: mk === 'grepay' ? (mOver ? 'You owe ' + fmt(curGroup.debt || 0) + ' and can pay up to ' + fmt(srcBal) : 'You owe ' + fmt(curGroup.debt || 0)) : mk === 'gborrow' ? (mOver ? 'You can borrow up to ' + fmt(srcBal) : 'You can borrow up to ' + fmt(srcBal) + ' · repay within 3 months') : mOver ? 'That\'s more than you have in your ' + moveFrom.name.toLowerCase() : (srcBal === Infinity ? 'From your MTN MoMo wallet' : 'Available: ' + fmt(srcBal)),
+      moveHint: mk === 'gwithdraw' ? (mOver ? 'You have ' + fmt(srcBal) + ' in this group' : 'Available in this group: ' + fmt(srcBal)) : mk === 'grepay' ? (mOver ? 'You owe ' + fmt(curGroup.debt || 0) + ' and can pay up to ' + fmt(srcBal) : 'You owe ' + fmt(curGroup.debt || 0)) : mk === 'gborrow' ? (mOver ? 'You can borrow up to ' + fmt(srcBal) : 'You can borrow up to ' + fmt(srcBal) + ' · repay within 3 months') : mOver ? 'That\'s more than you have in your ' + moveFrom.name.toLowerCase() : (srcBal === Infinity ? 'From your MTN MoMo wallet' : 'Available: ' + fmt(srcBal)),
       moveHintColor: mOver ? '#B42318' : '#586474', moveBorder: mOver ? '#B42318' : '#C9D2DE',
       moveBlocked: moveBlocked, moveOpacity: moveBlocked ? '0.45' : '1',
       moveContinue: function () { if (!moveBlocked) set({ overlay: 'confirm', confirmKind: 'move', pin: '' }); }
@@ -3477,7 +3468,7 @@ class Component extends DCLogic {
     // ---- confirm (PIN + rows)
     var cRows = null, cLead = null, cAmt = null, cCta = null;
     if (ck === 'move') {
-      cLead = mk === 'topup' ? 'You are adding' : mk === 'grepay' ? 'You are repaying' : mk === 'gborrow' ? 'You are borrowing' : 'You are withdrawing'; cAmt = fmt(mAmt); cCta = (mk === 'topup' ? 'Top up ' : mk === 'grepay' ? 'Repay ' : mk === 'gborrow' ? 'Borrow ' : 'Withdraw ') + fmt(mAmt);
+      cLead = mk === 'topup' ? 'You are adding' : mk === 'gwithdraw' ? 'You are withdrawing' : mk === 'grepay' ? 'You are repaying' : mk === 'gborrow' ? 'You are borrowing' : 'You are withdrawing'; cAmt = fmt(mAmt); cCta = (mk === 'topup' ? 'Top up ' : mk === 'gwithdraw' ? 'Withdraw ' : mk === 'grepay' ? 'Repay ' : mk === 'gborrow' ? 'Borrow ' : 'Withdraw ') + fmt(mAmt);
       cRows = [['From', moveFrom.name], ['To', moveTo.name], ['Bank/Wallet', moveTo.inst], ['Account number', moveTo.number], ['Fee', 'Free']];
     } else if (ck === 'loanRepay') {
       cLead = 'Loan repayment'; cAmt = fmt(lAmt); cCta = 'Pay ' + fmt(lAmt);
@@ -3503,13 +3494,15 @@ class Component extends DCLogic {
       if (pin.length < 5) return;
       var base = { pin: '', receiptHidden: false, shareMsg: '', receipt: { amount: confirmAmountNow, rows: confirmPairs, items: ck === 'sendForm' ? sendItemsClean : null, ref: 'MUL' + Date.now().toString(36).toUpperCase().slice(-8) } };
       if (ck === 'move') {
-        var upd = { overlay: 'done', doneKind: mk === 'topup' ? 'moveTopup' : mk === 'grepay' ? 'gRepay' : mk === 'gborrow' ? 'gBorrow' : 'moveWithdraw', doneInfo: { amt: mAmt, name: (mk === 'gborrow' || mk === 'grepay') ? curGroup.name : moveTo.name }, afterDone: ['board', 'groups', 'acct', 'loanG', 'savP', 'savG'].indexOf(s.prev) >= 0 ? s.prev : null };
+        var upd = { overlay: 'done', doneKind: mk === 'topup' ? 'moveTopup' : mk === 'gwithdraw' ? 'moveWithdraw' : mk === 'grepay' ? 'gRepay' : mk === 'gborrow' ? 'gBorrow' : 'moveWithdraw', doneInfo: { amt: mAmt, name: (mk === 'gborrow' || mk === 'grepay') ? curGroup.name : moveTo.name }, afterDone: ['board', 'groups', 'acct', 'loanG', 'savP', 'savG'].indexOf(s.prev) >= 0 ? s.prev : null };
         var gs = Object.assign({}, gState), cg = Object.assign({}, gs[curGroup.id] || {});
         var add;
         if (mk === 'topup' && ma === 'current') { upd.balance = s.balance + mAmt; add = self.addTxn(s, 'in', 'Top-up from MTN MoMo', mAmt); }
         else if (mk === 'topup' && ma === 'savings') { upd.balance = s.balance - mAmt; upd.personalSaved = s.personalSaved + mAmt; add = self.addTxn(s, 'save', 'To Savings account', -mAmt); }
         else if (mk === 'topup' && curGroup.id === 'g1') { upd.balance = s.balance - mAmt; upd.saved = s.saved + mAmt; upd.groupMonth = (s.groupMonth || 0) + mAmt; if (mAmt >= 10000) upd.youPaid = true; add = self.addTxn(s, 'save', curGroup.name, -mAmt); }
         else if (mk === 'topup') { upd.balance = s.balance - mAmt; cg.saved = curGroup.saved + mAmt; cg.month = curGroup.month + mAmt; gs[curGroup.id] = cg; upd.groupsState = gs; add = self.addTxn(s, 'save', curGroup.name, -mAmt); }
+        else if (mk === 'gwithdraw' && curGroup.id === 'g1') { upd.balance = s.balance + mAmt; upd.saved = s.saved - mAmt; add = self.addTxn(s, 'in', 'From ' + curGroup.name, mAmt); }
+        else if (mk === 'gwithdraw') { upd.balance = s.balance + mAmt; cg.saved = curGroup.saved - mAmt; gs[curGroup.id] = cg; upd.groupsState = gs; add = self.addTxn(s, 'in', 'From ' + curGroup.name, mAmt); }
         else if (mk === 'grepay') { upd.balance = s.balance - mAmt; cg.debt = Math.max(0, (curGroup.debt || 0) - mAmt); gs[curGroup.id] = cg; upd.groupsState = gs; add = self.addTxn(s, 'loan', 'Repaid ' + curGroup.name, -mAmt); }
         else if (mk === 'gborrow') { upd.balance = s.balance + mAmt; cg.debt = (curGroup.debt || 0) + mAmt; cg.debtDue = shortDay(addDays(30)); gs[curGroup.id] = cg; upd.groupsState = gs; add = self.addTxn(s, 'loan', 'Loan from ' + curGroup.name, mAmt); }
         else if (ma === 'current') { upd.balance = s.balance - mAmt; add = self.addTxn(s, 'out', 'Withdraw to MTN MoMo', -mAmt); }
@@ -3561,7 +3554,7 @@ class Component extends DCLogic {
       var t = 'Mulla receipt\n' + (V2.doneTitle || R.doneTitle) + (rc.amount ? ': ' + rc.amount : '') + '\n' + recPairs.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n') + ((rc.items || []).length ? '\nItems:\n' + rc.items.map(function (it) { return '- ' + (it.desc || 'Item') + (it.amt ? ' ' + fmt(parseInt(it.amt, 10)) : ''); }).join('\n') : '');
       shareText('Mulla receipt', t, 'shareMsg', 'Receipt copied. Paste it anywhere to share.');
     };
-    V2.finish = function () { set({ overlay: s.afterDone || null, afterDone: null, prev: s.afterDone === 'board' ? 'groups' : null, amountStr: '', pin: '', receiptHidden: false, shareMsg: '', reqMode: false }); };
+    V2.finish = function () { set({ overlay: s.afterDone || null, afterDone: null, prev: s.afterDone === 'board' ? (s.boardFrom || 'groups') : null, amountStr: '', pin: '', receiptHidden: false, shareMsg: '', reqMode: false }); };
 
     // ---- home cards
     var cardDefs = {
@@ -4338,6 +4331,22 @@ class Component extends DCLogic {
     V2.favs = recent6.map(function (c, i) { return Object.assign(withInst(c), { divider: i === recent6.length - 1 ? '0' : '1px solid #F0F1F3', pick: function () { set(toForm(c)); } }); });
     V2.isSettings = ov === 'settings';
     V2.openSettings = function () { set({ overlay: 'settings', prev: 'profile', profileMsg: '' }); };
+    // savings group cards open the group page; loan group cards open it with loan actions
+    V2.groupCards = V2.groupCards.map(function (c, i) { var g = GLIST[i]; return Object.assign({}, c, { open: function () { set({ overlay: 'board', prev: ov, boardFrom: ov, groupId: g.id, boardCtx: 'save' }); } }); });
+    V2.glGroups = V2.glGroups.map(function (c, i) { var g = GLIST[i]; var owes = (g.debt || 0) > 0;
+      return Object.assign({}, c, { pct: Math.min(100, Math.round(g.month / g.target * 100)) + '%', barColor: owes ? '#E8A317' : BTN_BLUE,
+        sub: owes ? 'Repay by ' + (g.debtDue || 'the end of the month') : g.canBorrow ? 'Eligible now · this month ' + fmt(g.month) + ' / ' + fmt(g.target) : 'Eligible after this month\'s target · ' + fmt(g.month) + ' / ' + fmt(g.target),
+        open: function () { set({ overlay: 'board', prev: 'loanG', boardFrom: 'loanG', groupId: g.id, boardCtx: 'loan' }); } }); });
+    var bctx = s.boardCtx === 'loan' ? 'loan' : 'save', cg7 = curGroup, owes7 = (cg7.debt || 0) > 0;
+    var mv7 = function (kind, amt) { return function () { set({ overlay: 'move', prev: 'board', groupId: cg7.id, moveKind: kind, moveAcct: 'group', moveAmt: amt ? String(amt) : '', pin: '' }); }; };
+    V2.bd = Object.assign({}, V2.bd, bctx === 'loan' ? {
+        b1Label: 'Repay', b1: mv7('grepay', cg7.debt), b1Off: !owes7, b1Op: owes7 ? '1' : '0.4',
+        b2Label: 'Borrow', b2: mv7('gborrow'), b2Off: !cg7.canBorrow, b2Op: cg7.canBorrow ? '1' : '0.4',
+        borrowLine: owes7 ? 'You owe ' + fmt(cg7.debt) + ' · repay by ' + (cg7.debtDue || 'the end of the month') : cg7.canBorrow ? 'You can borrow up to ' + fmt(cg7.cap) + ' now' : 'Top up ' + fmt(cg7.need) + ' this month to borrow up to ' + fmt(cg7.cap)
+      } : {
+        b1Label: 'Top up', b1: mv7('topup', cg7.need || ''), b1Off: false, b1Op: '1',
+        b2Label: 'Withdraw', b2: mv7('gwithdraw'), b2Off: cg7.saved <= 0, b2Op: cg7.saved > 0 ? '1' : '0.4'
+      });
     var b7 = V2.back;
     V2.back = function () {
       if (ov === 'settings') { set({ overlay: 'profile', prev: null, profileMsg: '' }); return; }
@@ -4349,6 +4358,7 @@ class Component extends DCLogic {
       if (ov === 'loanP' || ov === 'loanG' || ov === 'savP' || ov === 'savG') { set({ overlay: 'acct', prev: null }); return; }
       if ((ov === 'move' || ov === 'loan') && ['loanP', 'loanG', 'savP', 'savG'].indexOf(s.prev) >= 0) { set({ overlay: s.prev, prev: null }); return; }
       if (ov === 'loan' && !s.prev) { set({ overlay: 'loanP', prev: null }); return; }
+      if (ov === 'board' && s.boardFrom) { set({ overlay: s.boardFrom, prev: null, boardFrom: null }); return; }
       if (ov === 'board' && s.prev === 'savG') { set({ overlay: 'savG', prev: null }); return; }
       b7();
     };
