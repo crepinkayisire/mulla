@@ -1135,9 +1135,30 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
         <span style="font-weight: 600; font-size: 17px;">{{svcProv.name}}</span>
       </div>
     </sc-if>
+    <sc-if value="{{svcHasSaved}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Saved</span>
+        <sc-for list="{{svcSaved}}" as="sv" hint-placeholder-count="2">
+          <button onClick="{{sv.pick}}" aria-pressed="{{sv.pressed}}" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; border: {{sv.border}}; background: {{sv.bg}}; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+            <span style="width: 36px; height: 36px; border-radius: 11px; background: #E1EEFA; color: #0F4C81; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></span>
+            <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><span style="font-weight: 600; font-size: 16px;">{{sv.label}}</span><span style="font-size: 14px; color: #6B7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{sv.sub}}</span></span>
+            <sc-if value="{{sv.on}}"><span style="color: {{brand}};"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"></path></svg></span></sc-if>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
     <div style="display: flex; flex-direction: column; gap: 8px;">
-      <label for="svc-field" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">{{svc.field}}</label>
-      <input id="svc-field" type="text" inputmode="{{svc.inputmode}}" autofocus="autofocus" value="{{svcFieldVal}}" onInput="{{onSvcField}}" placeholder="{{svc.placeholder}}" autocomplete="off" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%; width: 100%;">
+      <label for="svc-field" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">{{svcFieldLabel}}</label>
+      <input id="svc-field" type="text" inputmode="{{svc.inputmode}}" value="{{svcFieldVal}}" onInput="{{onSvcField}}" placeholder="{{svc.placeholder}}" autocomplete="off" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%; width: 100%;">
+      <sc-if value="{{svcCanSave}}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{toggleSvcSave}}" role="checkbox" aria-checked="{{svcSaveAria}}" style="display: flex; align-items: center; gap: 10px; border: 0; background: transparent; padding: 6px 0; cursor: pointer; color: #0F1B2D; font-family: inherit; font-size: 15px; font-weight: 500;">
+          <span style="width: 24px; height: 24px; border-radius: 7px; border: 2px solid {{svcSaveBorder}}; background: {{svcSaveBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-sizing: border-box;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"></path></svg></span>
+          Save for next time
+        </button>
+        <sc-if value="{{svcSave}}" hint-placeholder-val="{{ false }}">
+          <input type="text" value="{{svcSaveLabel}}" onInput="{{onSvcSaveLabel}}" maxlength="24" placeholder="Name it, e.g. Home" aria-label="Name for this saved number" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%; width: 100%;">
+        </sc-if>
+      </sc-if>
     </div>
     <sc-if value="{{svcHasPkgs}}" hint-placeholder-val="{{ false }}">
       <div role="radiogroup" aria-label="Package" style="display: flex; flex-direction: column; gap: 10px;">
@@ -1180,6 +1201,11 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     </div>
     <sc-if value="{{airIsOther}}" hint-placeholder-val="{{ false }}">
       <input id="air-number" type="tel" inputmode="numeric" autofocus="autofocus" value="{{airNumText}}" onInput="{{onAirNum}}" placeholder="078 000 0000" aria-label="Phone number" autocomplete="off" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%; width: 100%; font-size: 20px; font-family: 'Space Grotesk', sans-serif; font-weight: 600;">
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <sc-for list="{{airSaved}}" as="sv" hint-placeholder-count="2">
+          <button onClick="{{sv.pick}}" aria-pressed="{{sv.pressed}}" style="height: 40px; padding: 0 14px; border-radius: 20px; border: {{sv.border}}; background: {{sv.bg}}; color: #0F1B2D; font-weight: 600; font-size: 14px; cursor: pointer;">{{sv.label}} · {{sv.sub}}</button>
+        </sc-for>
+      </div>
     </sc-if>
     <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid #E5E7EB; background: #F7F9FC;">
       <sc-if value="{{airNet.logo}}"><img src="{{airNet.logo}}" alt="" style="width: 42px; height: 42px; border-radius: 12px; object-fit: cover; border: 1px solid #E5E7EB; box-sizing: border-box;"></sc-if>
@@ -2029,8 +2055,20 @@ var GROUPS = [
     members: [{ name: 'Fabrice Nkurunziza', short: 'FN', bg: '#DCEBFB', total: 250000 }, { name: 'Alice Mukamurenzi', short: 'AM', bg: '#FCE3C4', total: 200000 }, { name: 'Innocent Kalisa', short: 'IK', bg: '#E5E7EB', total: 200000 }, { name: 'Jeanne Uwera', short: 'JU', bg: '#E8E0F5', total: 150000 }, { name: 'Olivier Habineza', short: 'OH', bg: '#E5E7EB', total: 100000 }, { name: 'Yvonne Umutoni', short: 'YU', bg: '#FDF0C2', total: 100000 }, { name: 'Josiane Mukeshimana', short: 'JM', bg: '#FBE3E3', total: 50000 }] }
 ];
 var PNAME = { mtn: 'MTN', airtel: 'Airtel', canalbox: 'Canalbox', liquid: 'Liquid', reg: 'REG / EUCL', wasac: 'WASAC', rra: 'RRA', irembo: 'Irembo', dstv: 'DStv', gotv: 'GOtv', startimes: 'StarTimes', canalplus: 'Canal+',
-  netflix: 'Netflix', showmax: 'Showmax', spotify: 'Spotify', applemusic: 'Apple Music', playstation: 'PlayStation', xbox: 'Xbox', steam: 'Steam', mutuelle: 'Mutuelle de Santé', rssb: 'RSSB', cinema: 'Cinema', events: 'Events', bus: 'Bus' };
-var NOLOGO = { cinema: 'ticket', events: 'ticket', bus: 'ticket' };
+  netflix: 'Netflix', showmax: 'Showmax', spotify: 'Spotify', applemusic: 'Apple Music', playstation: 'PlayStation', xbox: 'Xbox', steam: 'Steam', mutuelle: 'Mutuelle de Santé', rssb: 'RSSB', cinema: 'Cinema', events: 'Events', bus: 'Bus', betway: 'Betway', elephantbet: 'ElephantBet', fortebet: 'ForteBet' };
+var NOLOGO = { cinema: 'ticket', events: 'ticket', bus: 'ticket', betway: 'game', elephantbet: 'game', fortebet: 'game' };
+var SAVED_SEED = {
+  electricity: [{ label: 'Home', value: '04123456789', prov: 'reg' }, { label: 'Mum\'s house', value: '04987654321', prov: 'reg' }],
+  water: [{ label: 'Home', value: 'WS-204871', prov: 'wasac' }],
+  internet: [{ label: 'Home router', value: '44102286', prov: 'canalbox' }],
+  tv: [{ label: 'Living room', value: '7023 4418 902', prov: 'dstv' }, { label: 'Bedroom', value: '2019 7711 330', prov: 'startimes' }],
+  taxes: [{ label: 'My TIN', value: '123456789', prov: 'rra' }],
+  insurance: [{ label: 'Household', value: 'MS-88213', prov: 'mutuelle' }],
+  streaming: [{ label: 'Me', value: 'aline@example.com', prov: 'netflix' }],
+  music: [{ label: 'Me', value: 'aline@example.com', prov: 'spotify' }],
+  gaming: [{ label: 'My account', value: '0785123480', prov: 'fortebet' }],
+  airtime: [{ label: 'Mum', value: '0788124410' }, { label: 'Work phone', value: '0731234567' }]
+};
 var SERVICES = [
   { id: 'airtime', name: 'Airtime', icon: 'phone', kind: 'airtime' },
   { id: 'internet', name: 'Internet', icon: 'wifi', providers: ['canalbox', 'liquid', 'mtn', 'airtel'], field: 'Customer or router number', placeholder: 'e.g. 4410 2286', pkgLabel: 'Choose a package',
@@ -2047,8 +2085,7 @@ var SERVICES = [
     pkgs: { netflix: [['Mobile', '1 month', 4500], ['Basic', '1 month', 9000], ['Standard', '1 month', 14000]], showmax: [['Mobile', '1 month', 3500], ['Entertainment', '1 month', 7000], ['Pro', '1 month', 15000]] } },
   { id: 'music', name: 'Music', icon: 'music', providers: ['spotify', 'applemusic'], field: 'Account email', placeholder: 'you@example.com', inputmode: 'email', pkgLabel: 'Choose a plan',
     pkgs: { spotify: [['Individual', '1 month', 4000], ['Duo', '1 month', 5500], ['Family', '1 month', 6500]], applemusic: [['Individual', '1 month', 5000], ['Family', '1 month', 8000]] } },
-  { id: 'gaming', name: 'Gaming (betting)', icon: 'game', providers: ['playstation', 'xbox', 'steam'], field: 'Account email or ID', placeholder: 'Your gaming account', inputmode: 'email', pkgLabel: 'Choose a top-up',
-    pkgs: { playstation: [['PlayStation Store credit', 'Digital code', 14000], ['PlayStation Store credit', 'Digital code', 28000]], xbox: [['Xbox gift card', 'Digital code', 14000], ['Xbox gift card', 'Digital code', 28000]], steam: [['Steam Wallet', 'Digital code', 7000], ['Steam Wallet', 'Digital code', 28000]] } },
+  { id: 'gaming', name: 'Gaming', icon: 'game', providers: ['betway', 'elephantbet', 'fortebet'], field: 'Betting account phone number', placeholder: '078 000 0000', inputmode: 'tel' },
   { id: 'tickets', name: 'Tickets', icon: 'ticket', providers: ['cinema', 'events', 'bus'], field: 'Phone for your tickets', placeholder: '078 000 0000', inputmode: 'tel', pkgLabel: 'Choose tickets',
     pkgs: { cinema: [['Standard seat', 'Any film this week', 5000], ['VIP seat', 'Any film this week', 8000]], events: [['Regular', 'Next concert', 10000], ['VIP', 'Next concert', 25000]], bus: [['Kigali to Musanze', 'One way', 3000], ['Kigali to Huye', 'One way', 3500], ['Kigali to Rubavu', 'One way', 4500]] } },
   { id: 'insurance', name: 'Insurance', icon: 'shield', providers: ['mutuelle', 'rssb'], field: 'Household or member number', placeholder: 'Member number' },
@@ -2077,7 +2114,7 @@ var INIT = {
   stmtPeriod: 'month', stmtFrom: '', stmtTo: '', stmtDest: 'download', stmtEmail: '', stmtWa: '', stmtFormat: 'pdf',
   reqAmt: '', reqItems: [], reqNote: '', reqMode: false, reqNext: 1, notifRead: {},
   loanMode: 'borrow', loanInput: '', termsOk: false, planTerm: 1,
-  groupsState: {}, groupId: 'g1', customGroups: [], svcId: 'internet', svcProv: '', svcField: '', svcPkg: -1, svcAmt: '', airFor: 'me', airNum: '', airTab: 'airtime', airAmt: '', airPack: 0, ussdCopied: false,
+  groupsState: {}, groupId: 'g1', customGroups: [], svcId: 'internet', svcProv: '', svcField: '', svcPkg: -1, svcAmt: '', svcSave: false, svcSaveLabel: '', savedAccts: null, airFor: 'me', airNum: '', airTab: 'airtime', airAmt: '', airPack: 0, ussdCopied: false,
   gnName: '', gnGoal: '', gnEach: '', gnCadence: 'monthly', gnMembers: {}, moveKind: 'topup', moveAcct: 'current', moveAmt: '', acctKey: 'current', acctMsg: '', groupMonth: 20000,
 
   activeCard: 'current', personalSaved: 85000, payMode: false,
@@ -2921,13 +2958,14 @@ class Component extends DCLogic {
       electricity: ['#F5B700', '#3D2E00', 'Cash power tokens · REG / EUCL'], water: ['#1AA7EC', '#FFFFFF', 'Pay your WASAC bill'],
       taxes: ['#6B4FD8', '#FFFFFF', 'RRA taxes and fees'], irembo: ['#1F5FBF', '#FFFFFF', 'Government services and permits'],
       tv: ['#E8505B', '#FFFFFF', 'DStv, GOtv, StarTimes, Canal+'], streaming: ['#D6336C', '#FFFFFF', 'Netflix, Showmax'],
-      music: ['#8E44AD', '#FFFFFF', 'Spotify, Apple Music'], gaming: ['#FF5A1F', '#FFFFFF', 'PlayStation, Xbox, Steam'],
+      music: ['#8E44AD', '#FFFFFF', 'Spotify, Apple Music'], gaming: ['#FF5A1F', '#FFFFFF', 'Betway, ElephantBet, ForteBet · 18+'],
       tickets: ['#E67E22', '#FFFFFF', 'Cinema, events and bus tickets'], insurance: ['#3B5BDB', '#FFFFFF', 'Mutuelle de Santé, RSSB'],
       giftcards: ['#E64980', '#FFFFFF', 'Send a Mulla gift card']
     };
     V2.svcTiles = tiles.map(function (sv) { var lk = SVC_LOOK[sv.id] || ['#2F80ED', '#FFFFFF', '']; return Object.assign({ name: sv.name, bg: lk[0], fg: lk[1], desc: lk[2], shadow: lk[0] + '40', open: function () {
       if (sv.kind === 'airtime') set({ overlay: 'airtime', prev: 'buy', airFor: 'me', airNum: '', airTab: 'airtime', airAmt: '' });
-      else set({ overlay: 'svc', prev: 'buy', svcId: sv.id, svcProv: (sv.providers || [''])[0], svcField: '', svcPkg: -1, svcAmt: '' });
+      else { var sd = (Object.assign({}, SAVED_SEED, s.savedAccts || {})[sv.id] || [])[0];
+        set({ overlay: 'svc', prev: 'buy', svcId: sv.id, svcProv: sd && sd.prov && (sv.providers || []).indexOf(sd.prov) >= 0 ? sd.prov : (sv.providers || [''])[0], svcField: sd ? sd.value : '', svcPkg: -1, svcAmt: '', svcSave: false, svcSaveLabel: '' }); }
     } }, iconFlags(sv.icon)); });
     V2.svcEmpty = tiles.length === 0; V2.buyQuery = s.buyQuery || '';
     // service screen
@@ -2937,7 +2975,10 @@ class Component extends DCLogic {
     var pkgList = sv.pkgs ? (sv.pkgs[pk] || sv.pkgs.none || []) : null;
     var svPkg = pkgList && s.svcPkg >= 0 ? pkgList[s.svcPkg] : null;
     var svAmt = pkgList ? (svPkg ? svPkg[2] : 0) : (parseInt(s.svcAmt || '0', 10) || 0);
+    var savedAll = Object.assign({}, SAVED_SEED, s.savedAccts || {});
+    var savedHere = (savedAll[sv.id] || []).filter(function (x) { return !provs.length || !x.prov || x.prov === pk || provs.length > 1; });
     var svField = (s.svcField || '').trim();
+    var alreadySaved = (savedAll[sv.id] || []).some(function (x) { return x.value === svField; });
     var svOver = svAmt > s.balance;
     var svcBlocked = svField.length < 4 || svAmt <= 0 || svOver;
     var svProvObj = provObj(provs.length ? pk : '', sv.icon);
@@ -2947,6 +2988,13 @@ class Component extends DCLogic {
       svcProv: svProvObj,
       svcProviders: provs.map(function (k) { var on = k === pk; return Object.assign(provObj(k, sv.icon), { pressed: on ? 'true' : 'false', border: on ? '2px solid ' + brand : '1px solid #E5E7EB', bg: on ? '#F3F8FD' : '#FFFFFF', pick: function () { set({ svcProv: k, svcPkg: -1 }); } }); }),
       svcFieldVal: s.svcField || '', onSvcField: function (e) { set({ svcField: e.target.value.slice(0, 40) }); },
+      svcFieldLabel: savedHere.length ? 'Or enter a new ' + (sv.field || 'number').toLowerCase() : (sv.field || 'Account number'),
+      svcHasSaved: savedHere.length > 0,
+      svcSaved: savedHere.map(function (x) { var on = x.value === svField; return { label: x.label, sub: x.value + (x.prov ? ' · ' + PNAME[x.prov] : ''), on: on, pressed: on ? 'true' : 'false',
+        border: on ? '2px solid ' + brand : '1px solid #E5E7EB', bg: on ? '#F3F8FD' : '#FFFFFF', pick: function () { set(Object.assign({ svcField: x.value, svcSave: false }, x.prov && provs.indexOf(x.prov) >= 0 ? { svcProv: x.prov } : {})); } }; }),
+      svcCanSave: svField.length >= 4 && !alreadySaved, svcSave: !!s.svcSave, svcSaveAria: s.svcSave ? 'true' : 'false',
+      svcSaveBorder: s.svcSave ? brand : '#9AA6B5', svcSaveBg: s.svcSave ? brand : '#FFFFFF',
+      toggleSvcSave: function () { set({ svcSave: !s.svcSave }); }, svcSaveLabel: s.svcSaveLabel || '', onSvcSaveLabel: function (e) { set({ svcSaveLabel: e.target.value.slice(0, 24) }); },
       svcHasPkgs: !!pkgList, svcNoPkgs: !pkgList,
       svcPkgs: (pkgList || []).map(function (p, i) { return Object.assign({ name: p[0], sub: p[1], priceText: fmt(p[2]), pick: function () { set({ svcPkg: i }); } }, radioOf(i === s.svcPkg)); }),
       svcAmtText: !pkgList && svAmt > 0 ? svAmt.toLocaleString('en-US') : '', onSvcAmt: function (e) { set({ svcAmt: digitsOf(e.target.value) }); },
@@ -2971,6 +3019,7 @@ class Component extends DCLogic {
       isAirtime: ov === 'airtime', isUssd: ov === 'ussd',
       airMe: Object.assign(segOf(s.airFor !== 'other'), { pick: function () { set({ airFor: 'me' }); } }),
       airOther: Object.assign(segOf(s.airFor === 'other'), { pick: function () { set({ airFor: 'other' }); } }),
+      airSaved: (savedAll.airtime || []).map(function (x) { var on = x.value === airNum; return { label: x.label, sub: fmtAcct(x.value), pressed: on ? 'true' : 'false', border: on ? '2px solid ' + brand : '1px solid #C9D2DE', bg: on ? '#F3F8FD' : '#FFFFFF', pick: function () { set({ airNum: x.value }); } }; }),
       airIsOther: s.airFor === 'other', airNumText: fmtAcct(digitsOf(s.airNum, 10)), onAirNum: function (e) { set({ airNum: digitsOf(e.target.value, 10) }); },
       airNumDisplay: airNum ? fmtAcct(airNum) : '—', airNet: airNetObj, airReady: airReady,
       airTab_airtime: tabOf('airtime'), airTab_data: tabOf('data'), airTab_voice: tabOf('voice'), airTab_sms: tabOf('sms'),
@@ -3010,7 +3059,9 @@ class Component extends DCLogic {
       var ref = 'MUL' + Date.now().toString(36).toUpperCase().slice(-8);
       if (ck === 'svc') {
         var add = self.addTxn(s, 'out', (provs.length ? PNAME[pk] + ' · ' : '') + sv.name, -svAmt);
-        set(Object.assign({ balance: s.balance - svAmt, overlay: 'done', doneKind: 'svcDone', doneInfo: { amt: svAmt, name: sv.name, prov: provs.length ? PNAME[pk] : '' }, afterDone: null, pin: '', shareMsg: '',
+        var savedUpd = {};
+        if (s.svcSave && !alreadySaved && svField.length >= 4) { var sa = Object.assign({}, s.savedAccts || {}); sa[sv.id] = (savedAll[sv.id] || []).concat([{ label: (s.svcSaveLabel || '').trim() || 'Saved', value: svField, prov: provs.length ? pk : '' }]); savedUpd = { savedAccts: sa }; }
+        set(Object.assign(savedUpd, { balance: s.balance - svAmt, overlay: 'done', doneKind: 'svcDone', doneInfo: { amt: svAmt, name: sv.name, prov: provs.length ? PNAME[pk] : '' }, afterDone: null, pin: '', shareMsg: '',
           receipt: { amount: fmt(svAmt), ref: ref, rows: svPairs.concat(sv.id === 'electricity' ? [['Token', '4821 0937 5512 8846 2201']] : []) } }, add));
         return;
       }
