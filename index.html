@@ -85,7 +85,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
                 </span>
                 <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0;">
                   <span style="font-weight: 600; font-size: 17px;">{{c.name}}</span>
-                  <span style="font-size: 13px; color: rgba(255, 255, 255, 0.88); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{c.acctLine}}</span>
+                  <sc-if value="{{c.acctLine}}"><span style="font-size: 13px; color: rgba(255, 255, 255, 0.88); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{c.acctLine}}</span></sc-if>
                 </span>
               </div>
               <sc-if value="{{c.isCurrent}}">
@@ -3565,10 +3565,10 @@ class Component extends DCLogic {
 
     // ---- home cards
     var cardDefs = {
-      current: { name: 'Current account', acctLine: 'Acc ' + fmtAcct(ACCTS.current.number), label: 'Available balance', big: fmtH(s.balance), primaryLabel: 'Top up', primary: openMove('topup', 'current'), secondaryLabel: 'Withdraw', secondary: openMove('withdraw', 'current'), details: openAcct('current') },
+      current: { name: 'Current account', acctLine: '', label: 'Available balance', big: fmtH(s.balance), primaryLabel: 'Top up', primary: openMove('topup', 'current'), secondaryLabel: 'Withdraw', secondary: openMove('withdraw', 'current'), details: openAcct('current') },
       savings: { name: 'Savings account', acctLine: 'Acc ' + fmtAcct(ACCTS.savings.number), label: 'Saved', big: fmtH(s.personalSaved), primaryLabel: 'Top up', primary: openMove('topup', 'savings'), secondaryLabel: 'Withdraw', secondary: openMove('withdraw', 'savings'), details: openAcct('savings') },
       group: { name: 'Group account', acctLine: GLIST.length + ' groups', label: 'Your contributions', big: fmtH(groupTotal), primaryLabel: 'Top up', primary: openGroups, secondaryLabel: 'Borrow', secondary: openGroups, details: openGroups },
-      loan: { name: 'Loan account', acctLine: 'Acc ' + fmtAcct(ACCTS.loan.number), label: 'You owe', big: fmtH(owed), primaryLabel: owed > 0 ? 'Repay' : 'Borrow', primary: openLoan(owed > 0 ? 'repay' : 'borrow'), secondaryLabel: 'Details', secondary: openAcct('loan'), details: openAcct('loan') }
+      loan: { name: 'Loan account', acctLine: '', label: 'You owe', big: fmtH(owed), primaryLabel: owed > 0 ? 'Repay' : 'Borrow', primary: openLoan(owed > 0 ? 'repay' : 'borrow'), secondaryLabel: 'Details', secondary: openAcct('loan'), details: openAcct('loan') }
     };
     V2.cards = ACCOUNTS.map(function (k) { return Object.assign({}, cardDefs[k], { isCurrent: k === 'current', isLoan: k === 'loan', isSavings: k === 'savings', isGroup: k === 'group' }); });
     V2.balShown = !s.hidden; V2.balHidden = !!s.hidden;
