@@ -2901,7 +2901,37 @@ var LOGIN_ACCOUNTS = [
 var MULLA_LOGO = (typeof Image !== 'undefined') ? (function () { var i = new Image(); i.src = 'logos/mulla.webp'; return i; })() : null;
 function b64urlEncode(obj) { var s = btoa(unescape(encodeURIComponent(JSON.stringify(obj)))); return s.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function b64urlDecode(str) { try { var s = str.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; } }
-function receiptLink(payload) { var base = (typeof location !== 'undefined') ? location.href.split('#')[0] : ''; return base + '#r=' + b64urlEncode(payload); }
+var RC_LBL = ['Date', 'From', 'To', 'Bank/Wallet', 'Account number', 'Fee', 'Reference', 'Type', 'Paid to', 'Note', 'Service fee', 'Total to repay', 'Payments', 'First payment', 'Destination', 'Name', 'Amount', 'Account'];
+function rcEsc(v) { return String(v).replace(/~/g, '-').replace(/_/g, '\u0001').replace(/ /g, '_').replace(/[^A-Za-z0-9\-._!$&'()*+,;=:@/?\u0001]/g, function (c) { return encodeURIComponent(c); }).replace(/\u0001/g, '%5F'); }
+function rcUnesc(v) { return decodeURIComponent(v.replace(/_/g, ' ')); }
+function rcPack(p) {
+  var amt = /^RWF ([\d,]+)$/.exec(p.a || ''), out = [p.t || '', amt ? amt[1].replace(/,/g, '') : (p.a || ''), p.s === 'Completed' ? '' : (p.s || ''), p.f || ''];
+  var pair = function (r) { var k = RC_LBL.indexOf(r[0]); out.push(k >= 0 ? '.' + k.toString(36) : r[0]); out.push(r[1]); };
+  (p.r || []).forEach(function (r) { if (!(r[0] === 'Reference' && r[1] === p.f)) pair(r); });
+  if ((p.i || []).length) { out.push('!'); p.i.forEach(function (r) { out.push(r[0]); out.push(r[1]); }); }
+  return out.map(rcEsc).join('~');
+}
+function rcUnpack(str) {
+  try {
+    var f = str.split('~').map(rcUnesc), p = { t: f[0], a: /^\d+$/.test(f[1]) ? 'RWF ' + Number(f[1]).toLocaleString('en-US') : f[1], s: f[2] || 'Completed', f: f[3], r: [], i: [] }, list = p.r;
+    for (var j = 4; j < f.length; j += 2) { if (f[j] === '!') { list = p.i; j -= 1; continue; } var l = /^\.[0-9a-z]$/.test(f[j]) ? RC_LBL[parseInt(f[j].slice(1), 36)] : f[j]; list.push([l, f[j + 1] || '']); }
+    if (p.f) p.r.push(['Reference', p.f]);
+    return p;
+  } catch (e) { return null; }
+}
+var RC_SHORT = {};
+function shortenLink(long, cb) {
+  if (RC_SHORT[long]) { cb(RC_SHORT[long]); return; }
+  if (typeof document === 'undefined') return;
+  var name = 'mullaIsgd' + Math.floor(Math.random() * 1e9), sc = document.createElement('script'), done = false;
+  var clean = function () { try { delete window[name]; } catch (e) { window[name] = undefined; } if (sc.parentNode) sc.parentNode.removeChild(sc); };
+  window[name] = function (res) { done = true; clean(); if (res && res.shorturl) { RC_SHORT[long] = res.shorturl; cb(res.shorturl); } };
+  sc.onerror = clean; setTimeout(function () { if (!done) clean(); }, 8000);
+  sc.src = 'https://is.gd/create.php?format=json&callback=' + name + '&url=' + encodeURIComponent(long);
+  document.head.appendChild(sc);
+}
+function receiptLink(payload) { var base0 = (typeof location !== 'undefined') ? location.href.split('#')[0] : ''; return base0 + '#p=' + rcPack(payload); }
+function receiptLinkOld(payload) { var base = (typeof location !== 'undefined') ? location.href.split('#')[0] : ''; return base + '#r=' + b64urlEncode(payload); }
 function drawReceipt(p, link) {
   var W = 1080, rows = (p.r || []).length, items = (p.i || []).length;
   var H = 640 + rows * 88 + (items ? 90 + items * 80 : 0) + 230;
@@ -2921,7 +2951,7 @@ function drawReceipt(p, link) {
   (p.r || []).forEach(function (r) { row(r[0], r[1]); });
   if (items) { x.textAlign = 'left'; x.fillStyle = '#586474'; x.font = '700 30px Inter, sans-serif'; x.fillText('ITEMS', 120, y + 10); y += 70; (p.i || []).forEach(function (r) { row(r[0], r[1]); }); }
   x.textAlign = 'center'; x.fillStyle = '#6B7280'; x.font = '400 30px Inter, sans-serif'; x.fillText('View this receipt online', 540, H - 200);
-  x.fillStyle = '#0B95DC'; x.font = '600 28px Inter, sans-serif'; x.fillText(fit(link.replace(/^https?:\/\//, ''), 860), 540, H - 158);
+  x.fillStyle = '#0B95DC'; x.font = '600 30px Sora, sans-serif'; x.fillText(fit(link.replace(/^https?:\/\//, ''), 860), 540, H - 158);
   return c;
 }
 var NOTIF_SEED = [
@@ -2937,7 +2967,7 @@ var RANGE_KEYS = ['today', 'week', 'month', 'year', 'custom'];
 var INIT = {
   approvals: null, apId: null, apTab: 'pending', apPin: '', qrMode: 'mine',
   extraAccounts: [], suStep: 1, suPhone: '', suCode: '', suFirst: '', suLast: '', suDob: '', suEmail: '', suNid: '', suIdDone: false, suSelfieDone: false, suPin1: '', suPin2: '', suPinErr: '', suResent: false, reqTo: null,
-  stage: (typeof location !== 'undefined' && /^#r=/.test(location.hash)) ? 'receipt' : (typeof location !== 'undefined' && location.hash === '#app') ? 'app' : 'splash', loginId: 'aline', profileId: 'personal', loginPin: '', loginErr: '', loginMsg: '',
+  stage: (typeof location !== 'undefined' && /^#[rp]=/.test(location.hash)) ? 'receipt' : (typeof location !== 'undefined' && location.hash === '#app') ? 'app' : 'splash', loginId: 'aline', profileId: 'personal', loginPin: '', loginErr: '', loginMsg: '',
   pin: '', receipt: null, receiptHidden: false, shareMsg: '', afterDone: null,
   range: 'month', rangeOpen: false, customFrom: '', customTo: '',
   stmtPeriod: 'month', stmtFrom: '', stmtTo: '', stmtDest: 'download', stmtEmail: '', stmtWa: '', stmtFormat: 'pdf',
@@ -3006,6 +3036,7 @@ class Component extends DCLogic {
     var R = (typeof window !== 'undefined') && window.__mullaReceipt; if (!R) return;
     if (this._rcKey === R.key) return; this._rcKey = R.key; this._rcFile = null;
     var self = this;
+    if (!RC_SHORT[R.key] && (!/^https?:\/\/(localhost|127\.)/.test(R.key) || window.__mullaShortenLocal)) shortenLink(R.key, function () { if (self._rcKey !== R.key) return; self._rcKey = null; self.forceUpdate(); });
     var make = function () { try { var c = drawReceipt(R.payload, R.link); c.toBlob(function (b) { if (b && self._rcKey === R.key) self._rcFile = new File([b], 'mulla-receipt-' + (R.payload.f || 'payment') + '.png', { type: 'image/png' }); }, 'image/png'); } catch (e) {} };
     if (MULLA_LOGO && !MULLA_LOGO.complete) MULLA_LOGO.onload = make; else make();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (self._rcKey === R.key) make(); });
@@ -4506,15 +4537,15 @@ class Component extends DCLogic {
     var rcPayload = { t: V2.doneTitle || R.doneTitle || 'Payment receipt', a: rc.amount || '', s: /approval/i.test(V2.doneTitle || '') ? 'Pending Approval' : 'Completed',
       r: recPairs.map(function (r) { return [String(r[0]), String(r[1])]; }), i: (rc.items || []).map(function (it) { return [it.desc || 'Item', it.amt ? fmt(parseInt(it.amt, 10)) : '']; }), f: rc.ref || '' };
     var rcLink = receiptLink(rcPayload);
-    if (ov === 'done' && typeof window !== 'undefined') window.__mullaReceipt = { key: rcLink, payload: rcPayload, link: rcLink };
+    if (ov === 'done' && typeof window !== 'undefined') window.__mullaReceipt = { key: rcLink, payload: rcPayload, link: RC_SHORT[rcLink] || rcLink };
     if (ov === 'txn' && curTx && typeof window !== 'undefined') {
       var txPayload = { t: tx.title, a: fmt(Math.abs(curTx.amount)), s: tx.status || 'Completed', r: tx.rows.map(function (r) { return [String(r.label), String(r.value)]; }), i: [], f: txRef(curTx) };
       var txLink = receiptLink(txPayload);
-      window.__mullaReceipt = { key: txLink, payload: txPayload, link: txLink };
+      window.__mullaReceipt = { key: txLink, payload: txPayload, link: RC_SHORT[txLink] || txLink };
     }
     V2.shareReceipt2 = function () { if (window.__mullaReceipt) self.shareReceiptImage(window.__mullaReceipt); };
     // online receipt view (#r=...)
-    var rvData = (stage === 'receipt' && typeof location !== 'undefined') ? b64urlDecode(location.hash.slice(3)) : null;
+    var rvData = (stage === 'receipt' && typeof location !== 'undefined') ? (/^#p=/.test(location.hash) ? rcUnpack(location.hash.slice(3)) : b64urlDecode(location.hash.slice(3))) : null;
     V2.isReceiptView = stage === 'receipt';
     V2.rv = rvData ? { t: rvData.t, a: rvData.a, s: rvData.s || 'Completed' } : { t: 'Receipt', a: '', s: '' };
     V2.rvRows = rowsOf(rvData ? rvData.r || [] : []); V2.rvItems = rowsOf(rvData ? rvData.i || [] : []); V2.rvHasItems = !!(rvData && rvData.i && rvData.i.length); V2.rvBad = !rvData;
