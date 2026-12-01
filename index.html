@@ -14,6 +14,7 @@
 body{margin:0;background:#E8ECF1}
 a{color:#1460A8}a:hover{color:#0D3F6E}
 button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+input:focus{outline:2px solid #1670B0;outline-offset:-1px}
 .mulla-scroll{scrollbar-width:none}
 .mulla-scroll::-webkit-scrollbar{display:none}
 </style>
@@ -478,6 +479,84 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
         You've paid for week 6
       </div>
     </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ SEND MONEY FORM ============ -->
+<sc-if value="{{isSendForm}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Send money</span>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 20px; display: flex; flex-direction: column; gap: 22px;">
+
+    <div role="radiogroup" aria-label="Send from" style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Send from</span>
+      <sc-for list="{{fromAccounts}}" as="a" hint-placeholder-count="2">
+        <button onClick="{{a.pick}}" role="radio" aria-checked="{{a.checked}}" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: {{a.border}}; background: {{a.bg}}; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+          <span style="width: 40px; height: 40px; border-radius: 12px; background: #DCEBFB; color: #0F3F66; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <sc-if value="{{a.isCurrent}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"></rect><path d="M3 10h18"></path><path d="M16 14.5h2"></path></svg></sc-if>
+            <sc-if value="{{a.isSavings}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"></path><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg></sc-if>
+          </span>
+          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1;">
+            <span style="font-weight: 600; font-size: 16px;">{{a.name}}</span>
+            <span style="font-size: 14px; color: #586474;">{{a.balanceText}}</span>
+          </span>
+          <span style="width: 22px; height: 22px; border-radius: 11px; border: {{a.ring}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <span style="width: 12px; height: 12px; border-radius: 6px; background: {{a.dot}};"></span>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <label for="send-to" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Send to</label>
+      <sc-if value="{{hasRecipient}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 14px; border-radius: 16px; border: 1.5px solid {{brand}}; background: #F3F8FD;">
+          <span style="width: 40px; height: 40px; border-radius: 20px; background: {{recipient.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;">{{recipient.short}}</span>
+          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
+            <span style="font-weight: 600; font-size: 16px;">{{recipient.name}}</span>
+            <span style="font-size: 14px; color: #586474;">{{recipient.phone}}</span>
+          </span>
+          <button onClick="{{clearRecipient}}" style="height: 40px; padding: 0 12px; border: 0; border-radius: 12px; background: transparent; color: {{brand}}; font-weight: 600; font-size: 15px; cursor: pointer;">Change</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{noRecipient}}" hint-placeholder-val="{{ true }}">
+        <input id="send-to" type="text" value="{{toText}}" onInput="{{onToInput}}" placeholder="Name or phone number" autocomplete="off" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%;">
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{toSuggestions}}" as="c" hint-placeholder-count="3">
+            <button onClick="{{c.pick}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{c.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 10px 2px; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+              <span style="width: 40px; height: 40px; border-radius: 20px; background: {{c.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;">{{c.short}}</span>
+              <span style="display: flex; flex-direction: column; gap: 2px; flex: 1;">
+                <span style="font-weight: 500; font-size: 16px;">{{c.name}}</span>
+                <span style="font-size: 14px; color: #586474;">{{c.phone}}</span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+
+    <span style="flex: 1;"></span>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <label for="send-amount" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Amount</label>
+      <div style="display: flex; align-items: center; gap: 10px; height: 64px; border-radius: 16px; border: 1.5px solid {{amountBorder}}; background: #FFFFFF; padding: 0 16px;">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #586474;">RWF</span>
+        <input id="send-amount" type="text" inputmode="numeric" value="{{sendAmountText}}" onInput="{{onAmountInput}}" placeholder="0" autocomplete="off" style="flex: 1; min-width: 0; height: 56px; border: 0; outline: none; background: transparent; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; color: #0F1B2D;">
+      </div>
+      <span style="font-size: 14px; color: {{sendHintColor}};">{{sendHint}}</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <label for="send-note" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Add a note <span style="text-transform: none; font-weight: 500; letter-spacing: 0;">(optional)</span></label>
+      <input id="send-note" type="text" value="{{noteText}}" onInput="{{onNoteInput}}" maxlength="60" placeholder="What's it for?" autocomplete="off" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%;">
+    </div>
+  </div>
+  <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB;">
+    <button onClick="{{sendFormContinue}}" disabled="{{sendFormBlocked}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer; opacity: {{sendFormOpacity}};">Continue</button>
   </div>
 </div>
 </sc-if>
@@ -963,7 +1042,7 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
 <script>
 
 var h = React.createElement;
-var EVT = { onclick: 'onClick', onscroll: 'onScroll', onchange: 'onChange', oninput: 'onInput' };
+var EVT = { onclick: 'onClick', onscroll: 'onScroll', onchange: 'onChange', oninput: 'onChange' };
 var KEEP = /^(aria-|data-)/;
 function camel(n) { return n.replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); }); }
 function lookup(path, scope) {
@@ -1103,6 +1182,8 @@ function txDetails(t) {
   else if (t.kind === 'loan') rows = t.amount > 0 ? [['Type', 'Loan disbursement'], ['From', 'Mulla Loans'], ['To', 'Current account']] : [['Type', 'Loan repayment'], ['From', 'Current account'], ['To', 'Mulla Loans']];
   else if (/^To /.test(t.title)) rows = [['Type', 'Money sent'], ['From', 'Current account'], ['To', name]];
   else rows = [['Type', 'Payment'], ['From', 'Current account'], ['Paid to', name]];
+  if (t.from) rows = rows.map(function (r) { return r[0] === 'From' && r[1] === 'Current account' ? ['From', t.from] : r; });
+  if (t.note) rows.push(['Note', t.note]);
   rows = rows.concat([['Date', fmtFull(t.at)], ['Fee', 'Free'], ['Reference', txRef(t)]]);
   return rows.map(function (r, i) { return { label: r[0], value: r[1], divider: i === rows.length - 1 ? '0' : '1px solid #F0F1F3' }; });
 }
@@ -1117,7 +1198,7 @@ var INIT = {
   tab: 'home', overlay: null, prev: null,
   balance: 248500, hidden: false,
   saved: 50000, groupPaid: 7, youPaid: false,
-  buyMode: false, buyQuery: '', limit: 150000, loan: { principal: 100000, total: 106000, paid: 53000, term: 2, installment: 53000, due: 'Wed, 30 Dec' },
+  buyMode: false, buyQuery: '', sendFrom: 'current', toText: '', noteText: '', limit: 150000, loan: { principal: 100000, total: 106000, paid: 53000, term: 2, installment: 53000, due: 'Wed, 30 Dec' },
   amountMode: 'send', topupTarget: 'current', fromContacts: false,
   sendTo: 'c1', amountStr: '',
   confirmKind: null, doneKind: null, doneInfo: null,
@@ -1140,7 +1221,7 @@ class Component extends DCLogic {
   S() { return Object.assign({}, INIT, this.state || {}); }
 
   addTxn(s, kind, title, amount) {
-    var t = { id: s.nextId, kind: kind, title: title, at: Date.now(), amount: amount };
+    var t = { id: s.nextId, kind: kind, title: title, at: Date.now(), amount: amount, note: s.pendingNote || '' };
     return { txns: [t].concat(s.txns), nextId: s.nextId + 1 };
   }
 
@@ -1182,8 +1263,10 @@ class Component extends DCLogic {
     var goTab = function (tab) { return function () { set({ tab: tab, overlay: null }); }; };
     var open = function (o, extra) { set(Object.assign({ overlay: o, prev: ov }, extra || {})); };
     var back = function () {
+      if (ov === 'sendForm') { set({ overlay: s.prev === 'contacts' ? 'contacts' : null }); return; }
       if (ov === 'sendAmount') set({ overlay: s.buyMode ? 'buy' : s.amountMode === 'topup' ? null : (s.fromContacts ? 'contacts' : 'sendPick') });
       else if (ov === 'confirm' && s.confirmKind === 'repay' && s.prev === 'buy') set({ overlay: 'buy' });
+      else if (ov === 'confirm' && s.confirmKind === 'sendForm') set({ overlay: 'sendForm' });
       else if (ov === 'confirm' && (s.confirmKind === 'send' || s.confirmKind === 'topup')) set({ overlay: 'sendAmount' });
       else if (ov === 'confirm' && s.confirmKind === 'contribute' && s.prev === 'group') set({ overlay: 'group' });
       else set({ overlay: null });
@@ -1209,9 +1292,38 @@ class Component extends DCLogic {
     var overBal = !fromMomo && amt > s.balance;
     var sendBlocked = amt <= 0 || overBal;
 
+    // send money form
+    var FROM = { current: { name: 'Current account', bal: s.balance }, savings: { name: 'Savings account', bal: s.personalSaved } };
+    var from = FROM[s.sendFrom] || FROM.current;
+    var fromAccounts = ['current', 'savings'].map(function (k) {
+      var on = k === s.sendFrom;
+      return { name: FROM[k].name, balanceText: 'Available ' + (s.hidden ? 'RWF ••••••' : fmt(FROM[k].bal)), isCurrent: k === 'current', isSavings: k === 'savings', checked: on ? 'true' : 'false',
+        border: on ? '1.5px solid ' + brand : '1px solid #E5E7EB', bg: on ? '#F3F8FD' : '#FFFFFF', ring: on ? '2px solid ' + brand : '2px solid #B6C2D1', dot: on ? brand : 'transparent',
+        pick: function () { set({ sendFrom: k }); } };
+    });
+    var typed = (s.toText || '').trim();
+    var picked = s.sendTo && s.recipientPicked ? CONTACTS.filter(function (c) { return c.id === s.sendTo; })[0] : null;
+    var digits = typed.replace(/\D/g, '');
+    var recipient = picked || (digits.length >= 10 && digits.length === typed.replace(/\s/g, '').length
+      ? { name: typed, short: '#', phone: 'Mulla or mobile money number', bg: '#DCEBFB', id: 'num' } : null);
+    var tq = typed.toLowerCase();
+    var sugg = CONTACTS.filter(function (c) { return !tq || c.name.toLowerCase().indexOf(tq) >= 0 || c.phone.replace(/\s/g, '').indexOf(tq.replace(/\s/g, '')) >= 0; });
+    sugg = sugg.slice(0, 3);
+    var toSuggestions = sugg.map(function (c, i) { return Object.assign({}, c, { divider: i === sugg.length - 1 ? '0' : '1px solid #F0F1F3',
+      pick: function () { set({ sendTo: c.id, recipientPicked: true, toText: c.name }); } }); });
+    var fAmt = parseInt(s.amountStr || '0', 10) || 0;
+    var fOver = fAmt > from.bal;
+    var sendFormBlocked = !recipient || fAmt <= 0 || fOver;
+
     // confirm content
     var ck = s.confirmKind, confirmRows = [], confirmLead = '', confirmAmount = '', confirmCta = 'Confirm';
-    if (ck === 'send') {
+    if (ck === 'sendForm' && recipient) {
+      confirmLead = 'You are sending'; confirmAmount = fmt(fAmt); confirmCta = 'Send ' + fmt(fAmt);
+      confirmRows = [{ label: 'From', value: from.name }, { label: 'To', value: recipient.name }];
+      if (picked) confirmRows.push({ label: 'Number', value: picked.phone });
+      if ((s.noteText || '').trim()) confirmRows.push({ label: 'Note', value: s.noteText.trim() });
+      confirmRows = confirmRows.concat([{ label: 'Fee', value: 'Free' }, { label: 'Balance after', value: fmt(from.bal - fAmt) }]);
+    } else if (ck === 'send') {
       confirmLead = s.payMode ? 'You are paying' : 'You are sending'; confirmAmount = fmt(amt); confirmCta = (s.payMode ? 'Pay ' : 'Send ') + fmt(amt);
       confirmRows = [
         { label: s.payMode ? 'Bill' : 'To', value: contact.name }, { label: s.payMode ? 'Account' : 'Number', value: s.payMode ? '[ACCOUNT NUMBER]' : contact.phone },
@@ -1240,6 +1352,14 @@ class Component extends DCLogic {
     confirmRows = confirmRows.map(function (r, i, a) { return Object.assign({}, r, { divider: i === a.length - 1 ? '0' : '1px solid #EBF0F5' }); });
 
     var confirm = function () {
+      if (ck === 'sendForm' && recipient) {
+        var addF = self.addTxn(Object.assign({}, s, { pendingNote: (s.noteText || '').trim() }), 'out', 'To ' + recipient.name, -fAmt);
+        if (s.sendFrom === 'savings') addF.txns[0].from = 'Savings account';
+        var updF = { overlay: 'done', doneKind: 'send', doneInfo: { amt: fAmt, name: recipient.name } };
+        if (s.sendFrom === 'savings') updF.personalSaved = s.personalSaved - fAmt; else updF.balance = s.balance - fAmt;
+        set(Object.assign(updF, addF));
+        return;
+      }
       if (ck === 'send') {
         var add = self.addTxn(s, 'out', (s.payMode ? '' : 'To ') + contact.name, -amt);
         set(Object.assign({ balance: s.balance - amt, overlay: 'done', doneKind: s.buyMode ? 'buy' : s.payMode ? 'pay' : 'send', doneInfo: { amt: amt, name: contact.name } }, add));
@@ -1377,12 +1497,25 @@ class Component extends DCLogic {
       reportTxn: function () { set({ reported: true }); },
       isBuy: ov === 'buy', buyGroups: buyGroups, buyEmpty: buyGroups.length === 0,
       onBuySearch: function (e) { set({ buyQuery: (e && e.target && e.target.value) || '' }); },
-      openSend: function () { open('sendPick', { amountStr: '', payMode: false, buyMode: false, amountMode: 'send', fromContacts: false }); },
+      openSend: function () { open('sendForm', { amountStr: '', toText: '', noteText: '', sendTo: null, recipientPicked: false, sendFrom: 'current', payMode: false, buyMode: false, fromContacts: false }); },
+      isSendForm: ov === 'sendForm', fromAccounts: fromAccounts,
+      hasRecipient: !!recipient, noRecipient: !recipient, recipient: recipient || {}, toSuggestions: toSuggestions, toText: s.toText || '',
+      onToInput: function (e) { set({ toText: e.target.value, sendTo: null, recipientPicked: false }); },
+      clearRecipient: function () { set({ toText: '', sendTo: null, recipientPicked: false }); },
+      sendAmountText: fAmt > 0 ? fAmt.toLocaleString('en-US') : '',
+      onAmountInput: function (e) { set({ amountStr: (e.target.value || '').replace(/\D/g, '').slice(0, 9) }); },
+      amountBorder: fOver ? '#B42318' : '#C9D2DE',
+      sendHint: fOver ? 'That\'s more than your ' + from.name.toLowerCase() + ' balance' : 'Available in ' + from.name.toLowerCase() + ': ' + fmt(from.bal),
+      sendHintColor: fOver ? '#B42318' : '#586474',
+      noteText: s.noteText || '',
+      onNoteInput: function (e) { set({ noteText: (e.target.value || '').slice(0, 60) }); },
+      sendFormBlocked: sendFormBlocked, sendFormOpacity: sendFormBlocked ? '0.45' : '1',
+      sendFormContinue: function () { if (!sendFormBlocked) set({ overlay: 'confirm', confirmKind: 'sendForm' }); },
       openRequest: function () { open('receive', { copied: false }); },
       openContacts: function () { open('contacts'); },
       openMore: function () { open('more'); },
       isContacts: ov === 'contacts', isMore: ov === 'more',
-      contactRows: CONTACTS.map(function (c, i) { return Object.assign({}, c, { divider: i === CONTACTS.length - 1 ? '0' : '1px solid #EBF0F5', send: function () { set({ sendTo: c.id, amountStr: '', overlay: 'sendAmount', amountMode: 'send', payMode: false, buyMode: false, fromContacts: true }); } }); }),
+      contactRows: CONTACTS.map(function (c, i) { return Object.assign({}, c, { divider: i === CONTACTS.length - 1 ? '0' : '1px solid #EBF0F5', send: function () { set({ overlay: 'sendForm', prev: 'contacts', sendTo: c.id, recipientPicked: true, toText: c.name, amountStr: '', noteText: '', sendFrom: 'current', payMode: false, buyMode: false }); } }); }),
       moreItems: [
         { label: 'Pay bills', iPay: true, go: function () { open('sendPick', { amountStr: '', payMode: true, buyMode: false, amountMode: 'send', fromContacts: false }); } },
         { label: 'Contacts', iContacts: true, go: function () { open('contacts'); } },
