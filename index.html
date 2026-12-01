@@ -19,13 +19,13 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 </style>
 
 <style>
-html,body{margin:0;height:100%;background:#0F2A44}
+html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 #app{display:flex;justify-content:center;align-items:center;min-height:100%}
 #frame{width:390px;height:844px;border-radius:40px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 @media (max-width:500px){
   body{background:#F4F6F2}
   #app{display:block}
-  #frame{border-radius:0;box-shadow:none;width:100vw;height:100vh;height:100dvh}
+  #frame{border-radius:0;box-shadow:none;width:100vw;height:100vh;height:100dvh;box-sizing:border-box;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);background:#1F86C6}
   #frame>div{width:100% !important;height:100% !important}
 }
 </style>
@@ -33,7 +33,7 @@ html,body{margin:0;height:100%;background:#0F2A44}
 <body>
 <template id="tpl">
 
-<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4F6F2; color: #10201A; font-family: Inter, system-ui, sans-serif; font-size: 15px;">
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4F6F2; color: #10201A; font-family: Inter, system-ui, sans-serif; font-size: 17px;">
 
 <!-- ============ TABBED APP ============ -->
 <sc-if value="{{showTabs}}" hint-placeholder-val="{{ true }}">
@@ -46,21 +46,21 @@ html,body{margin:0;height:100%;background:#0F2A44}
   <div style="position: relative; overflow: hidden; padding: 20px 20px 52px; color: #FFFFFF; display: flex; flex-direction: column; gap: 24px;">
     <svg width="390" height="520" viewBox="0 0 390 520" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2" aria-hidden="true" style="position: absolute; left: 0; top: 0; pointer-events: none;"><path d="M-20 70 C 80 20, 160 120, 260 60 S 400 40, 420 90"></path><path d="M-20 170 C 90 120, 170 220, 270 160 S 400 140, 420 190"></path><path d="M-20 250 C 100 210, 200 290, 300 240 S 400 230, 420 260"></path><path d="M-20 360 C 90 320, 190 400, 290 350 S 400 330, 420 380"></path><path d="M-20 460 C 100 420, 200 500, 300 450 S 400 440, 420 470"></path></svg>
     <div style="position: relative; display: flex; align-items: center; gap: 12px;">
-      <div style="width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">AI</div>
-      <span style="font-weight: 600; font-size: 19px;">Muraho, Aline</span>
+      <div style="width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px;">AI</div>
+      <span style="font-weight: 600; font-size: 21px;">Muraho, Aline</span>
       <span style="flex: 1;"></span>
       <button onClick="{{toggleHide}}" aria-label="{{hideLabel}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
       </button>
       <button aria-label="Notifications, 1 new" style="position: relative; width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid rgba(255,255,255,0.9); background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"></path></svg>
-        <span style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; border-radius: 9px; background: #C62828; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center;">1</span>
+        <span style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; border-radius: 9px; background: #C62828; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">1</span>
       </button>
     </div>
     <div style="position: relative; margin: 0 -20px; display: flex; flex-direction: column; gap: 12px;">
       <div class="mulla-scroll" onScroll="{{onCardScroll}}" aria-label="Your accounts" style="display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; padding: 0 20px; -webkit-overflow-scrolling: touch;">
         <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
-          <div style="flex: 0 0 310px; height: 172px; box-sizing: border-box; scroll-snap-align: start; border-radius: 24px; padding: 18px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px rgba(8, 40, 80, 0.18); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between;">
+          <div style="flex: 0 0 316px; height: 188px; box-sizing: border-box; scroll-snap-align: start; border-radius: 24px; padding: 18px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px rgba(8, 40, 80, 0.18); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between;">
             <div style="display: flex; align-items: center; gap: 10px;">
               <span style="width: 34px; height: 34px; border-radius: 12px; background: rgba(255, 255, 255, 0.22); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                 <sc-if value="{{c.isCurrent}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"></rect><path d="M3 10h18"></path><path d="M16 14.5h2"></path></svg></sc-if>
@@ -68,15 +68,15 @@ html,body{margin:0;height:100%;background:#0F2A44}
                 <sc-if value="{{c.isSavings}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"></path><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg></sc-if>
                 <sc-if value="{{c.isGroup}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.3c2.1.7 3.5 2.8 3.5 5.7"></path></svg></sc-if>
               </span>
-              <span style="flex: 1; font-weight: 600; font-size: 15px;">{{c.name}}</span>
+              <span style="flex: 1; font-weight: 600; font-size: 17px;">{{c.name}}</span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 2px;">
-              <span style="font-size: 13px; color: rgba(255, 255, 255, 0.88);">{{c.label}}</span>
+              <span style="font-size: 15px; color: rgba(255, 255, 255, 0.88);">{{c.label}}</span>
               <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.8px; line-height: 1.15;">{{c.big}}</span>
             </div>
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
-              <span style="font-size: 12px; color: rgba(255, 255, 255, 0.88); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{c.sub}}</span>
-              <button onClick="{{c.go}}" style="height: 36px; min-width: 44px; padding: 0 14px; border: 0; border-radius: 18px; background: #FFFFFF; color: #0F3F66; font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap; flex-shrink: 0;">{{c.cta}}</button>
+              <span style="font-size: 14px; color: rgba(255, 255, 255, 0.88); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{c.sub}}</span>
+              <button onClick="{{c.go}}" style="height: 36px; min-width: 44px; padding: 0 14px; border: 0; border-radius: 18px; background: #FFFFFF; color: #0F3F66; font-weight: 600; font-size: 15px; cursor: pointer; white-space: nowrap; flex-shrink: 0;">{{c.cta}}</button>
             </div>
           </div>
         </sc-for>
@@ -91,27 +91,27 @@ html,body{margin:0;height:100%;background:#0F2A44}
     <div style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;">
     <button onClick="{{openSend}}" style="border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; color: #FFFFFF;">
       <span style="width: 56px; height: 56px; border-radius: 28px; border: 1.5px solid rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4z"></path></svg></span>
-      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;">Send</span>
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;">Send</span>
     </button>
     <button onClick="{{openRequest}}" style="border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; color: #FFFFFF;">
       <span style="width: 56px; height: 56px; border-radius: 28px; border: 1.5px solid rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17"></path><path d="M16 17H7V8"></path></svg></span>
-      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;">Request</span>
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;">Request</span>
     </button>
     <button onClick="{{openContacts}}" style="border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; color: #FFFFFF;">
       <span style="width: 56px; height: 56px; border-radius: 28px; border: 1.5px solid rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.3c2.1.7 3.5 2.8 3.5 5.7"></path></svg></span>
-      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;">Contacts</span>
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;">Contacts</span>
     </button>
     <button onClick="{{openMore}}" style="border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; color: #FFFFFF;">
       <span style="width: 56px; height: 56px; border-radius: 28px; border: 1.5px solid rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>
-      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;">More</span>
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;">More</span>
     </button>
     </div>
   </div>
   <div style="flex: 1; margin-top: -24px; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 24px 20px 28px; display: flex; flex-direction: column; gap: 24px;">
     <div style="display: flex; flex-direction: column; gap: 4px;">
       <div style="display: flex; align-items: center; justify-content: space-between;">
-        <span style="font-weight: 700; font-size: 18px;">Recent activity</span>
-        <button onClick="{{goActivity}}" style="height: 44px; padding: 0 4px; border: 0; background: transparent; color: {{brand}}; font-weight: 600; font-size: 14px; cursor: pointer;">See all</button>
+        <span style="font-weight: 700; font-size: 20px;">Recent activity</span>
+        <button onClick="{{goActivity}}" style="height: 44px; padding: 0 4px; border: 0; background: transparent; color: {{brand}}; font-weight: 600; font-size: 16px; cursor: pointer;">See all</button>
       </div>
       <sc-for list="{{recentTxns}}" as="t" hint-placeholder-count="4">
         <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: {{t.divider}};">
@@ -122,10 +122,10 @@ html,body{margin:0;height:100%;background:#0F2A44}
             <sc-if value="{{t.isLoan}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg></sc-if>
           </span>
           <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
-            <span style="font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.title}}</span>
-            <span style="font-size: 13px; color: #56655D;">{{t.sub}}</span>
+            <span style="font-weight: 500; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.title}}</span>
+            <span style="font-size: 15px; color: #56655D;">{{t.sub}}</span>
           </span>
-          <span style="font-weight: 600; font-size: 15px; color: {{t.amountColor}}; white-space: nowrap;">{{t.amountText}}</span>
+          <span style="font-weight: 600; font-size: 17px; color: {{t.amountColor}}; white-space: nowrap;">{{t.amountText}}</span>
         </div>
       </sc-for>
     </div>
@@ -141,9 +141,9 @@ html,body{margin:0;height:100%;background:#0F2A44}
     <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.5px;">Savings groups</h1>
   </div>
   <div style="background: {{brand}}; color: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 6px;">
-    <span style="font-size: 14px; color: #E4EFE8;">You've saved</span>
+    <span style="font-size: 16px; color: #E4EFE8;">You've saved</span>
     <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 34px; letter-spacing: -1px;">{{savedText}}</span>
-    <span style="font-size: 13px; color: #E4EFE8;">Across 1 group · your payout is in week 9</span>
+    <span style="font-size: 15px; color: #E4EFE8;">Across 1 group · your payout is in week 9</span>
   </div>
   <button onClick="{{openGroup}}" style="text-align: left; background: #FFFFFF; border: 1px solid #E2E7E1; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px; cursor: pointer; color: #10201A;">
     <span style="display: flex; align-items: center; gap: 12px; width: 100%;">
@@ -151,29 +151,29 @@ html,body{margin:0;height:100%;background:#0F2A44}
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.3c2.1.7 3.5 2.8 3.5 5.7"></path></svg>
       </span>
       <span style="display: flex; flex-direction: column; gap: 3px; flex: 1;">
-        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px;">Abaturanyi Savings</span>
-        <span style="font-size: 13px; color: #56655D;">12 members · RWF 10,000 weekly</span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px;">Abaturanyi Savings</span>
+        <span style="font-size: 15px; color: #56655D;">12 members · RWF 10,000 weekly</span>
       </span>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#56655D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
     </span>
     <span style="display: block; width: 100%; height: 8px; border-radius: 4px; background: #E3EAE4; overflow: hidden;">
       <span style="display: block; height: 8px; border-radius: 4px; background: {{brand}}; width: {{groupPct}};"></span>
     </span>
-    <span style="font-size: 13px; color: #56655D;">{{groupPaidText}}</span>
+    <span style="font-size: 15px; color: #56655D;">{{groupPaidText}}</span>
   </button>
   <div style="display: flex; flex-direction: column; gap: 12px;">
-    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px;">How groups work</span>
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px;">How groups work</span>
     <div style="display: flex; gap: 12px; align-items: flex-start;">
-      <span style="width: 28px; height: 28px; border-radius: 14px; background: #E3F0E7; color: #0B4A30; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</span>
-      <span style="font-size: 14px; line-height: 1.45;">Everyone puts in the same amount on a set schedule.</span>
+      <span style="width: 28px; height: 28px; border-radius: 14px; background: #E3F0E7; color: #0B4A30; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</span>
+      <span style="font-size: 16px; line-height: 1.45;">Everyone puts in the same amount on a set schedule.</span>
     </div>
     <div style="display: flex; gap: 12px; align-items: flex-start;">
-      <span style="width: 28px; height: 28px; border-radius: 14px; background: #E3F0E7; color: #0B4A30; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</span>
-      <span style="font-size: 14px; line-height: 1.45;">Each round, one member receives the full pot, straight to their wallet.</span>
+      <span style="width: 28px; height: 28px; border-radius: 14px; background: #E3F0E7; color: #0B4A30; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</span>
+      <span style="font-size: 16px; line-height: 1.45;">Each round, one member receives the full pot, straight to their wallet.</span>
     </div>
     <div style="display: flex; gap: 12px; align-items: flex-start;">
-      <span style="width: 28px; height: 28px; border-radius: 14px; background: #E3F0E7; color: #0B4A30; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</span>
-      <span style="font-size: 14px; line-height: 1.45;">Mulla tracks who has paid, so nobody has to chase anyone.</span>
+      <span style="width: 28px; height: 28px; border-radius: 14px; background: #E3F0E7; color: #0B4A30; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</span>
+      <span style="font-size: 16px; line-height: 1.45;">Mulla tracks who has paid, so nobody has to chase anyone.</span>
     </div>
   </div>
 </div>
@@ -187,51 +187,51 @@ html,body{margin:0;height:100%;background:#0F2A44}
     <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.5px;">Loans</h1>
   </div>
   <div style="background: #10201A; color: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 6px;">
-    <span style="font-size: 14px; color: #C9D3CD;">You can borrow up to</span>
+    <span style="font-size: 16px; color: #C9D3CD;">You can borrow up to</span>
     <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 34px; letter-spacing: -1px; color: #CDEB6A;">{{limitText}}</span>
-    <span style="font-size: 13px; color: #C9D3CD;">Your limit grows when you save and repay on time.</span>
+    <span style="font-size: 15px; color: #C9D3CD;">Your limit grows when you save and repay on time.</span>
   </div>
 
   <sc-if value="{{hasLoan}}" hint-placeholder-val="{{ false }}">
     <div style="background: #FFFFFF; border: 1px solid #E2E7E1; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px;">
       <div style="display: flex; justify-content: space-between; align-items: baseline;">
-        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px;">Active loan</span>
-        <span style="font-size: 13px; color: #56655D;">{{loanTermText}}</span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px;">Active loan</span>
+        <span style="font-size: 15px; color: #56655D;">{{loanTermText}}</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 4px;">
-        <span style="font-size: 13px; color: #56655D;">Left to repay</span>
+        <span style="font-size: 15px; color: #56655D;">Left to repay</span>
         <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px;">{{loanLeftText}}</span>
       </div>
       <div style="height: 8px; border-radius: 4px; background: #E3EAE4; overflow: hidden;">
         <div style="height: 8px; border-radius: 4px; background: {{brand}}; width: {{loanPct}};"></div>
       </div>
-      <span style="font-size: 13px; color: #56655D;">{{loanPaidText}}</span>
-      <button onClick="{{startRepay}}" style="height: 48px; border: 0; border-radius: 14px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 15px; cursor: pointer;">Pay {{installmentText}} now</button>
+      <span style="font-size: 15px; color: #56655D;">{{loanPaidText}}</span>
+      <button onClick="{{startRepay}}" style="height: 48px; border: 0; border-radius: 14px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer;">Pay {{installmentText}} now</button>
     </div>
   </sc-if>
 
   <sc-if value="{{noLoan}}" hint-placeholder-val="{{ true }}">
     <div style="background: #FFFFFF; border: 1px solid #E2E7E1; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
-      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px;">Need cash today?</span>
-      <span style="font-size: 14px; line-height: 1.45; color: #3E4C45;">Get money in your wallet in seconds. No paperwork, no collateral. A flat 3% fee per month, shown upfront.</span>
-      <button onClick="{{openLoanApply}}" style="height: 48px; border: 0; border-radius: 14px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 15px; cursor: pointer;">Apply for a loan</button>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px;">Need cash today?</span>
+      <span style="font-size: 16px; line-height: 1.45; color: #3E4C45;">Get money in your wallet in seconds. No paperwork, no collateral. A flat 3% fee per month, shown upfront.</span>
+      <button onClick="{{openLoanApply}}" style="height: 48px; border: 0; border-radius: 14px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer;">Apply for a loan</button>
     </div>
   </sc-if>
 
   <div style="display: flex; flex-direction: column; gap: 10px;">
-    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px;">What builds your limit</span>
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px;">What builds your limit</span>
     <div style="background: #FFFFFF; border: 1px solid #E2E7E1; border-radius: 20px; padding: 4px 16px;">
       <div style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #EDF0EC;">
         <span style="width: 10px; height: 10px; border-radius: 5px; background: {{brand}};"></span>
-        <span style="flex: 1; font-size: 14px;">Contributing to your group on time</span>
+        <span style="flex: 1; font-size: 16px;">Contributing to your group on time</span>
       </div>
       <div style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #EDF0EC;">
         <span style="width: 10px; height: 10px; border-radius: 5px; background: {{brand}};"></span>
-        <span style="flex: 1; font-size: 14px;">Repaying loans before the due date</span>
+        <span style="flex: 1; font-size: 16px;">Repaying loans before the due date</span>
       </div>
       <div style="display: flex; align-items: center; gap: 12px; padding: 14px 0;">
         <span style="width: 10px; height: 10px; border-radius: 5px; background: {{brand}};"></span>
-        <span style="flex: 1; font-size: 14px;">Receiving money regularly in your wallet</span>
+        <span style="flex: 1; font-size: 16px;">Receiving money regularly in your wallet</span>
       </div>
     </div>
   </div>
@@ -247,12 +247,12 @@ html,body{margin:0;height:100%;background:#0F2A44}
   </div>
   <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
     <div style="background: #FFFFFF; border: 1px solid #E2E7E1; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;">
-      <span style="font-size: 12px; color: #56655D;">Money in</span>
-      <span style="font-weight: 600; font-size: 16px; color: #0B6B3E;">{{inText}}</span>
+      <span style="font-size: 14px; color: #56655D;">Money in</span>
+      <span style="font-weight: 600; font-size: 17px; color: #0B6B3E;">{{inText}}</span>
     </div>
     <div style="background: #FFFFFF; border: 1px solid #E2E7E1; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;">
-      <span style="font-size: 12px; color: #56655D;">Money out</span>
-      <span style="font-weight: 600; font-size: 16px;">{{outText}}</span>
+      <span style="font-size: 14px; color: #56655D;">Money out</span>
+      <span style="font-weight: 600; font-size: 17px;">{{outText}}</span>
     </div>
   </div>
   <div style="background: #FFFFFF; border: 1px solid #E2E7E1; border-radius: 20px; padding: 4px 16px;">
@@ -265,10 +265,10 @@ html,body{margin:0;height:100%;background:#0F2A44}
           <sc-if value="{{t.isLoan}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg></sc-if>
         </span>
         <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
-          <span style="font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.title}}</span>
-          <span style="font-size: 13px; color: #56655D;">{{t.sub}}</span>
+          <span style="font-weight: 500; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.title}}</span>
+          <span style="font-size: 15px; color: #56655D;">{{t.sub}}</span>
         </span>
-        <span style="font-weight: 600; font-size: 15px; color: {{t.amountColor}}; white-space: nowrap;">{{t.amountText}}</span>
+        <span style="font-weight: 600; font-size: 17px; color: {{t.amountColor}}; white-space: nowrap;">{{t.amountText}}</span>
       </div>
     </sc-for>
   </div>
@@ -287,21 +287,21 @@ html,body{margin:0;height:100%;background:#0F2A44}
     <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #10201A; display: flex; align-items: center; justify-content: center; cursor: pointer;">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg>
     </button>
-    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px;">{{pickTitle}}</span>
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">{{pickTitle}}</span>
   </div>
   <div class="mulla-scroll" style="flex: 1; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 16px;">
-    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #3E4C45;">
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500; color: #3E4C45;">
       {{pickInputLabel}}
-      <input type="text" placeholder="{{pickPlaceholder}}" style="height: 52px; border-radius: 14px; border: 1px solid #CBD3CC; background: #FFFFFF; padding: 0 16px; font-size: 16px; color: #10201A; font-family: inherit;">
+      <input type="text" placeholder="{{pickPlaceholder}}" style="height: 52px; border-radius: 14px; border: 1px solid #CBD3CC; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #10201A; font-family: inherit;">
     </label>
-    <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: #56655D;">{{pickListLabel}}</span>
+    <span style="font-size: 14px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: #56655D;">{{pickListLabel}}</span>
     <div style="background: #FFFFFF; border: 1px solid #E2E7E1; border-radius: 20px; padding: 4px 8px;">
       <sc-for list="{{contacts}}" as="c" hint-placeholder-count="4">
         <button onClick="{{c.pick}}" style="width: 100%; text-align: left; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; padding: 12px 8px; cursor: pointer; color: #10201A; border-bottom: {{c.divider}};">
-          <span style="width: 44px; height: 44px; border-radius: 22px; background: {{c.bg}}; color: #10201A; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;">{{c.short}}</span>
+          <span style="width: 44px; height: 44px; border-radius: 22px; background: {{c.bg}}; color: #10201A; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; flex-shrink: 0;">{{c.short}}</span>
           <span style="display: flex; flex-direction: column; gap: 2px; flex: 1;">
-            <span style="font-weight: 500; font-size: 15px;">{{c.name}}</span>
-            <span style="font-size: 13px; color: #56655D;">{{c.phone}}</span>
+            <span style="font-weight: 500; font-size: 17px;">{{c.name}}</span>
+            <span style="font-size: 15px; color: #56655D;">{{c.phone}}</span>
           </span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56655D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
         </button>
@@ -318,15 +318,15 @@ html,body{margin:0;height:100%;background:#0F2A44}
     <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #10201A; display: flex; align-items: center; justify-content: center; cursor: pointer;">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg>
     </button>
-    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px;">{{amountTitle}}</span>
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">{{amountTitle}}</span>
   </div>
   <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 20px 0;">
     <span style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #E2E7E1; border-radius: 24px; padding: 6px 14px 6px 6px;">
-      <span style="width: 32px; height: 32px; border-radius: 16px; background: {{amountTo.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px;">{{amountTo.short}}</span>
-      <span style="font-weight: 500; font-size: 14px;">{{amountTo.name}}</span>
+      <span style="width: 32px; height: 32px; border-radius: 16px; background: {{amountTo.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">{{amountTo.short}}</span>
+      <span style="font-weight: 500; font-size: 16px;">{{amountTo.name}}</span>
     </span>
     <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 48px; letter-spacing: -1.5px; color: {{amountColor}}; margin-top: 24px;">{{amountDisplay}}</span>
-    <span style="font-size: 13px; color: {{amountHintColor}}; min-height: 18px;">{{amountHint}}</span>
+    <span style="font-size: 15px; color: {{amountHintColor}}; min-height: 18px;">{{amountHint}}</span>
   </div>
   <span style="flex: 1;"></span>
   <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 20px;">
@@ -338,7 +338,7 @@ html,body{margin:0;height:100%;background:#0F2A44}
     </sc-for>
   </div>
   <div style="padding: 16px 20px 28px;">
-    <button onClick="{{toSendConfirm}}" disabled="{{sendBlocked}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 16px; cursor: pointer; opacity: {{sendOpacity}};">Continue</button>
+    <button onClick="{{toSendConfirm}}" disabled="{{sendBlocked}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer; opacity: {{sendOpacity}};">Continue</button>
   </div>
 </div>
 </sc-if>
@@ -350,28 +350,28 @@ html,body{margin:0;height:100%;background:#0F2A44}
     <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #10201A; display: flex; align-items: center; justify-content: center; cursor: pointer;">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg>
     </button>
-    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px;">Check and confirm</span>
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Check and confirm</span>
   </div>
   <div style="flex: 1; padding: 16px 20px; display: flex; flex-direction: column; gap: 16px;">
     <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 0 8px;">
-      <span style="font-size: 14px; color: #56655D;">{{confirmLead}}</span>
+      <span style="font-size: 16px; color: #56655D;">{{confirmLead}}</span>
       <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; letter-spacing: -1.5px;">{{confirmAmount}}</span>
     </div>
     <div style="background: #FFFFFF; border: 1px solid #E2E7E1; border-radius: 20px; padding: 4px 18px;">
       <sc-for list="{{confirmRows}}" as="r" hint-placeholder-count="4">
         <div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: {{r.divider}};">
-          <span style="font-size: 14px; color: #56655D;">{{r.label}}</span>
-          <span style="font-size: 14px; font-weight: 600; text-align: right;">{{r.value}}</span>
+          <span style="font-size: 16px; color: #56655D;">{{r.label}}</span>
+          <span style="font-size: 16px; font-weight: 600; text-align: right;">{{r.value}}</span>
         </div>
       </sc-for>
     </div>
-    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #3E4C45;">
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500; color: #3E4C45;">
       Enter your Mulla PIN
-      <input type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="height: 52px; border-radius: 14px; border: 1px solid #CBD3CC; background: #FFFFFF; padding: 0 16px; font-size: 20px; letter-spacing: 8px; color: #10201A; font-family: inherit;">
+      <input type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="height: 52px; border-radius: 14px; border: 1px solid #CBD3CC; background: #FFFFFF; padding: 0 16px; font-size: 22px; letter-spacing: 8px; color: #10201A; font-family: inherit;">
     </label>
   </div>
   <div style="padding: 16px 20px 28px;">
-    <button onClick="{{confirm}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 16px; cursor: pointer;">{{confirmCta}}</button>
+    <button onClick="{{confirm}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer;">{{confirmCta}}</button>
   </div>
 </div>
 </sc-if>
@@ -384,11 +384,11 @@ html,body{margin:0;height:100%;background:#0F2A44}
       <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"></path></svg>
     </span>
     <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.5px;">{{doneTitle}}</span>
-    <span style="font-size: 15px; line-height: 1.5; color: #E4EFE8; max-width: 300px;">{{doneBody}}</span>
-    <span style="margin-top: 8px; background: rgba(255,255,255,0.12); border-radius: 14px; padding: 10px 16px; font-size: 14px;">New balance · {{balancePlain}}</span>
+    <span style="font-size: 17px; line-height: 1.5; color: #E4EFE8; max-width: 300px;">{{doneBody}}</span>
+    <span style="margin-top: 8px; background: rgba(255,255,255,0.12); border-radius: 14px; padding: 10px 16px; font-size: 16px;">New balance · {{balancePlain}}</span>
   </div>
   <div style="padding: 16px 20px 28px;">
-    <button onClick="{{finish}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: #FFFFFF; color: #10201A; font-weight: 600; font-size: 16px; cursor: pointer;">Done</button>
+    <button onClick="{{finish}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: #FFFFFF; color: #10201A; font-weight: 600; font-size: 17px; cursor: pointer;">Done</button>
   </div>
 </div>
 </sc-if>
@@ -400,20 +400,20 @@ html,body{margin:0;height:100%;background:#0F2A44}
     <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #10201A; display: flex; align-items: center; justify-content: center; cursor: pointer;">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg>
     </button>
-    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px;">Request money</span>
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Request money</span>
   </div>
   <div style="flex: 1; padding: 16px 20px; display: flex; flex-direction: column; gap: 16px;">
     <div style="background: #FFFFFF; border: 1px solid #E2E7E1; border-radius: 24px; padding: 28px 20px; display: flex; flex-direction: column; align-items: center; gap: 18px;">
-      <div style="width: 200px; height: 200px; border-radius: 20px; border: 2px dashed #B8C4BB; background: #F4F6F2; display: flex; align-items: center; justify-content: center; color: #56655D; font-size: 14px; font-weight: 500;">[QR CODE]</div>
+      <div style="width: 200px; height: 200px; border-radius: 20px; border: 2px dashed #B8C4BB; background: #F4F6F2; display: flex; align-items: center; justify-content: center; color: #56655D; font-size: 16px; font-weight: 500;">[QR CODE]</div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
-        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px;">Aline Ingabire</span>
-        <span style="font-size: 15px; color: #56655D;">Mulla number · 078 [YOUR NUMBER]</span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Aline Ingabire</span>
+        <span style="font-size: 17px; color: #56655D;">Mulla number · 078 [YOUR NUMBER]</span>
       </div>
     </div>
-    <span style="font-size: 14px; line-height: 1.5; color: #3E4C45; text-align: center;">Share your code or number. Anyone can pay you from Mulla or mobile money.</span>
+    <span style="font-size: 16px; line-height: 1.5; color: #3E4C45; text-align: center;">Share your code or number. Anyone can pay you from Mulla or mobile money.</span>
   </div>
   <div style="padding: 16px 20px 28px;">
-    <button onClick="{{copyDetails}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 16px; cursor: pointer;">{{copyLabel}}</button>
+    <button onClick="{{copyDetails}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer;">{{copyLabel}}</button>
   </div>
 </div>
 </sc-if>
@@ -425,33 +425,33 @@ html,body{margin:0;height:100%;background:#0F2A44}
     <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #10201A; display: flex; align-items: center; justify-content: center; cursor: pointer;">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg>
     </button>
-    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px;">Abaturanyi Savings</span>
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Abaturanyi Savings</span>
   </div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 20px; display: flex; flex-direction: column; gap: 16px;">
     <div style="background: {{brand}}; color: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
       <div style="display: flex; flex-direction: column; gap: 4px;">
-        <span style="font-size: 14px; color: #E4EFE8;">This round's pot</span>
+        <span style="font-size: 16px; color: #E4EFE8;">This round's pot</span>
         <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 34px; letter-spacing: -1px;">RWF 120,000</span>
       </div>
       <div style="display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.12); border-radius: 14px; padding: 10px 12px;">
-        <span style="width: 32px; height: 32px; border-radius: 16px; background: #CDEB6A; color: #10201A; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px;">DU</span>
-        <span style="font-size: 14px;">Paid out to <strong>Divine U.</strong> on Fri, 4 Dec</span>
+        <span style="width: 32px; height: 32px; border-radius: 16px; background: #CDEB6A; color: #10201A; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">DU</span>
+        <span style="font-size: 16px;">Paid out to <strong>Divine U.</strong> on Fri, 4 Dec</span>
       </div>
     </div>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
       <div style="background: #FFFFFF; border: 1px solid #E2E7E1; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;">
-        <span style="font-size: 12px; color: #56655D;">You've saved</span>
-        <span style="font-weight: 600; font-size: 16px;">{{savedText}}</span>
+        <span style="font-size: 14px; color: #56655D;">You've saved</span>
+        <span style="font-weight: 600; font-size: 17px;">{{savedText}}</span>
       </div>
       <div style="background: #FFFFFF; border: 1px solid #E2E7E1; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;">
-        <span style="font-size: 12px; color: #56655D;">Your payout</span>
-        <span style="font-weight: 600; font-size: 16px;">Week 9 · 25 Dec</span>
+        <span style="font-size: 14px; color: #56655D;">Your payout</span>
+        <span style="font-weight: 600; font-size: 17px;">Week 9 · 25 Dec</span>
       </div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 8px;">
       <div style="display: flex; justify-content: space-between; align-items: baseline;">
-        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px;">Week 6 contributions</span>
-        <span style="font-size: 13px; color: #56655D;">{{groupPaidShort}}</span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px;">Week 6 contributions</span>
+        <span style="font-size: 15px; color: #56655D;">{{groupPaidShort}}</span>
       </div>
       <div style="height: 8px; border-radius: 4px; background: #E3EAE4; overflow: hidden;">
         <div style="height: 8px; border-radius: 4px; background: {{brand}}; width: {{groupPct}};"></div>
@@ -460,20 +460,20 @@ html,body{margin:0;height:100%;background:#0F2A44}
     <div style="background: #FFFFFF; border: 1px solid #E2E7E1; border-radius: 20px; padding: 4px 16px;">
       <sc-for list="{{members}}" as="m" hint-placeholder-count="6">
         <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #EDF0EC;">
-          <span style="width: 36px; height: 36px; border-radius: 18px; background: {{m.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; flex-shrink: 0;">{{m.short}}</span>
-          <span style="flex: 1; font-size: 15px; font-weight: 500;">{{m.name}}</span>
-          <span style="font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 10px; background: {{m.pillBg}}; color: {{m.pillColor}};">{{m.status}}</span>
+          <span style="width: 36px; height: 36px; border-radius: 18px; background: {{m.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;">{{m.short}}</span>
+          <span style="flex: 1; font-size: 17px; font-weight: 500;">{{m.name}}</span>
+          <span style="font-size: 14px; font-weight: 600; padding: 5px 10px; border-radius: 10px; background: {{m.pillBg}}; color: {{m.pillColor}};">{{m.status}}</span>
         </div>
       </sc-for>
-      <div style="padding: 12px 0; font-size: 13px; color: #56655D;">+ 6 more members</div>
+      <div style="padding: 12px 0; font-size: 15px; color: #56655D;">+ 6 more members</div>
     </div>
   </div>
   <div style="padding: 12px 20px 28px; background: #F4F6F2; border-top: 1px solid #E2E7E1;">
     <sc-if value="{{youUnpaid}}" hint-placeholder-val="{{ true }}">
-      <button onClick="{{startContribute}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 16px; cursor: pointer;">Contribute RWF 10,000</button>
+      <button onClick="{{startContribute}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer;">Contribute RWF 10,000</button>
     </sc-if>
     <sc-if value="{{youPaid}}" hint-placeholder-val="{{ false }}">
-      <div style="height: 54px; border-radius: 16px; background: #E3F0E7; color: #0B4A30; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+      <div style="height: 54px; border-radius: 16px; background: #E3F0E7; color: #0B4A30; font-weight: 600; font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 8px;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"></path></svg>
         You've paid for week 6
       </div>
@@ -487,26 +487,26 @@ html,body{margin:0;height:100%;background:#0F2A44}
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #F4F6F2;">
   <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
     <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #10201A; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
-    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px;">Contacts</span>
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Contacts</span>
   </div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 16px;">
-    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #3E4C45;">
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500; color: #3E4C45;">
       Search contacts
-      <input type="text" placeholder="Name or phone number" style="height: 52px; border-radius: 14px; border: 1px solid #CBD3CC; background: #FFFFFF; padding: 0 16px; font-size: 16px; color: #10201A; font-family: inherit;">
+      <input type="text" placeholder="Name or phone number" style="height: 52px; border-radius: 14px; border: 1px solid #CBD3CC; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #10201A; font-family: inherit;">
     </label>
     <div style="background: #FFFFFF; border: 1px solid #E2E7E1; border-radius: 20px; padding: 4px 16px;">
       <sc-for list="{{contactRows}}" as="c" hint-placeholder-count="4">
         <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: {{c.divider}};">
-          <span style="width: 44px; height: 44px; border-radius: 22px; background: {{c.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;">{{c.short}}</span>
+          <span style="width: 44px; height: 44px; border-radius: 22px; background: {{c.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; flex-shrink: 0;">{{c.short}}</span>
           <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
-            <span style="font-weight: 500; font-size: 15px;">{{c.name}}</span>
-            <span style="font-size: 13px; color: #56655D;">{{c.phone}}</span>
+            <span style="font-weight: 500; font-size: 17px;">{{c.name}}</span>
+            <span style="font-size: 15px; color: #56655D;">{{c.phone}}</span>
           </span>
-          <button onClick="{{c.send}}" style="height: 40px; min-width: 44px; padding: 0 16px; border: 0; border-radius: 20px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 14px; cursor: pointer;">Send</button>
+          <button onClick="{{c.send}}" style="height: 40px; min-width: 44px; padding: 0 16px; border: 0; border-radius: 20px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 16px; cursor: pointer;">Send</button>
         </div>
       </sc-for>
     </div>
-    <button style="height: 52px; border-radius: 14px; border: 1.5px dashed #9AA9A0; background: transparent; color: #10201A; font-weight: 600; font-size: 15px; cursor: pointer;">+ Add a contact</button>
+    <button style="height: 52px; border-radius: 14px; border: 1.5px dashed #9AA9A0; background: transparent; color: #10201A; font-weight: 600; font-size: 17px; cursor: pointer;">+ Add a contact</button>
   </div>
 </div>
 </sc-if>
@@ -517,10 +517,10 @@ html,body{margin:0;height:100%;background:#0F2A44}
   <button onClick="{{back}}" aria-label="Close" style="position: absolute; inset: 0; border: 0; background: rgba(10, 30, 50, 0.45); cursor: pointer;"></button>
   <div role="dialog" aria-label="More" style="position: relative; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column; gap: 18px;">
     <span aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: #D5DBD6;"></span>
-    <span style="font-weight: 700; font-size: 18px;">More</span>
+    <span style="font-weight: 700; font-size: 20px;">More</span>
     <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;">
       <sc-for list="{{moreItems}}" as="m" hint-placeholder-count="6">
-        <button onClick="{{m.go}}" style="height: 96px; border: 1px solid #E2E7E1; border-radius: 18px; background: #F7F9FB; color: #10201A; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; font-weight: 600; font-size: 13px;">
+        <button onClick="{{m.go}}" style="height: 96px; border: 1px solid #E2E7E1; border-radius: 18px; background: #F7F9FB; color: #10201A; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; font-weight: 600; font-size: 15px;">
           <span style="width: 40px; height: 40px; border-radius: 20px; background: #DCEBFB; color: #0F3F66; display: flex; align-items: center; justify-content: center;">
             <sc-if value="{{m.iPay}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></sc-if>
             <sc-if value="{{m.iBorrow}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg></sc-if>
@@ -544,37 +544,37 @@ html,body{margin:0;height:100%;background:#0F2A44}
     <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #10201A; display: flex; align-items: center; justify-content: center; cursor: pointer;">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg>
     </button>
-    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px;">Apply for a loan</span>
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Apply for a loan</span>
   </div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 20px; display: flex; flex-direction: column; gap: 22px;">
     <div style="display: flex; flex-direction: column; gap: 10px;">
-      <span style="font-size: 14px; font-weight: 600;">How much do you need?</span>
+      <span style="font-size: 16px; font-weight: 600;">How much do you need?</span>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
         <sc-for list="{{loanAmounts}}" as="o" hint-placeholder-count="4">
-          <button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 56px; border-radius: 16px; border: {{o.border}}; background: {{o.bg}}; color: {{o.color}}; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px; cursor: pointer;">{{o.label}}</button>
+          <button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 56px; border-radius: 16px; border: {{o.border}}; background: {{o.bg}}; color: {{o.color}}; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; cursor: pointer;">{{o.label}}</button>
         </sc-for>
       </div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px;">
-      <span style="font-size: 14px; font-weight: 600;">Pay back over</span>
+      <span style="font-size: 16px; font-weight: 600;">Pay back over</span>
       <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
         <sc-for list="{{loanTerms}}" as="o" hint-placeholder-count="3">
-          <button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 48px; border-radius: 14px; border: {{o.border}}; background: {{o.bg}}; color: {{o.color}}; font-weight: 600; font-size: 15px; cursor: pointer;">{{o.label}}</button>
+          <button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 48px; border-radius: 14px; border: {{o.border}}; background: {{o.bg}}; color: {{o.color}}; font-weight: 600; font-size: 17px; cursor: pointer;">{{o.label}}</button>
         </sc-for>
       </div>
     </div>
     <div style="background: #FFFFFF; border: 1px solid #E2E7E1; border-radius: 20px; padding: 4px 18px;">
       <sc-for list="{{loanSummary}}" as="r" hint-placeholder-count="4">
         <div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: {{r.divider}};">
-          <span style="font-size: 14px; color: #56655D;">{{r.label}}</span>
-          <span style="font-size: 14px; font-weight: 600;">{{r.value}}</span>
+          <span style="font-size: 16px; color: #56655D;">{{r.label}}</span>
+          <span style="font-size: 16px; font-weight: 600;">{{r.value}}</span>
         </div>
       </sc-for>
     </div>
-    <span style="font-size: 13px; line-height: 1.5; color: #56655D;">Sample terms for the prototype. Fees, limits and due dates are placeholders until pricing is set.</span>
+    <span style="font-size: 15px; line-height: 1.5; color: #56655D;">Sample terms for the prototype. Fees, limits and due dates are placeholders until pricing is set.</span>
   </div>
   <div style="padding: 12px 20px 28px; border-top: 1px solid #E2E7E1;">
-    <button onClick="{{acceptLoan}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 16px; cursor: pointer;">Get {{loanPickText}} now</button>
+    <button onClick="{{acceptLoan}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer;">Get {{loanPickText}} now</button>
   </div>
 </div>
 </sc-if>
@@ -1189,7 +1189,7 @@ class Component extends DCLogic {
     var onCardScroll = function (e) {
       var el = e && (e.currentTarget || e.target);
       if (!el) return;
-      var i = Math.max(0, Math.min(ACCOUNTS.length - 1, Math.round(el.scrollLeft / 322)));
+      var i = Math.max(0, Math.min(ACCOUNTS.length - 1, Math.round(el.scrollLeft / 328)));
       if (i !== cardIdx) set({ cardIdx: i });
     };
 
