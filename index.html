@@ -55,7 +55,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     <svg width="390" height="520" viewBox="0 0 390 520" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2" aria-hidden="true" style="position: absolute; left: 0; top: 0; pointer-events: none;"><path d="M-20 70 C 80 20, 160 120, 260 60 S 400 40, 420 90"></path><path d="M-20 170 C 90 120, 170 220, 270 160 S 400 140, 420 190"></path><path d="M-20 250 C 100 210, 200 290, 300 240 S 400 230, 420 260"></path><path d="M-20 360 C 90 320, 190 400, 290 350 S 400 330, 420 380"></path><path d="M-20 460 C 100 420, 200 500, 300 450 S 400 440, 420 470"></path></svg>
     <div style="position: relative; display: flex; align-items: center; gap: 12px;">
       <button onClick="{{openProfile}}" aria-label="My account and settings" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; border-radius: 13px; cursor: pointer; flex-shrink: 0;"><img src="logos/mulla.webp" alt="" style="width: 44px; height: 44px; border-radius: 13px; box-shadow: 0 2px 8px rgba(8, 40, 80, 0.25), 0 0 0 1.5px rgba(255, 255, 255, 0.85);"></button>
-      <span style="font-weight: 600; font-size: 21px;">Muraho, Aline</span>
+      <span style="font-weight: 600; font-size: 21px;">Muraho, {{greetName}}</span>
       <span style="flex: 1;"></span>
       <button onClick="{{openNotifs}}" aria-label="{{notifAria}}" style="position: relative; width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid rgba(255,255,255,0.9); background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"></path></svg>
@@ -1576,6 +1576,61 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 </div>
 </sc-if>
 
+
+<!-- ============ ENTRY: SPLASH / SELECT ACCOUNT / PIN ============ -->
+<sc-if value="{{isSplash}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{skipSplash}}" aria-label="Open Mulla" style="position: absolute; inset: 0; z-index: 60; border: 0; padding: 0; cursor: pointer; background: linear-gradient(160deg, #3BB6F0 0%, #0B95DC 55%, {{brand}} 100%); color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; font-family: inherit;">
+  <img src="logos/mulla_icon.webp" alt="" style="width: 112px; height: 112px; border-radius: 30px; box-shadow: 0 16px 40px rgba(8, 40, 80, 0.35);">
+  <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; letter-spacing: -1px;">mulla</span>
+  <span style="font-size: 17px; color: rgba(255, 255, 255, 0.9);">Send, save and borrow together</span>
+</button>
+</sc-if>
+<sc-if value="{{isSelect}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 60; background: #FFFFFF; display: flex; flex-direction: column; padding: 40px 20px 28px; gap: 22px; box-sizing: border-box;">
+  <img src="logos/mulla.webp" alt="Mulla" style="width: 56px; height: 56px; border-radius: 16px;">
+  <div style="display: flex; flex-direction: column; gap: 6px;">
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.5px;">Welcome back</span>
+    <span style="font-size: 17px; color: #6B7280;">Choose an account to continue</span>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <sc-for list="{{loginAccounts}}" as="a" hint-placeholder-count="2">
+      <button onClick="{{a.pick}}" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 20px; border: 1px solid #E5E7EB; background: #FFFFFF; cursor: pointer; color: #0F1B2D; font-family: inherit; box-shadow: 0 4px 14px rgba(15, 27, 45, 0.06);">
+        <span style="width: 52px; height: 52px; border-radius: 26px; background: {{a.bg}}; color: {{a.fg}}; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{a.short}}</span>
+        <span style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0;"><span style="font-weight: 700; font-size: 17px;">{{a.name}}</span><span style="font-size: 14px; color: #6B7280;">{{a.sub}}</span></span>
+        <span style="color: #9AA6B5;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span>
+      </button>
+    </sc-for>
+    <button onClick="{{addLoginAccount}}" style="height: 56px; border-radius: 18px; border: 1.5px dashed #9AA6B5; background: transparent; color: {{btnBg}}; font-weight: 700; font-size: 16px; cursor: pointer;">+ Add another account</button>
+    <sc-if value="{{loginMsgShow}}" hint-placeholder-val="{{ false }}"><span style="text-align: center; font-size: 14px; color: #6B7280;">{{loginMsg}}</span></sc-if>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isLoginPin}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 60; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; padding: 36px 20px 24px; box-sizing: border-box;">
+  <span style="width: 72px; height: 72px; border-radius: 36px; background: {{loginUser.bg}}; color: {{loginUser.fg}}; font-weight: 800; font-size: 24px; display: flex; align-items: center; justify-content: center;">{{loginUser.short}}</span>
+  <span style="margin-top: 14px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px;">Hi, {{loginUser.first}}</span>
+  <span style="margin-top: 6px; font-size: 16px; color: {{loginPinHintColor}};">{{loginPinHint}}</span>
+  <div role="img" aria-label="{{loginPinAria}}" style="display: flex; gap: 16px; margin-top: 26px;">
+    <sc-for list="{{loginDots}}" as="d" hint-placeholder-count="5">
+      <span style="width: 18px; height: 18px; border-radius: 9px; box-sizing: border-box; border: 2px solid {{d.border}}; background: {{d.bg}};"></span>
+    </sc-for>
+  </div>
+  <span style="flex: 1;"></span>
+  <div style="width: 100%; max-width: 330px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;">
+    <sc-for list="{{loginKeys}}" as="k" hint-placeholder-count="12">
+      <button onClick="{{k.press}}" aria-label="{{k.aria}}" style="height: 66px; border: 0; border-radius: 33px; background: {{k.bg}}; color: {{k.color}}; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+        <sc-if value="{{k.isNum}}">{{k.label}}</sc-if>
+        <sc-if value="{{k.isFace}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"></path><path d="M9 9v1M15 9v1M12 9v4h-1M9 16a4 4 0 0 0 6 0"></path></svg></sc-if>
+        <sc-if value="{{k.isDel}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z"></path><path d="m12 9 6 6M18 9l-6 6"></path></svg></sc-if>
+      </button>
+    </sc-for>
+  </div>
+  <div style="display: flex; justify-content: space-between; width: 100%; max-width: 330px; margin-top: 14px;">
+    <button onClick="{{switchAccount}}" style="height: 44px; border: 0; background: transparent; color: {{btnBg}}; font-weight: 600; font-size: 15px; cursor: pointer;">Switch account</button>
+    <button onClick="{{forgotPin}}" style="height: 44px; border: 0; background: transparent; color: {{btnBg}}; font-weight: 600; font-size: 15px; cursor: pointer;">Forgot PIN?</button>
+  </div>
+</div>
+</sc-if>
 </div>
 </template>
 <div id="app"><div id="frame"></div></div>
@@ -2164,6 +2219,10 @@ var AIR_PACKS = {
 var USSD = { mtn: { data: '*345#', voice: '*140#', sms: '*140#' }, airtel: { data: '*175#', voice: '*180#', sms: '*180#' } };
 var MENU = { data: 'Internet bundles', voice: 'Voice packs', sms: 'SMS bundles' };
 var BTN_BLUE = '#0B95DC';
+var LOGIN_ACCOUNTS = [
+  { id: 'personal', name: 'Aline Ingabire', first: 'Aline', short: 'AI', sub: 'Personal · 078 512 3480', bg: '#DCEBFB', fg: '#0F3F66' },
+  { id: 'business', name: 'Ingabire Boutique', first: 'Ingabire Boutique', short: 'IB', sub: 'Business · 4410 3375', bg: '#FDF0C2', fg: '#5C4300' }
+];
 var NOTIF_SEED = [
   { id: 'n1', type: 'in', title: 'You received RWF 35,000', body: 'From Eric Nshimiyimana to your current account', at: txAt(0, 9, 14) },
   { id: 'n2', type: 'req', title: 'Divine Uwase requested RWF 6,000', body: 'For: Lunch on Friday. Tap to pay.', at: txAt(0, 8, 2) },
@@ -2175,6 +2234,7 @@ var MONTH_FULL = ['January','February','March','April','May','June','July','Augu
 var RANGE_LABELS = { today: 'Today', week: 'This week', month: 'This month', year: 'This year', custom: 'Custom' };
 var RANGE_KEYS = ['today', 'week', 'month', 'year', 'custom'];
 var INIT = {
+  stage: (typeof location !== 'undefined' && location.hash === '#app') ? 'app' : 'splash', loginId: 'personal', loginPin: '', loginErr: '', loginMsg: '',
   pin: '', receipt: null, receiptHidden: false, shareMsg: '', afterDone: null,
   range: 'month', rangeOpen: false, customFrom: '', customTo: '',
   stmtPeriod: 'month', stmtFrom: '', stmtTo: '', stmtDest: 'download', stmtEmail: '', stmtWa: '', stmtFormat: 'pdf',
@@ -2209,6 +2269,11 @@ var FEE_RATE = 0.03;
 function fmt(n) { return 'RWF ' + Math.round(Math.abs(n)).toLocaleString('en-US'); }
 
 class Component extends DCLogic {
+  componentDidMount() {
+    var self = this;
+    this._splashTimer = setTimeout(function () { var st = Object.assign({}, INIT, self.state || {}); if (st.stage === 'splash') self.setState({ stage: 'select' }); }, 1800);
+  }
+  componentWillUnmount() { clearTimeout(this._splashTimer); }
   S() { return Object.assign({}, INIT, this.state || {}); }
 
   addTxn(s, kind, title, amount) {
@@ -3232,6 +3297,34 @@ class Component extends DCLogic {
     var cAcct = pick(/number|TIN|ID|email|Account$|reference/i);
     if (cTo) V2.confirmRows = rowsOf([['To', cTo], ['Account', [cAcct, cBank].filter(Boolean).join(' · ') || '—'], ['Fee', cFee]]);
     else V2.confirmRows = rowsOf(allRows.slice(0, 3));
+    // ---- entry flow
+    var stage = s.stage || 'splash';
+    var lu = LOGIN_ACCOUNTS.filter(function (a) { return a.id === s.loginId; })[0] || LOGIN_ACCOUNTS[0];
+    var lp = s.loginPin || '';
+    var enter = function () { set({ stage: 'app', loginPin: '', loginErr: '', overlay: null, tab: 'home' }); };
+    var pressLogin = function (k) { return function () {
+      if (k === 'del') { set({ loginPin: lp.slice(0, -1), loginErr: '' }); return; }
+      if (k === 'face') { enter(); return; }
+      var np = (lp + k).slice(0, 5);
+      if (np.length === 5) { set({ loginPin: np }); setTimeout(enter, 180); } else set({ loginPin: np, loginErr: '' });
+    }; };
+    Object.assign(V2, {
+      isSplash: stage === 'splash', isSelect: stage === 'select', isLoginPin: stage === 'pin',
+      skipSplash: function () { set({ stage: 'select' }); },
+      loginAccounts: LOGIN_ACCOUNTS.map(function (a) { return Object.assign({}, a, { pick: function () { set({ stage: 'pin', loginId: a.id, loginPin: '', loginMsg: '' }); } }); }),
+      addLoginAccount: function () { set({ loginMsg: 'Adding another account is coming soon in this prototype' }); },
+      loginMsg: s.loginMsg || '', loginMsgShow: !!s.loginMsg,
+      loginUser: lu, loginPinHint: s.loginErr || 'Enter your 5-digit PIN', loginPinHintColor: s.loginErr ? '#B42318' : '#6B7280',
+      loginPinAria: lp.length + ' of 5 digits entered',
+      loginDots: [0, 1, 2, 3, 4].map(function (i) { var on = i < lp.length; return { bg: on ? BTN_BLUE : 'transparent', border: on ? BTN_BLUE : '#C9D2DE' }; }),
+      loginKeys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'face', '0', 'del'].map(function (k) {
+        return { label: k, isNum: /\d/.test(k), isFace: k === 'face', isDel: k === 'del', aria: k === 'face' ? 'Use Face ID' : k === 'del' ? 'Delete' : k,
+          bg: /\d/.test(k) ? '#F3F6FA' : 'transparent', color: k === 'face' ? BTN_BLUE : '#0F1B2D', press: pressLogin(k) };
+      }),
+      switchAccount: function () { set({ stage: 'select', loginPin: '' }); },
+      forgotPin: function () { set({ loginErr: 'We\'ve sent a reset code to your phone' }); },
+      greetName: lu.first
+    });
     // ---- back
     V2.back = function () {
       var p = s.prev, ret = (p === 'notifs' || p === 'buy' || p === 'board' || p === 'groups' || p === 'acct') ? p : null;
