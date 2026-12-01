@@ -16,6 +16,7 @@ a{color:#1460A8}a:hover{color:#0D3F6E}
 button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 input:focus{outline:2px solid #1670B0;outline-offset:-1px}
 @media (max-height:740px){.mulla-key{height:52px !important}}
+#ekash-number::placeholder{font-size:18px;font-weight:500;letter-spacing:0;color:#8A95A5}
 .mulla-scroll{scrollbar-width:none}
 .mulla-scroll::-webkit-scrollbar{display:none}
 </style>
@@ -494,12 +495,27 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
   <div style="padding: 4px 20px 12px; display: flex; flex-direction: column; gap: 8px;">
     <label for="ekash-number" style="font-size: 15px; font-weight: 700; color: #586474;">eKash account number</label>
     <div style="display: flex; align-items: center; gap: 10px; height: 60px; border-radius: 16px; border: 2px solid {{brand}}; background: #FFFFFF; padding: 0 8px 0 16px;">
-      <input id="ekash-number" type="text" inputmode="none" readonly="readonly" value="{{ekDisplay}}" placeholder="078 000 0000" autocomplete="off" style="flex: 1; min-width: 0; height: 52px; border: 0; outline: none; background: transparent; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: 0.5px; color: #0F1B2D; caret-color: {{brand}};">
+      <input id="ekash-number" type="text" inputmode="none" readonly="readonly" value="{{ekDisplay}}" placeholder="Phone or account number" autocomplete="off" style="flex: 1; min-width: 0; height: 52px; border: 0; outline: none; background: transparent; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: 0.5px; color: #0F1B2D; caret-color: {{brand}};">
       <sc-if value="{{ekHasText}}" hint-placeholder-val="{{ false }}">
         <button onClick="{{ekClear}}" aria-label="Clear number" style="width: 44px; height: 44px; border: 0; background: transparent; color: #586474; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m9 9 6 6M15 9l-6 6"></path></svg></button>
       </sc-if>
     </div>
-    <span style="font-size: 14px; color: #586474; min-height: 18px;">{{ekHint}}</span>
+    <sc-if value="{{ekFound}}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ekGo}}" aria-label="Send to {{ekHit.name}}, {{ekHit.accountLine}}" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1.5px solid {{brand}}; background: #F3F8FD; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+        <span style="width: 46px; height: 46px; border-radius: 14px; background: {{ekHit.instBg}}; color: {{ekHit.instFg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; letter-spacing: -0.2px; flex-shrink: 0;">{{ekHit.instMono}}</span>
+        <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
+          <span style="font-weight: 700; font-size: 17px;">{{ekHit.name}}</span>
+          <span style="font-size: 14px; color: #586474;">{{ekHit.accountLine}}</span>
+        </span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1670B0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Verified"><circle cx="12" cy="12" r="9"></circle><path d="m8 12.5 2.8 2.8L16.5 9.5"></path></svg>
+      </button>
+    </sc-if>
+    <sc-if value="{{ekNotFound}}" hint-placeholder-val="{{ false }}">
+      <span style="font-size: 14px; color: #B42318; min-height: 18px;">{{ekHint}}</span>
+    </sc-if>
+    <sc-if value="{{ekPlainHint}}" hint-placeholder-val="{{ true }}">
+      <span style="font-size: 14px; color: #586474; min-height: 18px;">{{ekHint}}</span>
+    </sc-if>
   </div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px 12px; display: flex; flex-direction: column; gap: 16px; border-top: 1px solid #F0F1F3;">
     <sc-if value="{{showFavs}}" hint-placeholder-val="{{ true }}">
@@ -518,7 +534,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
             <span style="width: 42px; height: 42px; border-radius: 21px; background: {{c.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;">{{c.short}}</span>
             <span style="display: flex; flex-direction: column; gap: 2px; flex: 1;">
               <span style="font-weight: 500; font-size: 16px;">{{c.name}}</span>
-              <span style="font-size: 14px; color: #586474;">{{c.phone}}</span>
+              <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: #586474;"><span style="padding: 1px 5px; border-radius: 5px; background: {{c.instBg}}; color: {{c.instFg}}; font-size: 11px; font-weight: 800;">{{c.instMono}}</span>{{c.phone}}</span>
             </span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="#E8A317" stroke="#E8A317" stroke-width="1.5" stroke-linejoin="round" role="img" aria-label="Favourite"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"></path></svg>
           </button>
@@ -532,7 +548,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
           <span style="width: 42px; height: 42px; border-radius: 21px; background: {{c.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;">{{c.short}}</span>
           <span style="display: flex; flex-direction: column; gap: 2px; flex: 1;">
             <span style="font-weight: 500; font-size: 16px;">{{c.name}}</span>
-            <span style="font-size: 14px; color: #586474;">{{c.phone}}</span>
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: #586474;"><span style="padding: 1px 5px; border-radius: 5px; background: {{c.instBg}}; color: {{c.instFg}}; font-size: 11px; font-weight: 800;">{{c.instMono}}</span>{{c.phone}}</span>
           </span>
         </button>
       </sc-for>
@@ -584,10 +600,10 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <label for="send-to" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Send to</label>
       <sc-if value="{{hasRecipient}}" hint-placeholder-val="{{ false }}">
         <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 14px; border-radius: 16px; border: 1.5px solid {{brand}}; background: #F3F8FD;">
-          <span style="width: 40px; height: 40px; border-radius: 20px; background: {{recipient.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;">{{recipient.short}}</span>
+          <span style="width: 42px; height: 42px; border-radius: 13px; background: {{recipient.instBg}}; color: {{recipient.instFg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0;">{{recipient.instMono}}</span>
           <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
             <span style="font-weight: 600; font-size: 16px;">{{recipient.name}}</span>
-            <span style="font-size: 14px; color: #586474;">{{recipient.phone}}</span>
+            <span style="font-size: 14px; color: #586474;">{{recipient.instLine}}</span>
           </span>
           <button onClick="{{clearRecipient}}" style="height: 40px; padding: 0 12px; border: 0; border-radius: 12px; background: transparent; color: {{brand}}; font-weight: 600; font-size: 15px; cursor: pointer;">Change</button>
         </div>
@@ -1192,6 +1208,41 @@ var CONTACTS = [
   { id: 'c7', name: 'Sandrine Uwimana', short: 'SU', phone: '072 845 3390', bg: '#EBDDF3' },
   { id: 'c8', name: 'Aimable Niyonzima', short: 'AN', phone: '078 377 9105', bg: '#DCEBFB' }
 ];
+var INST = {
+  momo: { name: 'MTN MoMo', kind: 'Mobile wallet', mono: 'MoMo', bg: '#FDF0C2', fg: '#5C4300' },
+  airtel: { name: 'Airtel Money', kind: 'Mobile wallet', mono: 'AM', bg: '#FBE3E3', fg: '#7A1616' },
+  mulla: { name: 'Mulla', kind: 'Mulla wallet', mono: 'M', bg: '#1670B0', fg: '#FFFFFF' },
+  bk: { name: 'Bank of Kigali', kind: 'Bank account', mono: 'BK', bg: '#DCEBFB', fg: '#0F3F66' },
+  equity: { name: 'Equity Bank', kind: 'Bank account', mono: 'EQ', bg: '#F5E6D8', fg: '#6B3410' },
+  im: { name: 'I&M Bank', kind: 'Bank account', mono: 'I&M', bg: '#E5E7EB', fg: '#1F2937' },
+  bpr: { name: 'BPR Bank', kind: 'Bank account', mono: 'BPR', bg: '#E8E0F5', fg: '#3E2A6B' },
+  eco: { name: 'Ecobank', kind: 'Bank account', mono: 'EB', bg: '#DDEEF7', fg: '#0D4A6B' }
+};
+var CONTACT_INST = { c1: 'momo', c2: 'airtel', c3: 'momo', c4: 'airtel', c5: 'momo', c6: 'mulla', c7: 'airtel', c8: 'bk' };
+CONTACTS.forEach(function (c) { c.inst = CONTACT_INST[c.id] || 'momo'; c.number = c.phone.replace(/\s/g, ''); });
+var DIRECTORY = [
+  { id: 'd1', name: 'Eric Mutabazi', number: '0788123456', inst: 'momo' },
+  { id: 'd2', name: 'Diane Ingabire', number: '0781112233', inst: 'momo' },
+  { id: 'd3', name: 'Josiane Mukeshimana', number: '0731234567', inst: 'airtel' },
+  { id: 'd4', name: 'Olivier Habineza', number: '0722345678', inst: 'airtel' },
+  { id: 'd5', name: 'Yvonne Umutoni', number: '0790001122', inst: 'mulla' },
+  { id: 'd6', name: 'Innocent Kalisa', number: '100012345678', inst: 'bk' },
+  { id: 'd7', name: 'Alice Mukamurenzi', number: '400098765432', inst: 'equity' },
+  { id: 'd8', name: 'Fabrice Nkurunziza', number: '250011223344', inst: 'im' },
+  { id: 'd9', name: 'Jeanne Uwera', number: '405566778899', inst: 'bpr' },
+  { id: 'd10', name: 'Kigali Fresh Market Ltd', number: '700012340001', inst: 'eco' }
+];
+function fmtAcct(d) {
+  if (d.length <= 10) return d.length <= 3 ? d : d.length <= 6 ? d.slice(0, 3) + ' ' + d.slice(3) : d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6);
+  return d.replace(/(\d{4})(?=\d)/g, '$1 ');
+}
+DIRECTORY.forEach(function (e) {
+  var w = e.name.split(' '); e.short = (w[0].charAt(0) + (w[1] ? w[1].charAt(0) : '')).toUpperCase(); e.bg = '#DCEBFB'; e.phone = fmtAcct(e.number);
+});
+function withInst(c) {
+  var i = INST[c.inst] || INST.momo;
+  return Object.assign({}, c, { instName: i.name, instKind: i.kind, instMono: i.mono, instBg: i.bg, instFg: i.fg, instLine: c.phone + ' · ' + i.name, accountLine: i.name + ' · ' + i.kind });
+}
 var FAVOURITES = ['c2', 'c1', 'c4', 'c5'];
 var MEMBERS = [
   { id: 'me', name: 'You', short: 'AI', bg: '#BFDDF6' },
@@ -1258,6 +1309,7 @@ function txDetails(t) {
   else if (/^To /.test(t.title)) rows = [['Type', 'Money sent'], ['From', 'Current account'], ['To', name]];
   else rows = [['Type', 'Payment'], ['From', 'Current account'], ['Paid to', name]];
   if (t.from) rows = rows.map(function (r) { return r[0] === 'From' && r[1] === 'Current account' ? ['From', t.from] : r; });
+  if (t.toAccount) rows.push(['Account', t.toAccount]);
   if (t.note) rows.push(['Note', t.note]);
   rows = rows.concat([['Date', fmtFull(t.at)], ['Fee', 'Free'], ['Reference', txRef(t)]]);
   return rows.map(function (r, i) { return { label: r[0], value: r[1], divider: i === rows.length - 1 ? '0' : '1px solid #F0F1F3' }; });
@@ -1370,18 +1422,20 @@ class Component extends DCLogic {
 
     // send: eKash picker
     var ek = s.ekStr || '';
-    var fmtEk = function (d) { return d.length <= 3 ? d : d.length <= 6 ? d.slice(0, 3) + ' ' + d.slice(3) : d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6); };
+    var fmtEk = fmtAcct;
     var toForm = function (c) {
       var base = { overlay: 'sendForm', prev: 'sendPicker', amountStr: '', noteText: '', sendFrom: 'current', payMode: false, buyMode: false };
-      return c ? Object.assign(base, { sendTo: c.id, recipientPicked: true, toText: c.name }) : Object.assign(base, { sendTo: null, recipientPicked: false, toText: fmtEk(ek) });
+      return Object.assign(base, { sendTo: c.id, recipientPicked: true, toText: c.name });
     };
-    var ekMatches = CONTACTS.filter(function (c) { return !ek || c.phone.replace(/\s/g, '').indexOf(ek) >= 0; });
-    var ekExact = CONTACTS.filter(function (c) { return c.phone.replace(/\s/g, '') === ek; })[0];
-    var ekReady = ek.length === 10;
+    var ekMatches = CONTACTS.filter(function (c) { return !ek || c.number.indexOf(ek) >= 0; });
+    var ekExact = CONTACTS.concat(DIRECTORY).filter(function (c) { return c.number === ek; })[0];
+    var ekHit = ekExact ? withInst(ekExact) : null;
+    var ekReady = !!ekHit;
+    var ekLooksDone = (ek.length === 10 && /^07/.test(ek)) || ek.length >= 12;
     var ekPress = function (d) { return function () {
       if (d === 'del') { set({ ekStr: ek.slice(0, -1) }); return; }
       if (d === 'next') { if (ekReady) set(toForm(ekExact)); return; }
-      if (ek.length >= 10) return;
+      if (ek.length >= 12) return;
       set({ ekStr: ek + d });
     }; };
     var ekKeys = ['1','2','3','4','5','6','7','8','9','next','0','del'].map(function (k) {
@@ -1390,8 +1444,8 @@ class Component extends DCLogic {
         bg: isNext ? brand : k === 'del' ? 'transparent' : '#FFFFFF', color: isNext ? '#FFFFFF' : '#0F1B2D', size: isNext ? '18px' : '26px',
         disabled: isNext && !ekReady, opacity: isNext && !ekReady ? '0.4' : '1', shadow: k === 'del' || isNext ? 'none' : '0 1px 0 rgba(15, 27, 45, 0.12)' };
     });
-    var favs = FAVOURITES.map(function (id, i) { var c = CONTACTS.filter(function (x) { return x.id === id; })[0]; return Object.assign({}, c, { divider: i === FAVOURITES.length - 1 ? '0' : '1px solid #F0F1F3', pick: function () { set(toForm(c)); } }); });
-    var allContacts = ekMatches.map(function (c, i) { return Object.assign({}, c, { divider: i === ekMatches.length - 1 ? '0' : '1px solid #F0F1F3', pick: function () { set(toForm(c)); } }); });
+    var favs = FAVOURITES.map(function (id, i) { var c = CONTACTS.filter(function (x) { return x.id === id; })[0]; return Object.assign(withInst(c), { divider: i === FAVOURITES.length - 1 ? '0' : '1px solid #F0F1F3', pick: function () { set(toForm(c)); } }); });
+    var allContacts = ekMatches.map(function (c, i) { return Object.assign(withInst(c), { divider: i === ekMatches.length - 1 ? '0' : '1px solid #F0F1F3', pick: function () { set(toForm(c)); } }); });
 
     // send money form
     var FROM = { current: { name: 'Current account', bal: s.balance }, savings: { name: 'Savings account', bal: s.personalSaved } };
@@ -1403,7 +1457,8 @@ class Component extends DCLogic {
         pick: function () { set({ sendFrom: k }); } };
     });
     var typed = (s.toText || '').trim();
-    var picked = s.sendTo && s.recipientPicked ? CONTACTS.filter(function (c) { return c.id === s.sendTo; })[0] : null;
+    var picked0 = s.sendTo && s.recipientPicked ? CONTACTS.concat(DIRECTORY).filter(function (c) { return c.id === s.sendTo; })[0] : null;
+    var picked = picked0 ? withInst(picked0) : null;
     var digits = typed.replace(/\D/g, '');
     var recipient = picked || (digits.length >= 10 && digits.length === typed.replace(/\s/g, '').length
       ? { name: typed, short: '#', phone: 'eKash account', bg: '#DCEBFB', id: 'num' } : null);
@@ -1421,7 +1476,7 @@ class Component extends DCLogic {
     if (ck === 'sendForm' && recipient) {
       confirmLead = 'You are sending'; confirmAmount = fmt(fAmt); confirmCta = 'Send ' + fmt(fAmt);
       confirmRows = [{ label: 'From', value: from.name }, { label: 'To', value: recipient.name }];
-      if (picked) confirmRows.push({ label: 'Number', value: picked.phone });
+      if (picked) confirmRows.push({ label: 'Account', value: picked.phone + ' · ' + picked.instName });
       if ((s.noteText || '').trim()) confirmRows.push({ label: 'Note', value: s.noteText.trim() });
       confirmRows = confirmRows.concat([{ label: 'Fee', value: 'Free' }, { label: 'Balance after', value: fmt(from.bal - fAmt) }]);
     } else if (ck === 'send') {
@@ -1456,6 +1511,7 @@ class Component extends DCLogic {
       if (ck === 'sendForm' && recipient) {
         var addF = self.addTxn(Object.assign({}, s, { pendingNote: (s.noteText || '').trim() }), 'out', 'To ' + recipient.name, -fAmt);
         if (s.sendFrom === 'savings') addF.txns[0].from = 'Savings account';
+        if (picked) addF.txns[0].toAccount = picked.phone + ' · ' + picked.instName;
         var updF = { overlay: 'done', doneKind: 'send', doneInfo: { amt: fAmt, name: recipient.name } };
         if (s.sendFrom === 'savings') updF.personalSaved = s.personalSaved - fAmt; else updF.balance = s.balance - fAmt;
         set(Object.assign(updF, addF));
@@ -1602,9 +1658,11 @@ class Component extends DCLogic {
       isSendPicker: ov === 'sendPicker',
       openMyContacts: function () { set({ overlay: 'contacts', prev: 'sendPicker' }); },
       ekDisplay: fmtEk(ek), ekHasText: ek.length > 0, ekClear: function () { set({ ekStr: '' }); },
-      ekHint: ekReady ? (ekExact ? 'This is ' + ekExact.name + '. Tap Next.' : 'Tap Next to continue') : ek.length ? (10 - ek.length) + ' more digits' : 'Type a number or pick someone below',
-      ekKeys: ekKeys, favs: favs, showFavs: ek.length === 0, allContacts: allContacts, noMatches: ekMatches.length === 0,
-      contactsLabel: ek.length ? 'Matching contacts' : 'All contacts',
+      ekHint: ekLooksDone && !ekHit ? 'No eKash account found for this number. Check it and try again.' : ek.length ? 'Keep typing: phone numbers have 10 digits, bank accounts 12' : 'Enter a phone number or bank account number',
+      ekFound: !!ekHit, ekHit: ekHit || {}, ekNotFound: ekLooksDone && !ekHit, ekPlainHint: !ekHit && !(ekLooksDone && !ekHit),
+      ekGo: function () { if (ekHit) set(toForm(ekExact)); },
+      ekKeys: ekKeys, favs: favs, showFavs: ek.length === 0, allContacts: allContacts, noMatches: ekMatches.length === 0 && !ekHit,
+      contactsLabel: ek.length ? (ekMatches.length ? 'Matching contacts' : '') : 'All contacts',
       isSendForm: ov === 'sendForm', fromAccounts: fromAccounts,
       hasRecipient: !!recipient, noRecipient: !recipient, recipient: recipient || {}, toSuggestions: toSuggestions, toText: s.toText || '',
       onToInput: function (e) { set({ toText: e.target.value, sendTo: null, recipientPicked: false }); },
