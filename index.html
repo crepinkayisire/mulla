@@ -123,9 +123,9 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
           </span>
           <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
             <span style="font-weight: 500; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.title}}</span>
-            <span style="font-size: 15px; color: #56655D;">{{t.sub}}</span>
+            <span style="font-weight: 600; font-size: 16px; color: {{t.amountColor}}; white-space: nowrap;">{{t.amountText}}</span>
           </span>
-          <span style="font-weight: 600; font-size: 17px; color: {{t.amountColor}}; white-space: nowrap;">{{t.amountText}}</span>
+          <span style="font-size: 14px; color: #56655D; white-space: nowrap; text-align: right; align-self: flex-start; padding-top: 2px;">{{t.sub}}</span>
         </div>
       </sc-for>
     </div>
@@ -266,9 +266,9 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
         </span>
         <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
           <span style="font-weight: 500; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.title}}</span>
-          <span style="font-size: 15px; color: #56655D;">{{t.sub}}</span>
+          <span style="font-weight: 600; font-size: 16px; color: {{t.amountColor}}; white-space: nowrap;">{{t.amountText}}</span>
         </span>
-        <span style="font-weight: 600; font-size: 17px; color: {{t.amountColor}}; white-space: nowrap;">{{t.amountText}}</span>
+        <span style="font-size: 14px; color: #56655D; white-space: nowrap; text-align: right; align-self: flex-start; padding-top: 2px;">{{t.sub}}</span>
       </div>
     </sc-for>
   </div>
@@ -1063,7 +1063,7 @@ var INIT = {
   txns: [
     { id: 1, kind: 'in', title: 'From Eric Nshimiyimana', sub: 'Today, 09:14', amount: 35000 },
     { id: 2, kind: 'out', title: 'To Grace Mukamana', sub: 'Yesterday, 18:40', amount: -12000 },
-    { id: 3, kind: 'save', title: 'Abaturanyi Savings', sub: 'Fri, 27 Nov · week 5', amount: -10000 },
+    { id: 3, kind: 'save', title: 'Abaturanyi Savings', sub: 'Fri, 27 Nov', amount: -10000 },
     { id: 4, kind: 'out', title: 'Electricity token', sub: 'Thu, 26 Nov', amount: -8000 },
     { id: 5, kind: 'in', title: 'Salary', sub: 'Wed, 25 Nov', amount: 180000 },
     { id: 6, kind: 'out', title: 'To Divine Uwase', sub: 'Mon, 23 Nov', amount: -5000 }
