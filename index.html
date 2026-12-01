@@ -7,6 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Mulla</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="apple-mobile-web-app-title" content="Mulla">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
@@ -346,7 +349,8 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
   </div>
   <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 20px 0;">
     <span style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #E0E6EE; border-radius: 24px; padding: 6px 14px 6px 6px;">
-      <span style="width: 32px; height: 32px; border-radius: 16px; background: {{amountTo.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">{{amountTo.short}}</span>
+      <sc-if value="{{amountTo.hasLogo}}"><img src="{{amountTo.logo}}" alt="" style="width: 32px; height: 32px; border-radius: 9px; object-fit: cover; border: 1px solid #E5E7EB; box-sizing: border-box;"></sc-if>
+      <sc-if value="{{amountTo.noLogoChip}}"><span style="width: 32px; height: 32px; border-radius: 16px; background: {{amountTo.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">{{amountTo.short}}</span></sc-if>
       <span style="font-weight: 500; font-size: 16px;">{{amountTo.name}}</span>
     </span>
     <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 48px; letter-spacing: -1.5px; color: {{amountColor}}; margin-top: 24px;">{{amountDisplay}}</span>
@@ -409,11 +413,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 <!-- ============ DONE (shared) ============ -->
 <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
-  <div style="display: flex; align-items: center; justify-content: flex-end; padding: 16px 12px 0;">
-    <button onClick="{{toggleReceiptHide}}" aria-pressed="{{receiptHiddenAria}}" style="height: 44px; padding: 0 12px; border: 0; background: transparent; color: {{brand}}; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px; cursor: pointer;">
-      <sc-if value="{{receiptHidden}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if><sc-if value="{{receiptShown}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2"></path><path d="M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7c1.9 0 3.6-.6 5-1.5"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></sc-if>{{receiptHideLabel}}
-    </button>
-  </div>
+  <div style="height: 28px;"></div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px 20px; display: flex; flex-direction: column; gap: 18px;">
     <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;">
       <span style="width: 72px; height: 72px; border-radius: 36px; background: {{brand}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"></path></svg></span>
@@ -429,6 +429,17 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
         </div>
       </sc-for>
     </div>
+    <sc-if value="{{receiptHasItems}}" hint-placeholder-val="{{ false }}">
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Items</span>
+    <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 18px;">
+      <sc-for list="{{receiptItems}}" as="ri" hint-placeholder-count="5">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: {{ri.divider}};">
+          <span style="font-size: 15px; color: #6B7280; white-space: nowrap;">{{ri.label}}</span>
+          <span style="font-size: 15px; font-weight: 600; text-align: right; word-break: break-word;">{{ri.value}}</span>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
     <sc-if value="{{shareMsgShow}}" hint-placeholder-val="{{ false }}">
       <span style="align-self: center; font-size: 15px; color: {{brand}}; font-weight: 600;">{{shareMsg}}</span>
     </sc-if>
@@ -546,7 +557,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     </div>
     <sc-if value="{{ekFound}}" hint-placeholder-val="{{ false }}">
       <button onClick="{{ekGo}}" aria-label="Send to {{ekHit.name}}, {{ekHit.accountLine}}" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1.5px solid {{brand}}; background: #F3F8FD; cursor: pointer; color: #0F1B2D; font-family: inherit;">
-        <span style="width: 46px; height: 46px; border-radius: 14px; background: {{ekHit.instBg}}; color: {{ekHit.instFg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; letter-spacing: -0.2px; flex-shrink: 0;">{{ekHit.instMono}}</span>
+        <sc-if value="{{ekHit.hasInstLogo}}"><img src="{{ekHit.instLogo}}" alt="" style="width: 46px; height: 46px; border-radius: 14px; object-fit: cover; flex-shrink: 0; border: 1px solid #E5E7EB; box-sizing: border-box;"></sc-if><sc-if value="{{ekHit.noInstLogo}}"><span style="width: 46px; height: 46px; border-radius: 14px; background: {{ekHit.instBg}}; color: {{ekHit.instFg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; letter-spacing: -0.2px; flex-shrink: 0;">{{ekHit.instMono}}</span></sc-if>
         <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
           <span style="font-weight: 700; font-size: 17px;">{{ekHit.name}}</span>
           <span style="font-size: 14px; color: #586474;">{{ekHit.accountLine}}</span>
@@ -578,7 +589,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
             <span style="width: 42px; height: 42px; border-radius: 21px; background: {{c.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;">{{c.short}}</span>
             <span style="display: flex; flex-direction: column; gap: 2px; flex: 1;">
               <span style="font-weight: 500; font-size: 16px;">{{c.name}}</span>
-              <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: #586474;"><span style="padding: 1px 5px; border-radius: 5px; background: {{c.instBg}}; color: {{c.instFg}}; font-size: 11px; font-weight: 800;">{{c.instMono}}</span>{{c.phone}}</span>
+              <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: #586474;"><sc-if value="{{c.hasInstLogo}}"><img src="{{c.instLogo}}" alt="" style="width: 18px; height: 18px; border-radius: 5px; object-fit: cover; border: 1px solid #E5E7EB; box-sizing: border-box;"></sc-if><sc-if value="{{c.noInstLogo}}"><span style="padding: 1px 5px; border-radius: 5px; background: {{c.instBg}}; color: {{c.instFg}}; font-size: 11px; font-weight: 800;">{{c.instMono}}</span></sc-if>{{c.phone}}</span>
             </span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="#E8A317" stroke="#E8A317" stroke-width="1.5" stroke-linejoin="round" role="img" aria-label="Favourite"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"></path></svg>
           </button>
@@ -592,7 +603,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
           <span style="width: 42px; height: 42px; border-radius: 21px; background: {{c.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;">{{c.short}}</span>
           <span style="display: flex; flex-direction: column; gap: 2px; flex: 1;">
             <span style="font-weight: 500; font-size: 16px;">{{c.name}}</span>
-            <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: #586474;"><span style="padding: 1px 5px; border-radius: 5px; background: {{c.instBg}}; color: {{c.instFg}}; font-size: 11px; font-weight: 800;">{{c.instMono}}</span>{{c.phone}}</span>
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: #586474;"><sc-if value="{{c.hasInstLogo}}"><img src="{{c.instLogo}}" alt="" style="width: 18px; height: 18px; border-radius: 5px; object-fit: cover; border: 1px solid #E5E7EB; box-sizing: border-box;"></sc-if><sc-if value="{{c.noInstLogo}}"><span style="padding: 1px 5px; border-radius: 5px; background: {{c.instBg}}; color: {{c.instFg}}; font-size: 11px; font-weight: 800;">{{c.instMono}}</span></sc-if>{{c.phone}}</span>
           </span>
         </button>
       </sc-for>
@@ -617,7 +628,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <label for="send-to" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Send to</label>
       <sc-if value="{{hasRecipient}}" hint-placeholder-val="{{ false }}">
         <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 14px; border-radius: 16px; border: 1.5px solid {{brand}}; background: #F3F8FD;">
-          <span style="width: 42px; height: 42px; border-radius: 13px; background: {{recipient.instBg}}; color: {{recipient.instFg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0;">{{recipient.instMono}}</span>
+          <sc-if value="{{recipient.hasInstLogo}}"><img src="{{recipient.instLogo}}" alt="" style="width: 42px; height: 42px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid #E5E7EB; box-sizing: border-box;"></sc-if><sc-if value="{{recipient.noInstLogo}}"><span style="width: 42px; height: 42px; border-radius: 13px; background: {{recipient.instBg}}; color: {{recipient.instFg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0;">{{recipient.instMono}}</span></sc-if>
           <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
             <span style="font-weight: 600; font-size: 16px;">{{recipient.name}}</span>
             <span style="font-size: 14px; color: #586474;">{{recipient.instLine}}</span>
@@ -650,9 +661,16 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <span style="font-size: 14px; color: {{sendHintColor}};">{{sendHint}}</span>
     </div>
 
-    <div style="display: flex; flex-direction: column; gap: 8px;">
-      <label for="send-note" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Add a note <span style="text-transform: none; font-weight: 500; letter-spacing: 0;">(optional)</span></label>
-      <input id="send-note" type="text" value="{{noteText}}" onInput="{{onNoteInput}}" maxlength="60" placeholder="What's it for?" autocomplete="off" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%;">
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Items <span style="text-transform: none; font-weight: 500; letter-spacing: 0;">(optional)</span></span>
+      <sc-for list="{{sendItemsView}}" as="it" hint-placeholder-count="0">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <input type="text" value="{{it.desc}}" onInput="{{it.onDesc}}" placeholder="Item" aria-label="Item {{it.n}} name" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; flex: 1; width: auto; min-width: 0;">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" value="{{it.amtText}}" onInput="{{it.onAmt}}" placeholder="0" aria-label="Item {{it.n}} amount" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 112px; text-align: right;">
+          <button onClick="{{it.remove}}" aria-label="Remove item {{it.n}}" style="width: 40px; height: 44px; border: 0; background: transparent; color: #6B7280; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        </div>
+      </sc-for>
+      <button onClick="{{addSendItem}}" style="height: 48px; border-radius: 14px; border: 1.5px dashed #9AA6B5; background: transparent; color: {{brand}}; font-weight: 600; font-size: 16px; cursor: pointer;">+ Add item</button>
     </div>
   </div>
   <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB;">
@@ -703,7 +721,8 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     <div style="display: flex; flex-direction: column; gap: 8px;">
       <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">From</span>
       <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid #E5E7EB; background: #F7F9FC;">
-        <span style="width: 42px; height: 42px; border-radius: 13px; background: {{moveFrom.bg}}; color: {{moveFrom.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0;">{{moveFrom.mono}}</span>
+        <sc-if value="{{moveFrom.logo}}"><img src="{{moveFrom.logo}}" alt="" style="width: 42px; height: 42px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid #E5E7EB; box-sizing: border-box;"></sc-if>
+        <sc-if value="{{moveFrom.noLogo}}"><span style="width: 42px; height: 42px; border-radius: 13px; background: {{moveFrom.bg}}; color: {{moveFrom.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0;">{{moveFrom.mono}}</span></sc-if>
         <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
           <span style="font-weight: 600; font-size: 16px;">{{moveFrom.name}}</span>
           <span style="font-size: 14px; color: #586474;">{{moveFrom.line}}</span>
@@ -713,7 +732,8 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     <div style="display: flex; flex-direction: column; gap: 8px;">
       <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">To</span>
       <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid #E5E7EB; background: #F7F9FC;">
-        <span style="width: 42px; height: 42px; border-radius: 13px; background: {{moveTo.bg}}; color: {{moveTo.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0;">{{moveTo.mono}}</span>
+        <sc-if value="{{moveTo.logo}}"><img src="{{moveTo.logo}}" alt="" style="width: 42px; height: 42px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid #E5E7EB; box-sizing: border-box;"></sc-if>
+        <sc-if value="{{moveTo.noLogo}}"><span style="width: 42px; height: 42px; border-radius: 13px; background: {{moveTo.bg}}; color: {{moveTo.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0;">{{moveTo.mono}}</span></sc-if>
         <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
           <span style="font-weight: 600; font-size: 16px;">{{moveTo.name}}</span>
           <span style="font-size: 14px; color: #586474;">{{moveTo.line}}</span>
@@ -834,49 +854,72 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
   </div>
 </div>
 </sc-if>
+<sc-if value="{{isGroups}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">My groups</span>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <sc-for list="{{groupCards}}" as="g" hint-placeholder-count="3">
+      <div style="border: 1px solid #E5E7EB; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+        <button onClick="{{g.open}}" style="text-align: left; border: 0; background: transparent; padding: 0; display: flex; align-items: center; gap: 12px; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+          <span style="width: 44px; height: 44px; border-radius: 14px; background: {{g.bg}}; color: {{g.fg}}; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{g.mono}}</span>
+          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
+            <span style="font-weight: 700; font-size: 17px;">{{g.name}}</span>
+            <span style="font-size: 14px; color: #6B7280;">{{g.cadence}}</span>
+          </span>
+          <span style="color: #6B7280;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span>
+        </button>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 26px;">{{g.savedText}}</span>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <div style="height: 6px; border-radius: 3px; background: #EEF2F7; overflow: hidden;"><div style="height: 6px; border-radius: 3px; background: {{brand}}; width: {{g.pct}};"></div></div>
+          <span style="font-size: 14px; color: #6B7280;">This month · {{g.monthText}}</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+          <button onClick="{{g.topup}}" style="height: 44px; border: 0; border-radius: 22px; background: {{brand}}; color: #FFFFFF; font-weight: 700; font-size: 15px; cursor: pointer;">Top up</button>
+          <button onClick="{{g.borrow}}" disabled="{{g.borrowOff}}" style="height: 44px; border: 1.5px solid #C9D2DE; border-radius: 22px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer; opacity: {{g.borrowOpacity}};">Borrow</button>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
 <sc-if value="{{isBoard}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
   <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
     <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
-    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Abaturanyi Savings</span>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">{{bd.name}}</span>
   </div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
-    <div style="border-radius: 22px; padding: 18px; background: linear-gradient(160deg, #1F86C6 0%, {{brand}} 100%); color: #FFFFFF; display: flex; flex-direction: column; gap: 14px;">
+    <div style="border-radius: 22px; padding: 16px; border: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 12px;">
       <div style="display: flex; align-items: center; gap: 12px;">
-        <span style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; color: #0F3F66; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center;">#{{myRank}}</span>
+        <span style="width: 44px; height: 44px; border-radius: 22px; background: {{brand}}; color: #FFFFFF; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center;">#{{bd.rank}}</span>
         <span style="display: flex; flex-direction: column; gap: 2px; flex: 1;">
-          <span style="font-weight: 700; font-size: 17px;">You · Aline Ingabire</span>
-          <span style="font-size: 14px; color: rgba(255,255,255,0.9);">{{mySavedText}} saved in total</span>
+          <span style="font-size: 14px; color: #6B7280;">You've saved</span>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px;">{{bd.savedText}}</span>
         </span>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 6px;">
-        <div style="display: flex; justify-content: space-between; font-size: 14px;"><span>This month</span><span style="font-weight: 600;">{{myMonthText}}</span></div>
-        <div style="height: 8px; border-radius: 4px; background: rgba(255,255,255,0.25); overflow: hidden;"><div style="height: 8px; border-radius: 4px; background: #FFFFFF; width: {{myMonthPct}};"></div></div>
-        <span style="font-size: 15px; font-weight: 600;">{{myTopupNeed}}</span>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.14);">
-        <span style="font-size: 14px; color: rgba(255,255,255,0.9);">You can borrow from the group</span>
-        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">{{groupBorrowText}}</span>
-        <span style="font-size: 14px; color: rgba(255,255,255,0.9);">{{groupBorrowWhen}}</span>
-      </div>
-      <button onClick="{{groupTopup}}" style="height: 46px; border: 0; border-radius: 23px; background: #FFFFFF; color: #0F3F66; font-weight: 700; font-size: 16px; cursor: pointer;">{{groupTopupLabel}}</button>
+      <div style="display: flex; justify-content: space-between; font-size: 14px; color: #6B7280;"><span>This month</span><span style="font-weight: 600; color: #0F1B2D;">{{bd.monthText}}</span></div>
+      <div style="height: 8px; border-radius: 4px; background: #EEF2F7; overflow: hidden;"><div style="height: 8px; border-radius: 4px; background: {{brand}}; width: {{bd.pct}};"></div></div>
+      <span style="font-size: 14px; color: #6B7280;">{{bd.borrowLine}}</span>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+          <button onClick="{{bd.topup}}" style="height: 44px; border: 0; border-radius: 22px; background: {{brand}}; color: #FFFFFF; font-weight: 700; font-size: 15px; cursor: pointer;">Top up</button>
+          <button onClick="{{bd.borrow}}" disabled="{{bd.borrowOff}}" style="height: 44px; border: 1.5px solid #C9D2DE; border-radius: 22px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer; opacity: {{bd.borrowOpacity}};">Borrow</button>
+        </div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 8px;">
-      <div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Leaderboard</span><span style="font-size: 14px; color: #6B7280;">Total saved</span></div>
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Leaderboard</span>
       <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 14px;">
         <sc-for list="{{board}}" as="m" hint-placeholder-count="6">
           <div style="display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: {{m.divider}}; background: {{m.rowBg}}; margin: 0 -4px; border-radius: {{m.radius}};">
-            <span style="width: 26px; text-align: center; font-weight: 800; font-size: 15px; color: {{m.rankColor}};">{{m.rank}}</span>
-            <span style="width: 38px; height: 38px; border-radius: 19px; background: {{m.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0;">{{m.short}}</span>
-            <span style="display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0;">
-              <span style="font-weight: {{m.weight}}; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{m.name}}</span>
-              <span style="height: 5px; border-radius: 3px; background: #EEF2F7; overflow: hidden;"><span style="display: block; height: 5px; border-radius: 3px; background: {{brand}}; width: {{m.pct}};"></span></span>
-            </span>
+            <span style="width: 22px; text-align: center; font-weight: 800; font-size: 15px; color: {{m.rankColor}};">{{m.rank}}</span>
+            <span style="width: 36px; height: 36px; border-radius: 18px; background: {{m.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0;">{{m.short}}</span>
+            <span style="flex: 1; min-width: 0; font-weight: {{m.weight}}; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{m.name}}</span>
             <span style="font-weight: 600; font-size: 15px; white-space: nowrap;">{{m.totalText}}</span>
           </div>
         </sc-for>
       </div>
-      <span style="font-size: 13px; color: #6B7280;">Bars show progress towards this month's RWF 40,000 target.</span>
     </div>
   </div>
 </div>
@@ -939,10 +982,6 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       </sc-for>
       <button onClick="{{addItem}}" style="height: 48px; border-radius: 14px; border: 1.5px dashed #9AA6B5; background: transparent; color: {{brand}}; font-weight: 600; font-size: 16px; cursor: pointer;">+ Add item</button>
     </div>
-    <div style="display: flex; flex-direction: column; gap: 8px;">
-      <label for="req-note" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">What's it for? <span style="text-transform: none; font-weight: 500; letter-spacing: 0;">(optional)</span></label>
-      <input id="req-note" type="text" value="{{reqNote}}" onInput="{{onReqNote}}" maxlength="60" placeholder="e.g. Shared dinner" autocomplete="off" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%;">
-    </div>
   </div>
   <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 10px;">
     <button onClick="{{reqContinue}}" disabled="{{reqBlocked}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer; opacity: {{reqOpacity}};">Continue</button>
@@ -959,8 +998,18 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0;">
       <span style="font-size: 16px; color: #6B7280;">You're requesting</span>
       <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1px;">{{reqTotalText}}</span>
-      <span style="font-size: 15px; color: #6B7280;">{{reqSummary}}</span>
     </div>
+    <sc-if value="{{reqHasItems}}" hint-placeholder-val="{{ false }}">
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Items</span>
+    <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 18px;">
+      <sc-for list="{{reqItemRows}}" as="ri" hint-placeholder-count="5">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: {{ri.divider}};">
+          <span style="font-size: 15px; color: #6B7280; white-space: nowrap;">{{ri.label}}</span>
+          <span style="font-size: 15px; font-weight: 600; text-align: right; word-break: break-word;">{{ri.value}}</span>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
     <div style="display: flex; flex-direction: column; gap: 8px;">
       <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Send it via</span>
       <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 14px;">
@@ -1039,14 +1088,9 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
   </div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 20px; display: flex; flex-direction: column; gap: 20px;">
     <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 0 4px; text-align: center;">
-      <span style="width: 68px; height: 68px; border-radius: 20px; background: {{tx.iconBg}}; color: {{tx.iconColor}}; display: flex; align-items: center; justify-content: center;">
-        <sc-if value="{{tx.isIn}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17"></path><path d="M16 17H7V8"></path></svg></sc-if>
-        <sc-if value="{{tx.isOut}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></sc-if>
-        <sc-if value="{{tx.isSave}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"></path><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg></sc-if>
-        <sc-if value="{{tx.isLoan}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg></sc-if>
-      </span>
+      <img src="logos/mulla.webp" alt="Mulla" style="width: 68px; height: 68px; border-radius: 18px;">
       <span style="font-size: 17px; font-weight: 600;">{{tx.title}}</span>
-      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 38px; letter-spacing: -1px; color: {{tx.amountColor}};">{{tx.amountText}}</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 38px; letter-spacing: -1px; color: #0F1B2D;">{{tx.amountPlain}}</span>
       <span style="display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 14px; background: #E1EEFA; color: #0F4C81; font-size: 14px; font-weight: 600;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"></path></svg>Completed</span>
     </div>
     <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 4px 18px;">
@@ -1089,7 +1133,9 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
         <div style="background: #FFFFFF; border: 1px solid #E0E6EE; border-radius: 20px; padding: 2px 8px;">
           <sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
             <button onClick="{{it.pick}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{it.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 12px 8px; cursor: pointer; color: #0F1B2D;">
-              <span style="width: 42px; height: 42px; border-radius: 12px; background: {{it.bg}}; color: #0F1B2D; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;">{{it.short}}</span>
+              <sc-if value="{{it.single}}"><img src="{{it.logo}}" alt="" style="width: 42px; height: 42px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid #E5E7EB; box-sizing: border-box;"></sc-if>
+              <sc-if value="{{it.multi}}"><span style="width: 42px; height: 42px; display: grid; grid-template-columns: repeat(2, 20px); gap: 2px; align-content: center; justify-content: center; flex-shrink: 0;"><sc-for list="{{it.miniLogos}}" as="ml" hint-placeholder-count="4"><img src="{{ml.logo}}" alt="" style="width: 20px; height: 20px; border-radius: 5px; object-fit: cover; border: 1px solid #E5E7EB; box-sizing: border-box;"></sc-for></span></sc-if>
+              <sc-if value="{{it.noLogo}}"><span style="width: 42px; height: 42px; border-radius: 12px; background: {{it.bg}}; color: #0F1B2D; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;">{{it.short}}</span></sc-if>
               <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
                 <span style="font-weight: 600; font-size: 16px;">{{it.name}}</span>
                 <span style="font-size: 14px; color: #586474;">{{it.phone}}</span>
@@ -1104,6 +1150,26 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <span style="padding: 24px 0; text-align: center; font-size: 16px; color: #586474;">Nothing matches that search yet.</span>
     </sc-if>
     <span style="font-size: 14px; line-height: 1.5; color: #586474;">These are proposed services for Mulla, subject to provider integrations and commercial agreements.</span>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ BUY: PROVIDER ============ -->
+<sc-if value="{{isBuyProvider}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">{{buyItem.name}}</span>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 10px;">
+    <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Choose a provider</span>
+    <sc-for list="{{buyProviders}}" as="pv" hint-placeholder-count="4">
+      <button onClick="{{pv.pick}}" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 18px; border: 1px solid #E5E7EB; background: #FFFFFF; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+        <img src="{{pv.logo}}" alt="" style="width: 52px; height: 52px; border-radius: 14px; object-fit: cover; border: 1px solid #E5E7EB; box-sizing: border-box;">
+        <span style="flex: 1; font-weight: 600; font-size: 17px;">{{pv.name}}</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#586474" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
+      </button>
+    </sc-for>
   </div>
 </div>
 </sc-if>
@@ -1595,9 +1661,9 @@ var CONTACTS = [
   { id: 'c8', name: 'Aimable Niyonzima', short: 'AN', phone: '078 377 9105', bg: '#DCEBFB' }
 ];
 var INST = {
-  momo: { name: 'MTN MoMo', kind: 'Mobile wallet', mono: 'MoMo', bg: '#FDF0C2', fg: '#5C4300' },
-  airtel: { name: 'Airtel Money', kind: 'Mobile wallet', mono: 'AM', bg: '#FBE3E3', fg: '#7A1616' },
-  mulla: { name: 'Mulla', kind: 'Mulla wallet', mono: 'M', bg: '#1670B0', fg: '#FFFFFF' },
+  momo: { name: 'MTN MoMo', kind: 'Mobile wallet', mono: 'MoMo', bg: '#FDF0C2', fg: '#5C4300', logo: 'logos/mtn.webp' },
+  airtel: { name: 'Airtel Money', kind: 'Mobile wallet', mono: 'AM', bg: '#FBE3E3', fg: '#7A1616', logo: 'logos/airtel.webp' },
+  mulla: { name: 'Mulla', kind: 'Mulla wallet', mono: 'M', bg: '#1670B0', fg: '#FFFFFF', logo: 'logos/mulla.webp' },
   bk: { name: 'Bank of Kigali', kind: 'Bank account', mono: 'BK', bg: '#DCEBFB', fg: '#0F3F66' },
   equity: { name: 'Equity Bank', kind: 'Bank account', mono: 'EQ', bg: '#F5E6D8', fg: '#6B3410' },
   im: { name: 'I&M Bank', kind: 'Bank account', mono: 'I&M', bg: '#E5E7EB', fg: '#1F2937' },
@@ -1627,7 +1693,7 @@ DIRECTORY.forEach(function (e) {
 });
 function withInst(c) {
   var i = INST[c.inst] || INST.momo;
-  return Object.assign({}, c, { instName: i.name, instKind: i.kind, instMono: i.mono, instBg: i.bg, instFg: i.fg, instLine: c.phone + ' · ' + i.name, accountLine: i.name + ' · ' + i.kind });
+  return Object.assign({}, c, { instName: i.name, instKind: i.kind, instMono: i.mono, instBg: i.bg, instFg: i.fg, instLogo: i.logo || '', hasInstLogo: !!i.logo, noInstLogo: !i.logo, instLine: c.phone + ' · ' + i.name, accountLine: i.name + ' · ' + i.kind });
 }
 var FAVOURITES = ['c2', 'c1', 'c4', 'c5'];
 var MEMBERS = [
@@ -1668,12 +1734,22 @@ var BUY_GROUPS = [
     ['Gift Cards', 'For friends and family'], ['Food Delivery', 'Restaurants near you'], ['Groceries', 'Supermarkets and markets'], ['Pharmacy', 'Medicine and health'],
     ['Merchant Payments', 'Pay any Mulla merchant'], ['Memberships & Subscriptions', 'Gyms, clubs and more'], ['Donations', 'Churches and charities'] ] }
 ];
+var PLOGO = { 'MTN': 'mtn', 'Airtel': 'airtel', 'Canalbox': 'canalbox', 'Liquid Telecom': 'liquid', 'REG / EUCL': 'reg', 'WASAC': 'wasac', 'DStv': 'dstv', 'GOtv': 'gotv', 'StarTimes': 'startimes', 'Canal+': 'canalplus',
+  'Netflix': 'netflix', 'Showmax': 'showmax', 'Spotify': 'spotify', 'Apple Music': 'applemusic', 'PlayStation': 'playstation', 'Xbox': 'xbox', 'Steam': 'steam', 'Tap&Go': 'tapgo', 'Yego': 'yego', 'Move': 'move',
+  'SP': 'sp', 'RUBiS': 'rubis', 'Engen': 'engen', 'TotalEnergies': 'total', 'Irembo': 'irembo', 'RRA': 'rra', 'RNP': 'rnp', 'Mutuelle de Santé': 'mutuelle', 'RSSB': 'rssb', 'EjoHeza': 'ejoheza' };
+function provList(txt) { var parts = txt === 'REG / EUCL' ? [txt] : txt.split(/,\s*/); return parts.every(function (p) { return PLOGO[p]; }) ? parts : []; }
 var BUY = [];
 BUY_GROUPS.forEach(function (g, gi) {
   g.items = g.items.map(function (it, ii) {
     var words = it[0].replace(/&/g, ' ').split(/\s+/).filter(Boolean);
     var o = { id: 'buy-' + gi + '-' + ii, name: it[0], phone: it[1], action: it[2] || null, bg: g.bg,
       short: (words[0].charAt(0) + (words[1] ? words[1].charAt(0) : words[0].charAt(1))).toUpperCase() };
+    o.providers = provList(it[1]).map(function (pn, pi) {
+      var pv = { id: o.id + '-p' + pi, name: pn === 'REG / EUCL' ? 'REG / EUCL' : pn, phone: it[0], short: pn.slice(0, 2).toUpperCase(), bg: '#FFFFFF', logo: 'logos/' + PLOGO[pn] + '.webp', hasLogo: true };
+      BUY.push(pv); return pv;
+    });
+    o.hasLogo = o.providers.length > 0; o.noLogo = !o.hasLogo; o.single = o.providers.length === 1; o.multi = o.providers.length > 1;
+    o.logo = o.hasLogo ? o.providers[0].logo : ''; o.miniLogos = o.providers.slice(0, 4);
     BUY.push(o); return o;
   });
 });
@@ -1697,6 +1773,7 @@ function txDetails(t) {
   if (t.from) rows = rows.map(function (r) { return r[0] === 'From' && r[1] === 'Current account' ? ['From', t.from] : r; });
   if (t.toAccount) rows.push(['Account', t.toAccount]);
   if (t.note) rows.push(['Note', t.note]);
+  if (t.items && t.items.length) t.items.forEach(function (it) { rows.push([it.desc || 'Item', it.amt ? fmt(parseInt(it.amt, 10)) : '']); });
   rows = rows.concat([['Date', fmtFull(t.at)], ['Fee', 'Free'], ['Reference', txRef(t)]]);
   return rows.map(function (r, i) { return { label: r[0], value: r[1], divider: i === rows.length - 1 ? '0' : '1px solid #F0F1F3' }; });
 }
@@ -1729,6 +1806,13 @@ var GROUP_MEMBERS = [
   { name: 'Olivier Habineza', short: 'OH', bg: '#E5E7EB', total: 30000, month: 0 },
   { name: 'Yvonne Umutoni', short: 'YU', bg: '#FDF0C2', total: 27000, month: 10000 }
 ];
+var GROUPS = [
+  { id: 'g1', name: 'Abaturanyi Savings', mono: 'AS', bg: '#E8E0F5', fg: '#3E2A6B', cadence: '12 members · RWF 10,000 weekly', target: 40000, number: '441090350012', members: GROUP_MEMBERS },
+  { id: 'g2', name: 'Umuryango Family Fund', mono: 'UF', bg: '#FDF0C2', fg: '#5C4300', cadence: '6 members · RWF 20,000 monthly', target: 20000, saved: 60000, month: 20000, number: '441090350047',
+    members: [{ name: 'Grace Mukamana', short: 'GM', bg: '#EBDDF3', total: 80000 }, { name: 'Patrick Mugisha', short: 'PM', bg: '#D6E4F7', total: 70000 }, { name: 'Sandrine Uwimana', short: 'SU', bg: '#EBDDF3', total: 60000 }, { name: 'Eric Mutabazi', short: 'EM', bg: '#DCEBFB', total: 40000 }, { name: 'Diane Ingabire', short: 'DI', bg: '#FCE3C4', total: 40000 }] },
+  { id: 'g3', name: 'Kigali Tech Circle', mono: 'KT', bg: '#DCEBFB', fg: '#0F3F66', cadence: '8 members · RWF 50,000 monthly', target: 50000, saved: 150000, month: 0, number: '441090350093',
+    members: [{ name: 'Fabrice Nkurunziza', short: 'FN', bg: '#DCEBFB', total: 250000 }, { name: 'Alice Mukamurenzi', short: 'AM', bg: '#FCE3C4', total: 200000 }, { name: 'Innocent Kalisa', short: 'IK', bg: '#E5E7EB', total: 200000 }, { name: 'Jeanne Uwera', short: 'JU', bg: '#E8E0F5', total: 150000 }, { name: 'Olivier Habineza', short: 'OH', bg: '#E5E7EB', total: 100000 }, { name: 'Yvonne Umutoni', short: 'YU', bg: '#FDF0C2', total: 100000 }, { name: 'Josiane Mukeshimana', short: 'JM', bg: '#FBE3E3', total: 50000 }] }
+];
 var NOTIF_SEED = [
   { id: 'n1', type: 'in', title: 'You received RWF 35,000', body: 'From Eric Nshimiyimana to your current account', at: txAt(0, 9, 14) },
   { id: 'n2', type: 'req', title: 'Divine Uwase requested RWF 6,000', body: 'For: Lunch on Friday. Tap to pay.', at: txAt(0, 8, 2) },
@@ -1745,7 +1829,7 @@ var INIT = {
   stmtPeriod: 'month', stmtFrom: '', stmtTo: '', stmtDest: 'download', stmtEmail: '', stmtWa: '', stmtFormat: 'pdf',
   reqAmt: '', reqItems: [], reqNote: '', reqMode: false, reqNext: 1, notifRead: {},
   loanMode: 'borrow', loanInput: '', termsOk: false, planTerm: 1,
-  moveKind: 'topup', moveAcct: 'current', moveAmt: '', acctKey: 'current', acctMsg: '', groupMonth: 20000,
+  groupsState: {}, groupId: 'g1', moveKind: 'topup', moveAcct: 'current', moveAmt: '', acctKey: 'current', acctMsg: '', groupMonth: 20000,
 
   activeCard: 'current', personalSaved: 85000, payMode: false,
   tab: 'home', overlay: null, prev: null,
@@ -1774,7 +1858,7 @@ class Component extends DCLogic {
   S() { return Object.assign({}, INIT, this.state || {}); }
 
   addTxn(s, kind, title, amount) {
-    var t = { id: s.nextId, kind: kind, title: title, at: Date.now(), amount: amount, note: s.pendingNote || '' };
+    var t = { id: s.nextId, kind: kind, title: title, at: Date.now(), amount: amount, note: s.pendingNote || '', items: s.pendingItems || null };
     return { txns: [t].concat(s.txns), nextId: s.nextId + 1 };
   }
 
@@ -1808,7 +1892,7 @@ class Component extends DCLogic {
       });
     };
     var curTx = s.txns.filter(function (t) { return t.id === s.txnId; })[0];
-    var tx = curTx ? Object.assign(mapTxn([curTx])[0], { rows: txDetails(curTx) }) : { rows: [] };
+    var tx = curTx ? Object.assign(mapTxn([curTx])[0], { rows: txDetails(curTx), amountPlain: fmt(curTx.amount) }) : { rows: [] };
     var totIn = 0, totOut = 0;
     s.txns.forEach(function (t) { if (t.amount > 0) totIn += t.amount; else totOut -= t.amount; });
 
@@ -1818,7 +1902,7 @@ class Component extends DCLogic {
     var back = function () {
       if (ov === 'contacts' && s.prev === 'sendPicker') { set({ overlay: 'sendPicker', prev: null }); return; }
       if (ov === 'sendForm') { set({ overlay: s.prev === 'contacts' ? 'contacts' : s.prev === 'sendPicker' ? 'sendPicker' : null }); return; }
-      if (ov === 'sendAmount') set({ overlay: s.buyMode ? 'buy' : s.amountMode === 'topup' ? null : (s.fromContacts ? 'contacts' : 'sendPick') });
+      if (ov === 'sendAmount') set({ overlay: s.buyMode ? (s.fromProvider ? 'buyProvider' : 'buy') : s.amountMode === 'topup' ? null : (s.fromContacts ? 'contacts' : 'sendPick') });
       else if (ov === 'confirm' && s.confirmKind === 'repay' && s.prev === 'buy') set({ overlay: 'buy' });
       else if (ov === 'confirm' && s.confirmKind === 'sendForm') set({ overlay: 'sendForm' });
       else if (ov === 'confirm' && (s.confirmKind === 'send' || s.confirmKind === 'topup')) set({ overlay: 'sendAmount' });
@@ -1851,7 +1935,7 @@ class Component extends DCLogic {
     var fmtEk = fmtAcct;
     var toForm = function (c) {
       if (s.reqMode) return reqDoneState('Mulla', c.name);
-      var base = { overlay: 'sendForm', prev: 'sendPicker', amountStr: '', noteText: '', sendFrom: 'current', payMode: false, buyMode: false };
+      var base = { overlay: 'sendForm', prev: 'sendPicker', amountStr: '', noteText: '', sendItems: [], sendItemNext: 1, sendFrom: 'current', payMode: false, buyMode: false };
       return Object.assign(base, { sendTo: c.id, recipientPicked: true, toText: c.name });
     };
     var ekMatches = CONTACTS.filter(function (c) { return !ek || c.number.indexOf(ek) >= 0; });
@@ -1894,7 +1978,10 @@ class Component extends DCLogic {
     sugg = sugg.slice(0, 3);
     var toSuggestions = sugg.map(function (c, i) { return Object.assign({}, c, { divider: i === sugg.length - 1 ? '0' : '1px solid #F0F1F3',
       pick: function () { set({ sendTo: c.id, recipientPicked: true, toText: c.name }); } }); });
-    var fAmt = parseInt(s.amountStr || '0', 10) || 0;
+    var sItems = s.sendItems || [];
+    var sItemsTotal = sItems.reduce(function (a, it) { return a + (parseInt(it.amt || '0', 10) || 0); }, 0);
+    var sendItemsClean = sItems.filter(function (it) { return (it.desc || '').trim() || it.amt; }).map(function (it) { return { desc: (it.desc || '').trim(), amt: it.amt }; });
+    var fAmt = sItemsTotal > 0 ? sItemsTotal : (parseInt(s.amountStr || '0', 10) || 0);
     var fOver = fAmt > from.bal;
     var sendFormBlocked = !recipient || fAmt <= 0 || fOver;
 
@@ -1936,7 +2023,7 @@ class Component extends DCLogic {
 
     var confirm = function () {
       if (ck === 'sendForm' && recipient) {
-        var addF = self.addTxn(Object.assign({}, s, { pendingNote: (s.noteText || '').trim() }), 'out', 'To ' + recipient.name, -fAmt);
+        var addF = self.addTxn(Object.assign({}, s, { pendingNote: '', pendingItems: sendItemsClean }), 'out', 'To ' + recipient.name, -fAmt);
         if (s.sendFrom === 'savings') addF.txns[0].from = 'Savings account';
         if (picked) addF.txns[0].toAccount = picked.phone + ' · ' + picked.instName;
         var updF = { overlay: 'done', doneKind: 'send', doneInfo: { amt: fAmt, name: recipient.name } };
@@ -2025,7 +2112,8 @@ class Component extends DCLogic {
         return Object.assign({}, it, { divider: i === items.length - 1 ? '0' : '1px solid #EBF0F5', pick: function () {
           if (it.action === 'repay') { set({ overlay: 'loan', prev: 'buy', loanMode: loan ? 'repay' : 'borrow', loanInput: '' }); return; }
           if (it.action === 'savings') { set({ overlay: 'move', prev: 'buy', moveKind: 'topup', moveAcct: 'savings', moveAmt: '' }); return; }
-          set({ sendTo: it.id, amountStr: '', overlay: 'sendAmount', amountMode: 'send', payMode: true, buyMode: true, fromContacts: false });
+          if (it.multi) { set({ overlay: 'buyProvider', buyItemId: it.id }); return; }
+          set({ sendTo: it.single ? it.providers[0].id : it.id, amountStr: '', overlay: 'sendAmount', amountMode: 'send', payMode: true, buyMode: true, fromContacts: false, fromProvider: false });
         } });
       }) };
     }).filter(function (g) { return g.items.length > 0; });
@@ -2096,7 +2184,7 @@ class Component extends DCLogic {
       onToInput: function (e) { set({ toText: e.target.value, sendTo: null, recipientPicked: false }); },
       clearRecipient: function () { if (s.prev === 'sendPicker') { set({ overlay: 'sendPicker' }); return; } set({ toText: '', sendTo: null, recipientPicked: false }); },
       sendAmountText: fAmt > 0 ? fAmt.toLocaleString('en-US') : '',
-      onAmountInput: function (e) { set({ amountStr: (e.target.value || '').replace(/\D/g, '').slice(0, 9) }); },
+      onAmountInput: function (e) { if (sItemsTotal > 0) return; set({ amountStr: (e.target.value || '').replace(/\D/g, '').slice(0, 9) }); },
       amountBorder: fOver ? '#B42318' : '#C9D2DE',
       sendHint: fOver ? 'That\'s more than your ' + from.name.toLowerCase() + ' balance' : 'Available in ' + from.name.toLowerCase() + ': ' + fmt(from.bal),
       sendHintColor: fOver ? '#B42318' : '#586474',
@@ -2117,7 +2205,7 @@ class Component extends DCLogic {
         { label: 'Savings groups', iGroups: true, go: goTab('groups') },
         { label: 'Activity', iActivity: true, go: goTab('activity') }
       ],
-      amountTo: isTopup ? tgt : contact,
+      amountTo: Object.assign({}, isTopup ? tgt : contact, { noLogoChip: !(isTopup ? tgt : contact).hasLogo }),
       amountTitle: isTopup ? 'Top up ' + tgt.name : 'How much?',
       openPay: function () { open('sendPick', { amountStr: '', payMode: true }); },
       pickTitle: s.buyMode ? 'Buy' : s.payMode ? 'Pay a bill' : 'Send money',
@@ -2194,30 +2282,46 @@ class Component extends DCLogic {
       try { if (navigator.share) { navigator.share({ title: title, text: t }).catch(function () {}); return; } } catch (e) {}
       copyText(t, copiedMsg, key);
     };
-    var MOMO = { name: 'MTN MoMo wallet', line: MY_EKASH + ' · MTN MoMo', mono: 'MoMo', bg: '#FDF0C2', fg: '#5C4300', inst: 'MTN MoMo', number: MY_EKASH };
-    var acctParty = function (k) { var a = ACCTS[k]; return { name: a.name, line: fmtAcct(a.number) + ' · Mulla', mono: a.mono, bg: '#DCEBFB', fg: '#0F3F66', inst: 'Mulla', number: fmtAcct(a.number) }; };
+    var MOMO = { name: 'MTN MoMo wallet', line: MY_EKASH + ' · MTN MoMo', mono: 'MoMo', bg: '#FDF0C2', fg: '#5C4300', inst: 'MTN MoMo', number: MY_EKASH, logo: 'logos/mtn.webp', noLogo: false };
+    var acctParty = function (k) { var a = ACCTS[k]; return { name: a.name, line: fmtAcct(a.number) + ' · Mulla', mono: a.mono, bg: '#DCEBFB', fg: '#0F3F66', inst: 'Mulla', number: fmtAcct(a.number), logo: 'logos/mulla.webp', noLogo: false }; };
     var owed = loan ? loan.total - loan.paid : 0;
+    var gState = s.groupsState || {};
+    var GLIST = GROUPS.map(function (g) {
+      var extra = gState[g.id] || {};
+      var st = g.id === 'g1' ? { saved: s.saved, month: s.groupMonth || 0, debt: extra.debt || 0 } : { saved: extra.saved != null ? extra.saved : g.saved, month: extra.month != null ? extra.month : g.month, debt: extra.debt || 0 };
+      var need = Math.max(0, g.target - st.month), cap = Math.max(0, Math.floor(st.saved * 2 / 5000) * 5000 - st.debt);
+      return Object.assign({}, g, st, { need: need, cap: cap, canBorrow: need === 0 && cap > 0 });
+    });
+    var curGroup = GLIST.filter(function (g) { return g.id === s.groupId; })[0] || GLIST[0];
+    var groupTotal = GLIST.reduce(function (a, g) { return a + g.saved; }, 0);
 
     // ---- navigation helpers
     var openMove = function (kind, acct, amt) { return function () { set({ overlay: 'move', prev: ov, moveKind: kind, moveAcct: acct, moveAmt: amt ? String(amt) : '', pin: '' }); }; };
     var openAcct = function (k) { return function () { set({ overlay: 'acct', prev: ov, acctKey: k, acctMsg: '' }); }; };
-    var openBoard = function () { set({ overlay: 'board', prev: ov }); };
+    var openGroups = function () { set({ overlay: 'groups', prev: ov }); };
+    var openBoard = function (gid) { return function () { set({ overlay: 'board', prev: ov === 'board' ? s.prev : ov, groupId: gid }); }; };
+    var groupBtns = function (g) { return { topup: function () { set({ overlay: 'move', prev: ov, groupId: g.id, moveKind: 'topup', moveAcct: 'group', moveAmt: g.need ? String(g.need) : '', pin: '' }); },
+      borrow: function () { if (g.canBorrow) set({ overlay: 'move', prev: ov, groupId: g.id, moveKind: 'gborrow', moveAcct: 'group', moveAmt: '', pin: '' }); }, borrowOff: !g.canBorrow, borrowOpacity: g.canBorrow ? '1' : '0.45' }; };
     var openLoan = function (mode) { return function () { set({ overlay: 'loan', prev: ov, loanMode: mode, loanInput: '' }); }; };
 
     // ---- move (top up / withdraw)
     var mk = s.moveKind, ma = s.moveAcct;
     var moveFrom = mk === 'topup' ? (ma === 'current' ? MOMO : acctParty('current')) : acctParty(ma);
     var moveTo = mk === 'topup' ? acctParty(ma) : (ma === 'current' ? MOMO : acctParty('current'));
+    if (ma === 'group') {
+      var gp = { name: curGroup.name, line: curGroup.cadence, mono: curGroup.mono, bg: curGroup.bg, fg: curGroup.fg, inst: 'Mulla', number: fmtAcct(curGroup.number), logo: '', noLogo: true };
+      if (mk === 'gborrow') { moveFrom = gp; moveTo = acctParty('current'); } else moveTo = gp;
+    }
     var mAmt = parseInt(s.moveAmt || '0', 10) || 0;
-    var srcBal = (mk === 'topup' && ma === 'current') ? Infinity : bal(mk === 'topup' ? 'current' : ma);
+    var srcBal = mk === 'gborrow' ? curGroup.cap : (mk === 'topup' && ma === 'current') ? Infinity : bal(mk === 'topup' ? 'current' : ma);
     var mOver = mAmt > srcBal;
     var moveBlocked = mAmt <= 0 || mOver;
     Object.assign(V2, {
       isMove: ov === 'move', moveFrom: moveFrom, moveTo: moveTo,
-      moveTitle: mk === 'topup' ? 'Top up ' + ACCTS[ma].name.toLowerCase() : 'Withdraw from ' + ACCTS[ma].name.toLowerCase(),
+      moveTitle: mk === 'gborrow' ? 'Borrow from group' : mk === 'topup' ? 'Top up ' + (ma === 'group' ? curGroup.name : ACCTS[ma].name.toLowerCase()) : 'Withdraw',
       moveAmountText: mAmt > 0 ? mAmt.toLocaleString('en-US') : '',
       onMoveAmount: function (e) { set({ moveAmt: digitsOf(e.target.value) }); },
-      moveHint: mOver ? 'That\'s more than you have in your ' + moveFrom.name.toLowerCase() : (srcBal === Infinity ? 'From your MTN MoMo wallet' : 'Available: ' + fmt(srcBal)),
+      moveHint: mk === 'gborrow' ? (mOver ? 'You can borrow up to ' + fmt(srcBal) : 'You can borrow up to ' + fmt(srcBal) + ' · repay within 3 months') : mOver ? 'That\'s more than you have in your ' + moveFrom.name.toLowerCase() : (srcBal === Infinity ? 'From your MTN MoMo wallet' : 'Available: ' + fmt(srcBal)),
       moveHintColor: mOver ? '#B42318' : '#586474', moveBorder: mOver ? '#B42318' : '#C9D2DE',
       moveBlocked: moveBlocked, moveOpacity: moveBlocked ? '0.45' : '1',
       moveContinue: function () { if (!moveBlocked) set({ overlay: 'confirm', confirmKind: 'move', pin: '' }); }
@@ -2276,14 +2380,13 @@ class Component extends DCLogic {
     // ---- confirm (PIN + rows)
     var cRows = null, cLead = null, cAmt = null, cCta = null;
     if (ck === 'move') {
-      cLead = mk === 'topup' ? 'You are adding' : 'You are withdrawing'; cAmt = fmt(mAmt); cCta = (mk === 'topup' ? 'Top up ' : 'Withdraw ') + fmt(mAmt);
+      cLead = mk === 'topup' ? 'You are adding' : mk === 'gborrow' ? 'You are borrowing' : 'You are withdrawing'; cAmt = fmt(mAmt); cCta = (mk === 'topup' ? 'Top up ' : mk === 'gborrow' ? 'Borrow ' : 'Withdraw ') + fmt(mAmt);
       cRows = [['From', moveFrom.name], ['To', moveTo.name], ['Bank/Wallet', moveTo.inst], ['Account number', moveTo.number], ['Fee', 'Free']];
     } else if (ck === 'loanRepay') {
       cLead = 'Loan repayment'; cAmt = fmt(lAmt); cCta = 'Pay ' + fmt(lAmt);
       cRows = [['From', 'Current account'], ['To', 'Mulla Loans'], ['Bank/Wallet', 'Mulla'], ['Account number', fmtAcct(ACCTS.loan.number)], ['Fee', 'Free']];
     } else if (ck === 'sendForm' && recipient) {
       cRows = [['From', 'Current account'], ['To', recipient.name], ['Bank/Wallet', picked ? picked.instName : 'eKash'], ['Account number', recipient.phone || recipient.name], ['Fee', 'Free']];
-      if ((s.noteText || '').trim()) cRows.splice(4, 0, ['Note', s.noteText.trim()]);
     } else if (ck === 'send') {
       cRows = [['From', 'Current account'], ['To', contact.name], ['Bank/Wallet', 'Mulla Pay'], ['Account number', '[ACCOUNT NUMBER]'], ['Fee', 'Free']];
     } else if (ck === 'contribute') {
@@ -2301,13 +2404,16 @@ class Component extends DCLogic {
     V2.pinBlocked = pin.length < 5; V2.pinOpacity = pin.length < 5 ? '0.45' : '1';
     V2.confirm = function () {
       if (pin.length < 5) return;
-      var base = { pin: '', receiptHidden: false, shareMsg: '', receipt: { amount: confirmAmountNow, rows: confirmPairs, ref: 'MUL' + Date.now().toString(36).toUpperCase().slice(-8) } };
+      var base = { pin: '', receiptHidden: false, shareMsg: '', receipt: { amount: confirmAmountNow, rows: confirmPairs, items: ck === 'sendForm' ? sendItemsClean : null, ref: 'MUL' + Date.now().toString(36).toUpperCase().slice(-8) } };
       if (ck === 'move') {
-        var upd = { overlay: 'done', doneKind: mk === 'topup' ? 'moveTopup' : 'moveWithdraw', doneInfo: { amt: mAmt, name: moveTo.name }, afterDone: s.prev === 'board' ? 'board' : null };
+        var upd = { overlay: 'done', doneKind: mk === 'topup' ? 'moveTopup' : mk === 'gborrow' ? 'gBorrow' : 'moveWithdraw', doneInfo: { amt: mAmt, name: mk === 'gborrow' ? curGroup.name : moveTo.name }, afterDone: (s.prev === 'board' || s.prev === 'groups') ? s.prev : null };
+        var gs = Object.assign({}, gState), cg = Object.assign({}, gs[curGroup.id] || {});
         var add;
         if (mk === 'topup' && ma === 'current') { upd.balance = s.balance + mAmt; add = self.addTxn(s, 'in', 'Top-up from MTN MoMo', mAmt); }
         else if (mk === 'topup' && ma === 'savings') { upd.balance = s.balance - mAmt; upd.personalSaved = s.personalSaved + mAmt; add = self.addTxn(s, 'save', 'To Savings account', -mAmt); }
-        else if (mk === 'topup') { upd.balance = s.balance - mAmt; upd.saved = s.saved + mAmt; upd.groupMonth = (s.groupMonth || 0) + mAmt; if (mAmt >= 10000) upd.youPaid = true; add = self.addTxn(s, 'save', 'Abaturanyi Savings', -mAmt); }
+        else if (mk === 'topup' && curGroup.id === 'g1') { upd.balance = s.balance - mAmt; upd.saved = s.saved + mAmt; upd.groupMonth = (s.groupMonth || 0) + mAmt; if (mAmt >= 10000) upd.youPaid = true; add = self.addTxn(s, 'save', curGroup.name, -mAmt); }
+        else if (mk === 'topup') { upd.balance = s.balance - mAmt; cg.saved = curGroup.saved + mAmt; cg.month = curGroup.month + mAmt; gs[curGroup.id] = cg; upd.groupsState = gs; add = self.addTxn(s, 'save', curGroup.name, -mAmt); }
+        else if (mk === 'gborrow') { upd.balance = s.balance + mAmt; cg.debt = (curGroup.debt || 0) + mAmt; gs[curGroup.id] = cg; upd.groupsState = gs; add = self.addTxn(s, 'loan', 'Loan from ' + curGroup.name, mAmt); }
         else if (ma === 'current') { upd.balance = s.balance - mAmt; add = self.addTxn(s, 'out', 'Withdraw to MTN MoMo', -mAmt); }
         else { upd.personalSaved = s.personalSaved - mAmt; upd.balance = s.balance + mAmt; add = self.addTxn(s, 'in', 'From Savings account', mAmt); }
         set(Object.assign(upd, add, base)); return;
@@ -2331,15 +2437,19 @@ class Component extends DCLogic {
       if (/RWF/.test(v)) return 'RWF ••••••';
       return v;
     };
-    var recPairs = rc.rows.concat([['Date', fmtFull(Date.now())]]).concat(rc.ref ? [['Reference', rc.ref]] : []);
-    V2.receiptRows = rowsOf(recPairs.map(function (r) { return [r[0], mask(r[0], r[1])]; }));
-    V2.receiptAmount = s.receiptHidden && rc.amount ? 'RWF ••••••' : rc.amount;
+    var dnow = new Date(rc.at || Date.now());
+    var recPairs = [['Date', pad2(dnow.getDate()) + '/' + pad2(dnow.getMonth() + 1) + '/' + dnow.getFullYear() + ', ' + pad2(dnow.getHours()) + ':' + pad2(dnow.getMinutes())]].concat(rc.rows).concat(rc.ref ? [['Reference', rc.ref]] : []);
+    V2.receiptRows = rowsOf(recPairs);
+    V2.receiptAmount = rc.amount;
+    V2.receiptHasItems = !!(rc.items && rc.items.length);
+    V2.receiptItems = rowsOf((rc.items || []).map(function (it) { return [it.desc || 'Item', it.amt ? fmt(parseInt(it.amt, 10)) : '']; }));
     V2.receiptHidden = !!s.receiptHidden; V2.receiptShown = !s.receiptHidden; V2.receiptHiddenAria = s.receiptHidden ? 'true' : 'false';
     V2.receiptHideLabel = s.receiptHidden ? 'Show details' : 'Hide details';
     V2.toggleReceiptHide = function () { set({ receiptHidden: !s.receiptHidden }); };
     V2.shareMsg = s.shareMsg || ''; V2.shareMsgShow = !!s.shareMsg;
     var dk2 = s.doneKind, di2 = s.doneInfo || {};
     var titles = {
+      gBorrow: ['Money borrowed', fmt(di2.amt || 0) + ' from ' + (di2.name || 'your group') + ' is in your current account.'],
       moveTopup: ['Top-up complete', fmt(di2.amt || 0) + ' has been added to your ' + (di2.name || '').toLowerCase() + '.'],
       moveWithdraw: ['Withdrawal complete', fmt(di2.amt || 0) + ' has been sent to your ' + (di2.name || '') + '.'],
       loanBorrow: ['Loan sent to your account', 'The money is in your current account now. You can repay early at any time.'],
@@ -2349,16 +2459,16 @@ class Component extends DCLogic {
     };
     if (titles[dk2]) { V2.doneTitle = titles[dk2][0]; V2.doneBody = titles[dk2][1]; }
     V2.shareReceipt2 = function () {
-      var t = 'Mulla receipt\n' + (V2.doneTitle || R.doneTitle) + (rc.amount ? ': ' + rc.amount : '') + '\n' + recPairs.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n');
+      var t = 'Mulla receipt\n' + (V2.doneTitle || R.doneTitle) + (rc.amount ? ': ' + rc.amount : '') + '\n' + recPairs.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n') + ((rc.items || []).length ? '\nItems:\n' + rc.items.map(function (it) { return '- ' + (it.desc || 'Item') + (it.amt ? ' ' + fmt(parseInt(it.amt, 10)) : ''); }).join('\n') : '');
       shareText('Mulla receipt', t, 'shareMsg', 'Receipt copied. Paste it anywhere to share.');
     };
-    V2.finish = function () { set({ overlay: s.afterDone || null, afterDone: null, prev: null, amountStr: '', pin: '', receiptHidden: false, shareMsg: '', reqMode: false }); };
+    V2.finish = function () { set({ overlay: s.afterDone || null, afterDone: null, prev: s.afterDone === 'board' ? 'groups' : null, amountStr: '', pin: '', receiptHidden: false, shareMsg: '', reqMode: false }); };
 
     // ---- home cards
     var cardDefs = {
       current: { name: 'Current account', acctLine: 'Acc ' + fmtAcct(ACCTS.current.number), label: 'Available balance', big: fmtH(s.balance), primaryLabel: 'Top up', primary: openMove('topup', 'current'), secondaryLabel: 'Withdraw', secondary: openMove('withdraw', 'current'), details: openAcct('current') },
       savings: { name: 'Savings account', acctLine: 'Acc ' + fmtAcct(ACCTS.savings.number), label: 'Saved', big: fmtH(s.personalSaved), primaryLabel: 'Top up', primary: openMove('topup', 'savings'), secondaryLabel: 'Withdraw', secondary: openMove('withdraw', 'savings'), details: openAcct('savings') },
-      group: { name: 'Group account', acctLine: 'Abaturanyi Savings · ' + groupPaid + ' of 12 paid', label: 'Your contributions', big: fmtH(s.saved), primaryLabel: 'Top up', primary: openMove('topup', 'group'), secondaryLabel: 'Leaderboard', secondary: openBoard, details: openBoard },
+      group: { name: 'Group account', acctLine: GLIST.length + ' groups', label: 'Your contributions', big: fmtH(groupTotal), primaryLabel: 'Top up', primary: openGroups, secondaryLabel: 'Borrow', secondary: openGroups, details: openGroups },
       loan: { name: 'Loan account', acctLine: 'Acc ' + fmtAcct(ACCTS.loan.number), label: 'You owe', big: fmtH(owed), primaryLabel: owed > 0 ? 'Repay' : 'Borrow', primary: openLoan(owed > 0 ? 'repay' : 'borrow'), secondaryLabel: 'Details', secondary: openAcct('loan'), details: openLoan(owed > 0 ? 'repay' : 'borrow') }
     };
     V2.cards = ACCOUNTS.map(function (k) { return Object.assign({}, cardDefs[k], { isCurrent: k === 'current', isLoan: k === 'loan', isSavings: k === 'savings', isGroup: k === 'group' }); });
@@ -2378,26 +2488,22 @@ class Component extends DCLogic {
     V2.copyAcct = function () { copyText(av.number, 'Account number copied', 'acctMsg'); };
     V2.shareAcct = function () { shareText('My Mulla account', 'Pay me on Mulla\nName: Aline Ingabire\n' + av.name + ': ' + fmtAcct(av.number) + '\neKash: ' + MY_EKASH, 'acctMsg', 'Details copied. Paste them anywhere to share.'); };
 
-    // ---- group leaderboard
-    var myMonth = s.groupMonth || 0, need = Math.max(0, GROUP_TARGET - myMonth);
-    var everyone = GROUP_MEMBERS.map(function (m) { return Object.assign({}, m, { me: false }); }).concat([{ name: 'You', short: 'AI', bg: '#BFDDF6', total: s.saved, month: myMonth, me: true }]);
+    // ---- groups + leaderboard
+    V2.isGroups = ov === 'groups';
+    V2.groupCards = GLIST.map(function (g) { return Object.assign({ name: g.name, mono: g.mono, bg: g.bg, fg: g.fg, cadence: g.cadence, savedText: fmtH(g.saved),
+      monthText: fmt(g.month) + ' / ' + fmt(g.target), pct: Math.min(100, Math.round(g.month / g.target * 100)) + '%', open: openBoard(g.id) }, groupBtns(g)); });
+    var everyone = curGroup.members.map(function (m) { return Object.assign({}, m, { me: false }); }).concat([{ name: 'You', short: 'AI', bg: '#BFDDF6', total: curGroup.saved, me: true }]);
     everyone.sort(function (a, b) { return b.total - a.total; });
     var myRank = 0;
     V2.board = everyone.map(function (m, i) {
       if (m.me) myRank = i + 1;
-      return { rank: String(i + 1), name: m.name, short: m.short, bg: m.bg, totalText: fmt(m.total), pct: Math.min(100, Math.round(m.month / GROUP_TARGET * 100)) + '%',
+      return { rank: String(i + 1), name: m.name, short: m.short, bg: m.bg, totalText: fmt(m.total),
         rowBg: m.me ? '#EEF5FD' : 'transparent', radius: m.me ? '12px' : '0', weight: m.me ? '700' : '500', rankColor: i < 3 ? brand : '#6B7280', divider: i === everyone.length - 1 ? '0' : '1px solid #F0F1F3' };
     });
-    var borrowCap = Math.floor(s.saved * 2 / 5000) * 5000;
-    Object.assign(V2, {
-      isBoard: ov === 'board', myRank: String(myRank), mySavedText: fmtH(s.saved),
-      myMonthText: fmt(myMonth) + ' of ' + fmt(GROUP_TARGET), myMonthPct: Math.min(100, Math.round(myMonth / GROUP_TARGET * 100)) + '%',
-      myTopupNeed: need > 0 ? 'Top up ' + fmt(need) + ' to reach this month\'s target' : 'You\'ve reached this month\'s target',
-      groupBorrowText: fmt(borrowCap),
-      groupBorrowWhen: need > 0 ? 'Available once this month\'s ' + fmt(GROUP_TARGET) + ' is in' : 'Available now · repay within 3 months',
-      groupTopupLabel: need > 0 ? 'Top up ' + fmt(need) : 'Top up more',
-      groupTopup: openMove('topup', 'group', need || '')
-    });
+    V2.isBoard = ov === 'board';
+    V2.bd = Object.assign({ name: curGroup.name, rank: String(myRank), savedText: fmtH(curGroup.saved), monthText: fmt(curGroup.month) + ' / ' + fmt(curGroup.target),
+      pct: Math.min(100, Math.round(curGroup.month / curGroup.target * 100)) + '%',
+      borrowLine: curGroup.debt ? 'You owe the group ' + fmt(curGroup.debt) + (curGroup.cap ? ' · can borrow ' + fmt(curGroup.cap) + ' more' : '') : curGroup.canBorrow ? 'You can borrow up to ' + fmt(curGroup.cap) + ' now' : 'Top up ' + fmt(curGroup.need) + ' this month to borrow up to ' + fmt(curGroup.cap) }, groupBtns(curGroup));
 
     // ---- activity range
     var range = s.range || 'month';
@@ -2463,9 +2569,12 @@ class Component extends DCLogic {
     var reqLink = 'https://crepinkayisire.github.io/mulla/';
     var reqMsg = 'Aline Ingabire is requesting ' + fmt(reqTotal) + (reqNote ? ' for ' + reqNote : '') + ' on Mulla.' + (itemNames.length ? '\nItems: ' + itemNames.join(', ') : '') + '\nPay here: ' + reqLink;
     var reqBlocked = reqTotal <= 0;
+    var reqNamed = items.filter(function (it) { return (it.desc || '').trim() || it.amt; });
+    V2.reqHasItems = reqNamed.length > 0;
+    V2.reqItemRows = rowsOf(reqNamed.map(function (it) { return [(it.desc || '').trim() || 'Item', it.amt ? fmt(parseInt(it.amt, 10)) : '']; }).concat(reqNamed.length ? [['Total', fmt(reqTotal)]] : []));
     function reqDoneState(via, who) {
       return { overlay: 'done', doneKind: 'request', doneInfo: { amt: reqTotal, who: who }, reqMode: false, afterDone: null, receiptHidden: false, shareMsg: '',
-        receipt: { amount: fmt(reqTotal), ref: 'REQ' + Date.now().toString(36).toUpperCase().slice(-7), rows: [['Requested from', who || 'Anyone with the link'], ['Sent via', via], ['Items', itemNames.length ? itemNames.join(', ') : 'None'], ['Note', reqNote || 'None'], ['Pay to', 'Current account · ' + fmtAcct(ACCTS.current.number)]] } };
+        receipt: { amount: fmt(reqTotal), ref: 'REQ' + Date.now().toString(36).toUpperCase().slice(-7), items: reqNamed, rows: [['Requested from', who || 'Anyone with the link'], ['Sent via', via], ['Pay to', 'Current account · ' + fmtAcct(ACCTS.current.number)]] } };
     }
     var ext = function (url) { try { window.open(url, '_blank'); } catch (e) {} };
     var enc = encodeURIComponent;
@@ -2490,8 +2599,7 @@ class Component extends DCLogic {
         { name: 'WhatsApp', sub: 'Send to a chat or group', mono: 'WA', bg: '#E5E7EB', fg: '#1F2937', go: function () { ext('https://wa.me/?text=' + enc(reqMsg)); set(reqDoneState('WhatsApp', '')); } },
         { name: 'SMS', sub: 'Send as a text message', mono: 'SMS', bg: '#DCEBFB', fg: '#0F3F66', go: function () { ext('sms:?&body=' + enc(reqMsg)); set(reqDoneState('SMS', '')); } },
         { name: 'Email', sub: 'Send to any email address', mono: '@', bg: '#E8E0F5', fg: '#3E2A6B', go: function () { ext('mailto:?subject=' + enc('Payment request from Aline Ingabire') + '&body=' + enc(reqMsg)); set(reqDoneState('Email', '')); } },
-        { name: 'Copy link', sub: 'Paste it anywhere', mono: 'LINK', bg: '#FDF0C2', fg: '#5C4300', go: function () { copyText(reqMsg, '', 'shareMsg'); set(reqDoneState('Link', '')); } },
-        { name: 'More options', sub: 'Use your phone\'s share menu', mono: '•••', bg: '#F3F6FA', fg: '#0F1B2D', go: function () { shareText('Payment request', reqMsg, 'shareMsg', ''); set(reqDoneState('Share menu', '')); } }
+        { name: 'Link', sub: 'Copy a payment link', mono: 'LINK', bg: '#FDF0C2', fg: '#5C4300', go: function () { copyText(reqMsg, '', 'shareMsg'); set(reqDoneState('Link', '')); } }
       ].map(function (c, i, a) { return Object.assign(c, { divider: i === a.length - 1 ? '0' : '1px solid #F0F1F3' }); }),
       pickerTitle: s.reqMode ? 'Request from' : 'Send money',
       openSend: function () { set({ overlay: 'sendPicker', ekStr: '', reqMode: false, prev: null }); }
@@ -2504,8 +2612,8 @@ class Component extends DCLogic {
     var iso = function (d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
     var NAV = {
       n1: function () { return { overlay: 'txn', txnId: 1, prev: 'notifs', receiptCopied: false, reported: false }; },
-      n2: function () { return { overlay: 'sendForm', prev: 'notifs', sendTo: 'c2', recipientPicked: true, toText: 'Divine Uwase', amountStr: '6000', noteText: 'Lunch on Friday', payMode: false, buyMode: false }; },
-      n3: function () { return { overlay: 'board', prev: 'notifs' }; },
+      n2: function () { return { overlay: 'sendForm', prev: 'notifs', sendTo: 'c2', recipientPicked: true, toText: 'Divine Uwase', amountStr: '6000', sendItems: [{ id: 1, desc: 'Lunch on Friday', amt: '6000' }], sendItemNext: 2, payMode: false, buyMode: false }; },
+      n3: function () { return { overlay: 'board', prev: 'notifs', groupId: 'g1' }; },
       n4: function () { return { overlay: null, tab: 'activity', range: 'custom', customFrom: iso(prevMonth), customTo: iso(pmEnd), rangeOpen: false }; },
       n5: function () { return { overlay: 'loan', prev: 'notifs', loanMode: owed > 0 ? 'repay' : 'borrow', loanInput: '' }; }
     };
@@ -2531,11 +2639,26 @@ class Component extends DCLogic {
       })
     });
 
+    // ---- send items
+    var updS = function (id, patch) { return sItems.map(function (it) { return it.id === id ? Object.assign({}, it, patch) : it; }); };
+    V2.sendItemsView = sItems.map(function (it, i) { return { n: String(i + 1), desc: it.desc || '', amtText: it.amt ? (parseInt(it.amt, 10) || 0).toLocaleString('en-US') : '',
+      onDesc: function (e) { set({ sendItems: updS(it.id, { desc: e.target.value.slice(0, 40) }) }); },
+      onAmt: function (e) { set({ sendItems: updS(it.id, { amt: digitsOf(e.target.value) }) }); },
+      remove: function () { set({ sendItems: sItems.filter(function (x) { return x.id !== it.id; }) }); } }; });
+    V2.addSendItem = function () { set({ sendItems: sItems.concat([{ id: s.sendItemNext || 1, desc: '', amt: '' }]), sendItemNext: (s.sendItemNext || 1) + 1 }); };
+    if (sItemsTotal > 0) { V2.sendHint = 'Total of your items'; V2.sendHintColor = '#586474'; }
+    // ---- buy provider picker
+    var buyItem = BUY.filter(function (b) { return b.id === s.buyItemId; })[0] || { name: '', providers: [] };
+    V2.isBuyProvider = ov === 'buyProvider'; V2.buyItem = buyItem;
+    V2.buyProviders = (buyItem.providers || []).map(function (pv) { return Object.assign({}, pv, { pick: function () { set({ sendTo: pv.id, amountStr: '', overlay: 'sendAmount', amountMode: 'send', payMode: true, buyMode: true, fromContacts: false, fromProvider: true }); } }); });
     // ---- back
     V2.back = function () {
-      var p = s.prev, ret = (p === 'notifs' || p === 'buy' || p === 'board') ? p : null;
+      var p = s.prev, ret = (p === 'notifs' || p === 'buy' || p === 'board' || p === 'groups') ? p : null;
       if (ov === 'notifs') { set({ overlay: null }); return; }
-      if (ov === 'move' || ov === 'acct' || ov === 'board' || ov === 'request' || ov === 'stmt' || ov === 'loan') { set({ overlay: ret, prev: null }); return; }
+      if (ov === 'buyProvider') { set({ overlay: 'buy' }); return; }
+      if (ov === 'board') { set({ overlay: p === 'groups' ? 'groups' : p === 'notifs' ? 'notifs' : null, prev: p === 'groups' ? null : null }); return; }
+      if (ov === 'groups') { set({ overlay: null, prev: null }); return; }
+      if (ov === 'move' || ov === 'acct' || ov === 'request' || ov === 'stmt' || ov === 'loan') { set({ overlay: ret, prev: ret === 'board' ? 'groups' : null }); return; }
       if (ov === 'loanTerms') { set({ overlay: 'loan' }); return; }
       if (ov === 'loanPlan') { set({ overlay: 'loanTerms' }); return; }
       if (ov === 'requestVia') { set({ overlay: 'request' }); return; }
