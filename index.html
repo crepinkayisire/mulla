@@ -704,6 +704,31 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <button onClick="{{acctBtn1}}" style="height: 52px; border: 0; border-radius: 26px; background: {{btnBg}}; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer; grid-column: {{acctBtn1Span}};">{{acctBtn1Label}}</button>
       <sc-if value="{{acctHasBtn2}}" hint-placeholder-val="{{ true }}"><button onClick="{{acctBtn2}}" style="height: 52px; border: 1.5px solid #C9D2DE; border-radius: 26px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 16px; cursor: pointer;">{{acctBtn2Label}}</button></sc-if>
     </div>
+    <div role="tablist" aria-label="Account" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 4px; border-radius: 14px; background: #EEF2F7;">
+      <button role="tab" aria-selected="{{acctTabA.sel}}" onClick="{{acctTabA.pick}}" style="height: 42px; border: 0; border-radius: 11px; background: {{acctTabA.bg}}; box-shadow: {{acctTabA.shadow}}; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer;">Activity</button>
+      <button role="tab" aria-selected="{{acctTabD.sel}}" onClick="{{acctTabD.pick}}" style="height: 42px; border: 0; border-radius: 11px; background: {{acctTabD.bg}}; box-shadow: {{acctTabD.shadow}}; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer;">Details</button>
+    </div>
+    <sc-if value="{{acctTabIsActivity}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column;">
+      <sc-for list="{{acctTxns}}" as="t" hint-placeholder-count="4">
+        <button onClick="{{t.open}}" aria-label="{{t.aria}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{t.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 12px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+          <span style="width: 40px; height: 40px; border-radius: 12px; background: {{t.iconBg}}; color: {{t.iconColor}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <sc-if value="{{t.isIn}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17"></path><path d="M16 17H7V8"></path></svg></sc-if>
+            <sc-if value="{{t.isOut}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></sc-if>
+            <sc-if value="{{t.isSave}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"></path><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg></sc-if>
+            <sc-if value="{{t.isLoan}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg></sc-if>
+          </span>
+          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
+            <span style="font-weight: 500; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.title}}</span>
+            <span style="font-weight: 600; font-size: 16px; color: {{t.amountColor}}; white-space: nowrap;">{{t.amountText}}</span>
+          </span>
+          <span style="font-size: 14px; color: #586474; white-space: nowrap; text-align: right; align-self: flex-start; padding-top: 2px;">{{t.sub}}</span>
+        </button>
+      </sc-for>
+      </div>
+      <sc-if value="{{acctTxnsEmpty}}" hint-placeholder-val="{{ false }}"><span style="text-align: center; padding: 24px 0; font-size: 16px; color: #6B7280;">No activity on this account yet.</span></sc-if>
+    </sc-if>
+    <sc-if value="{{acctTabIsDetails}}" hint-placeholder-val="{{ false }}">
     <sc-if value="{{acctIsLoan}}" hint-placeholder-val="{{ false }}">
       <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
         <sc-for list="{{loanTiles}}" as="lt" hint-placeholder-count="3">
@@ -733,6 +758,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
         </div>
       </sc-for>
     </div>
+    </sc-if>
     <sc-if value="{{acctMsgShow}}" hint-placeholder-val="{{ false }}"><span style="align-self: center; font-size: 15px; font-weight: 600; color: {{brand}};">{{acctMsg}}</span></sc-if>
   </div>
 </div>
@@ -2172,7 +2198,9 @@ var INIT = {
     { id: 5, kind: 'in', title: 'Salary', at: txAt(6, 7, 0), amount: 180000 },
     { id: 6, kind: 'out', title: 'To Divine Uwase', at: txAt(8, 12, 20), amount: -5000 },
     { id: 7, kind: 'in', title: 'From Jean Bosco Habimana', at: txAt(170, 16, 45), amount: 20000 },
-    { id: 8, kind: 'out', title: 'Mutuelle de Santé', at: txAt(400, 10, 0), amount: -3000 }
+    { id: 8, kind: 'out', title: 'Mutuelle de Santé', at: txAt(400, 10, 0), amount: -3000 },
+    { id: 9, kind: 'save', title: 'To Savings account', at: txAt(12, 19, 5), amount: -15000 },
+    { id: 10, kind: 'save', title: 'To Savings account', at: txAt(40, 8, 30), amount: -20000 }
   ]
 };
 var FEE_RATE = 0.03;
@@ -2621,7 +2649,7 @@ class Component extends DCLogic {
 
     // ---- navigation helpers
     var openMove = function (kind, acct, amt) { return function () { set({ overlay: 'move', prev: ov, moveKind: kind, moveAcct: acct, moveAmt: amt ? String(amt) : '', pin: '' }); }; };
-    var openAcct = function (k) { return function () { set({ overlay: 'acct', prev: ov, acctKey: k, acctMsg: '' }); }; };
+    var openAcct = function (k) { return function () { set({ overlay: 'acct', prev: ov, acctKey: k, acctMsg: '', acctTab: 'activity' }); }; };
     var openGroups = function () { set({ overlay: 'groups', prev: ov }); };
     var openBoard = function (gid) { return function () { set({ overlay: 'board', prev: ov === 'board' ? s.prev : ov, groupId: gid }); }; };
     var groupBtns = function (g) { return { topup: function () { set({ overlay: 'move', prev: ov, groupId: g.id, moveKind: 'topup', moveAcct: 'group', moveAmt: g.need ? String(g.need) : '', pin: '' }); },
@@ -2803,7 +2831,7 @@ class Component extends DCLogic {
     var qr = QR[ak] || QR.current;
     V2.isAcct = ov === 'acct';
     V2.acctView = { name: av.name, numberText: fmtAcct(av.number), qr: qr.d, qrBox: '0 0 ' + qr.n + ' ' + qr.n };
-    var acctPairs = [['Account name', 'Aline Ingabire'], ['Account type', av.type], ['Account number', fmtAcct(av.number)], ['eKash number', MY_EKASH], ['Bank/Wallet', 'Mulla'], ['Currency', 'RWF']];
+    var acctPairs = [['Account name', 'Aline Ingabire'], ['Account type', av.type], ['Account number', fmtAcct(av.number)], ['Currency', 'RWF']];
     if (ak === 'loan') acctPairs = acctPairs.concat([['You owe', fmtH(owed)], ['Loan limit', fmt(s.limit)], ['Next payment', loan ? fmt(Math.min(loan.installment, owed)) + ' · ' + loan.due : 'None']]);
     else acctPairs = acctPairs.concat([['Balance', fmtH(bal(ak))], ['Daily limit', 'RWF 1,000,000']]);
     acctPairs = acctPairs.concat([['Status', 'Active'], ['Opened', 'Wed, 12 Mar 2025']]);
@@ -3184,11 +3212,22 @@ class Component extends DCLogic {
       ['user', 'lock', 'bell', 'book', 'globe', 'help', 'shield'].forEach(function (k) { o['i_' + k] = k === r[0]; }); return o; });
     V2.logOut = function () { set({ profileMsg: 'Logging out is not part of this prototype' }); };
     V2.btnBg = BTN_BLUE;
+    var ak5 = s.acctKey || 'current', at5 = s.acctTab === 'details' ? 'details' : 'activity';
+    var acctTx = s.txns.filter(function (t) {
+      if (ak5 === 'savings') return /Savings account/.test(t.title) || t.from === 'Savings account';
+      if (ak5 === 'loan') return t.kind === 'loan' && !/^Loan from /.test(t.title);
+      return t.from !== 'Savings account';
+    });
+    V2.acctTxns = mapTxn(acctTx); V2.acctTxnsEmpty = acctTx.length === 0;
+    V2.acctTabIsActivity = at5 === 'activity'; V2.acctTabIsDetails = at5 === 'details';
+    V2.acctTabA = Object.assign(segOf(at5 === 'activity'), { pick: function () { set({ acctTab: 'activity' }); } });
+    V2.acctTabD = Object.assign(segOf(at5 === 'details'), { pick: function () { set({ acctTab: 'details' }); } });
     // ---- back
     V2.back = function () {
       var p = s.prev, ret = (p === 'notifs' || p === 'buy' || p === 'board' || p === 'groups' || p === 'acct') ? p : null;
       if (ov === 'notifs') { set({ overlay: s.prev === 'profile' ? 'profile' : null, prev: null }); return; }
       if (ov === 'profile') { set({ overlay: null }); return; }
+      if (ov === 'txn' && s.prev === 'acct') { set({ overlay: 'acct', prev: null }); return; }
       if (ov === 'buyProvider' || ov === 'svc' || ov === 'airtime') { set({ overlay: 'buy' }); return; }
       if (ov === 'ussd') { set({ overlay: 'airtime' }); return; }
       if (ov === 'groupNew') { set({ overlay: 'groups' }); return; }
