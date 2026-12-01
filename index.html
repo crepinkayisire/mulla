@@ -1874,6 +1874,10 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
         <span style="font-size: 15px; line-height: 1.5; color: #0F4C81; background: #E1EEFA; border-radius: 14px; padding: 12px 14px;">Thanks. Mulla support will contact you about this payment within 24 hours.</span>
       </sc-if>
     </div>
+    <div style="padding: 4px 20px 0;">
+      <button onClick="{{shareReceipt2}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: #0B95DC; color: #FFFFFF; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; font-family: inherit;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 8 5-5 5 5"></path><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg>Share</button>
+      <sc-if value="{{shareMsg}}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-top: 8px; text-align: center; font-size: 14px; color: #0F4C81;">{{shareMsg}}</span></sc-if>
+    </div>
     <div style="height: calc(16px + env(safe-area-inset-bottom));"></div>
   </div>
 </div>
@@ -2950,7 +2954,27 @@ var INIT = {
     { id: 7, kind: 'in', title: 'From Jean Bosco Habimana', at: txAt(170, 16, 45), amount: 20000 },
     { id: 8, kind: 'out', title: 'Mutuelle de Santé', at: txAt(400, 10, 0), amount: -3000 },
     { id: 9, kind: 'save', title: 'To Savings account', at: txAt(12, 19, 5), amount: -15000 },
-    { id: 10, kind: 'save', title: 'To Savings account', at: txAt(40, 8, 30), amount: -20000 }
+    { id: 10, kind: 'save', title: 'To Savings account', at: txAt(40, 8, 30), amount: -20000 },
+    { id: 11, kind: 'in', title: 'From Diane Ingabire', at: txAt(2, 12, 20), amount: 15000 },
+    { id: 12, kind: 'out', title: 'MTN Airtime', at: txAt(2, 8, 10), amount: -2000 },
+    { id: 13, kind: 'out', title: 'To Eric Mutabazi', at: txAt(3, 17, 45), amount: -25000 },
+    { id: 14, kind: 'out', title: 'Canal+ subscription', at: txAt(3, 20, 5), amount: -10000 },
+    { id: 15, kind: 'in', title: 'From Yvonne Umutoni', at: txAt(4, 13, 30), amount: 8000 },
+    { id: 16, kind: 'out', title: 'Water (WASAC)', at: txAt(7, 9, 15), amount: -6500 },
+    { id: 17, kind: 'loan', title: 'Loan repayment', at: txAt(8, 10, 0), amount: -17500 },
+    { id: 18, kind: 'out', title: 'To Olivier Habineza', at: txAt(8, 15, 25), amount: -5000 },
+    { id: 19, kind: 'save', title: 'Umuryango Family Fund', at: txAt(9, 7, 40), amount: -20000 },
+    { id: 20, kind: 'out', title: 'Simba Supermarket', at: txAt(10, 18, 55), amount: -23400 },
+    { id: 21, kind: 'in', title: 'From Innocent Kalisa', at: txAt(11, 11, 10), amount: 40000 },
+    { id: 22, kind: 'out', title: 'Internet bundle', at: txAt(13, 21, 0), amount: -5000 },
+    { id: 23, kind: 'out', title: 'To Fabrice Nkurunziza', at: txAt(14, 16, 35), amount: -7000 },
+    { id: 24, kind: 'out', title: 'Fuel – Merez', at: txAt(15, 8, 20), amount: -30000 },
+    { id: 25, kind: 'in', title: 'From Alice Mukamurenzi', at: txAt(16, 14, 50), amount: 12000 },
+    { id: 26, kind: 'save', title: 'Kigali Tech Circle', at: txAt(18, 9, 0), amount: -50000 },
+    { id: 27, kind: 'out', title: 'School fees', at: txAt(20, 10, 30), amount: -85000 },
+    { id: 28, kind: 'out', title: 'Electricity', at: txAt(22, 19, 10), amount: -8000 },
+    { id: 29, kind: 'in', title: 'Refund – RwandAir', at: txAt(25, 12, 0), amount: 22000 },
+    { id: 30, kind: 'out', title: 'To Jeanne Uwera', at: txAt(28, 17, 15), amount: -9000 }
   ]
 };
 var FEE_RATE = 0.03;
@@ -4114,7 +4138,7 @@ class Component extends DCLogic {
       if (c.isLoan) return Object.assign({}, c, { label: oweTotal > 0 ? 'You owe' : 'Loan limit', big: fmtH(oweTotal > 0 ? oweTotal : s.limit), details: V2.openBorrow });
       return c;
     });
-    V2.recentTxns = mapTxn(s.txns.slice(0, 12));
+    V2.recentTxns = mapTxn(s.txns.slice().sort(function (a, b) { return b.at - a.at; }).slice(0, 25));
     V2.showTabs = !ov || ov === 'more' || ov === 'txn' || ov === 'switchProfile';
     V2.isNotifs = ov === 'notifs' || (ov === 'txn' && s.prev === 'notifs');
     // account screen
@@ -4439,6 +4463,11 @@ class Component extends DCLogic {
       r: recPairs.map(function (r) { return [String(r[0]), String(r[1])]; }), i: (rc.items || []).map(function (it) { return [it.desc || 'Item', it.amt ? fmt(parseInt(it.amt, 10)) : '']; }), f: rc.ref || '' };
     var rcLink = receiptLink(rcPayload);
     if (ov === 'done' && typeof window !== 'undefined') window.__mullaReceipt = { key: rcLink, payload: rcPayload, link: rcLink };
+    if (ov === 'txn' && curTx && typeof window !== 'undefined') {
+      var txPayload = { t: tx.title, a: fmt(Math.abs(curTx.amount)), s: tx.status || 'Completed', r: tx.rows.map(function (r) { return [String(r.label), String(r.value)]; }), i: [], f: txRef(curTx) };
+      var txLink = receiptLink(txPayload);
+      window.__mullaReceipt = { key: txLink, payload: txPayload, link: txLink };
+    }
     V2.shareReceipt2 = function () { if (window.__mullaReceipt) self.shareReceiptImage(window.__mullaReceipt); };
     // online receipt view (#r=...)
     var rvData = (stage === 'receipt' && typeof location !== 'undefined') ? b64urlDecode(location.hash.slice(3)) : null;
