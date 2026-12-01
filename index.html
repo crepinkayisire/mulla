@@ -40,7 +40,8 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 #frame{width:390px;height:844px;border-radius:40px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 @media (max-width:500px){
   body{background:#F3F6FA}
-  html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
+  html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;min-height:100%;min-height:-webkit-fill-available}
+  #frame{bottom:calc(-1 * env(safe-area-inset-bottom)) !important;padding-bottom:env(safe-area-inset-bottom)}
   #frame.kb{bottom:auto}
   #app{display:block}
   #frame{border-radius:0;box-shadow:none;position:fixed;inset:0;width:auto;height:auto;box-sizing:border-box;padding-top:env(safe-area-inset-top);background:linear-gradient(to bottom,#1F86C6 0,#1F86C6 env(safe-area-inset-top),#FFFFFF env(safe-area-inset-top))}
@@ -2902,10 +2903,23 @@ function fmt(n) { return 'RWF ' + Math.round(Math.abs(n)).toLocaleString('en-US'
 class Component extends DCLogic {
   componentDidMount() {
     var self = this;
+    this.syncChrome();
     this._splashTimer = setTimeout(function () { var st = Object.assign({}, INIT, self.state || {}); if (st.stage === 'splash') self.setState({ stage: 'select' }); }, 1800);
   }
   componentWillUnmount() { clearTimeout(this._splashTimer); this.stopCam(); }
-  componentDidUpdate() { this.syncCam(); }
+  componentDidUpdate() { this.syncCam(); this.syncChrome(); }
+  syncChrome() {
+    if (typeof document === 'undefined') return;
+    var st = (this.state || {}).stage || INIT.stage;
+    var entry = st === 'splash' || st === 'select';
+    var top = entry ? '#3BB6F0' : st === 'pin' || st === 'signup' ? '#FFFFFF' : '#1F86C6';
+    var bottom = entry ? '#1670B0' : '#FFFFFF';
+    var key = top + bottom; if (this._chrome === key) return; this._chrome = key;
+    document.documentElement.style.background = bottom; document.body.style.background = bottom;
+    var f = document.getElementById('frame');
+    if (f && window.innerWidth <= 500) f.style.background = 'linear-gradient(to bottom, ' + top + ' 0, ' + top + ' env(safe-area-inset-top), ' + bottom + ' env(safe-area-inset-top))';
+    var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', top);
+  }
   syncCam() {
     var v = typeof document !== 'undefined' ? document.getElementById('mulla-cam') : null;
     if (v && !this._camOn) this.startCam(v); else if (!v && this._camOn) this.stopCam();
