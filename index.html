@@ -56,12 +56,12 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
   <div style="position: relative; overflow: hidden; padding: 20px 20px 52px; color: #FFFFFF; display: flex; flex-direction: column; gap: 24px;">
     <svg width="390" height="520" viewBox="0 0 390 520" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2" aria-hidden="true" style="position: absolute; left: 0; top: 0; pointer-events: none;"><path d="M-20 70 C 80 20, 160 120, 260 60 S 400 40, 420 90"></path><path d="M-20 170 C 90 120, 170 220, 270 160 S 400 140, 420 190"></path><path d="M-20 250 C 100 210, 200 290, 300 240 S 400 230, 420 260"></path><path d="M-20 360 C 90 320, 190 400, 290 350 S 400 330, 420 380"></path><path d="M-20 460 C 100 420, 200 500, 300 450 S 400 440, 420 470"></path></svg>
     <div style="position: relative; display: flex; align-items: center; gap: 12px;">
-      <button onClick="{{openProfile}}" aria-label="My account and settings" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; border-radius: 13px; cursor: pointer; flex-shrink: 0;"><img src="logos/mulla.webp" alt="" style="width: 44px; height: 44px; border-radius: 13px; box-shadow: 0 2px 8px rgba(8, 40, 80, 0.25), 0 0 0 1.5px rgba(255, 255, 255, 0.85);"></button>
-      <span style="font-weight: 600; font-size: 21px;">Muraho, {{greetName}}</span>
+      <img src="logos/mulla.webp" alt="Mulla" style="width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0; box-shadow: 0 2px 8px rgba(8, 40, 80, 0.25), 0 0 0 1.5px rgba(255, 255, 255, 0.85);">
+      <span style="font-weight: 600; font-size: 21px;">👋 {{greetName}}</span>
       <span style="flex: 1;"></span>
-      <button onClick="{{openNotifs}}" aria-label="{{notifAria}}" style="position: relative; width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid rgba(255,255,255,0.9); background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"></path></svg>
-        <sc-if value="{{hasUnread}}"><span style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; border-radius: 9px; background: #C62828; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{unreadCount}}</span></sc-if>
+      <button onClick="{{openProfile}}" aria-label="{{acctBtnAria}}" style="position: relative; width: 44px; height: 44px; border-radius: 15px; box-sizing: border-box; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg>
+        <sc-if value="{{hasUnread}}"><span style="position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; border-radius: 9px; background: #C62828; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{unreadCount}}</span></sc-if>
       </button>
     </div>
     <div style="position: relative; margin: 0 -20px; display: flex; flex-direction: column; gap: 12px;">
@@ -283,7 +283,10 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <span style="font-weight: 600; font-size: 17px;">{{outText}}</span>
     </div>
   </div>
-  <button onClick="{{openStmt}}" style="height: 50px; border: 1.5px solid #C9D2DE; border-radius: 16px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Download statement</button>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+    <button onClick="{{openStmt}}" style="height: 50px; padding: 0 6px; white-space: nowrap; border: 0; border-radius: 16px; background: {{btnBg}}; color: #FFFFFF; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">Download statement</button>
+    <button onClick="{{openAnalytics}}" style="height: 50px; padding: 0 6px; white-space: nowrap; border: 1.5px solid #C9D2DE; border-radius: 16px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">View analytics</button>
+  </div>
   <sc-if value="{{actEmpty}}" hint-placeholder-val="{{ false }}"><span style="text-align: center; padding: 20px 0; font-size: 16px; color: #6B7280;">No transactions in this period.</span></sc-if>
   <div style="background: #FFFFFF; border: 1px solid #E0E6EE; border-radius: 20px; padding: 4px 16px;">
     <sc-for list="{{allTxns}}" as="t" hint-placeholder-count="6">
@@ -1390,6 +1393,49 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       </div>
     </div>
     <button onClick="{{logOut}}" style="flex-shrink: 0; height: 52px; border: 1.5px solid #F3C7C3; border-radius: 16px; background: #FFFFFF; color: #B42318; font-weight: 600; font-size: 16px; cursor: pointer;">Log out</button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{isAnalytics}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Analytics</span>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <span style="font-size: 15px; color: #6B7280;">{{anRange}}</span>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+      <div style="border-radius: 16px; padding: 14px; background: #E1EEFA; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 14px; color: #0F4C81;">Money in</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; color: #0F4C81;">{{anIn}}</span></div>
+      <div style="border-radius: 16px; padding: 14px; background: #FDE7E5; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 14px; color: #8A1C12;">Money out</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; color: #8A1C12;">{{anOut}}</span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px; border: 1px solid #E5E7EB;">
+      <span style="font-weight: 700; font-size: 17px;">Where your money went</span>
+      <sc-for list="{{anCats}}" as="c" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <div style="display: flex; justify-content: space-between; font-size: 15px;"><span style="display: flex; align-items: center; gap: 8px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{c.color}};"></span>{{c.name}}</span><span style="font-weight: 600;">{{c.amount}} · {{c.pctText}}</span></div>
+          <div style="height: 10px; border-radius: 5px; background: #EEF2F7; overflow: hidden;"><div style="height: 10px; border-radius: 5px; background: {{c.color}}; width: {{c.pct}};"></div></div>
+        </div>
+      </sc-for>
+      <sc-if value="{{anNoOut}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #6B7280;">No spending in this period.</span></sc-if>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px; border: 1px solid #E5E7EB;">
+      <span style="font-weight: 700; font-size: 17px;">Where your money came from</span>
+      <sc-for list="{{anSrc}}" as="c" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <div style="display: flex; justify-content: space-between; font-size: 15px;"><span>{{c.name}}</span><span style="font-weight: 600;">{{c.amount}}</span></div>
+          <div style="height: 10px; border-radius: 5px; background: #EEF2F7; overflow: hidden;"><div style="height: 10px; border-radius: 5px; background: #0B95DC; width: {{c.pct}};"></div></div>
+        </div>
+      </sc-for>
+      <sc-if value="{{anNoIn}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #6B7280;">No money in during this period.</span></sc-if>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 20px; border: 1px solid #E5E7EB;">
+      <span style="font-weight: 700; font-size: 17px;">Top people you paid</span>
+      <sc-for list="{{anPeople}}" as="c" hint-placeholder-count="3">
+        <div style="display: flex; justify-content: space-between; font-size: 15px; padding: 6px 0; border-bottom: {{c.divider}};"><span>{{c.name}}</span><span style="font-weight: 600;">{{c.amount}}</span></div>
+      </sc-for>
+      <sc-if value="{{anNoPeople}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #6B7280;">You didn't send money to anyone in this period.</span></sc-if>
+    </div>
   </div>
 </div>
 </sc-if>
@@ -3268,7 +3314,7 @@ class Component extends DCLogic {
     V2.profileMsg = s.profileMsg || ''; V2.profileMsgShow = !!s.profileMsg;
     V2.copyProfileAcct = function () { copyText(ACCTS.current.number, 'Account number copied', 'profileMsg'); };
     var soon = function (what) { return function () { set({ profileMsg: what + ' is coming soon in this prototype' }); }; };
-    var SROWS = [['user', 'Personal details', ''], ['lock', 'Change PIN', ''], ['shield', 'Security', 'Face ID on'], ['bell', 'Notifications', 'On'], ['book', 'Saved numbers', ''], ['globe', 'Language', s.lang === 'rw' ? 'Kinyarwanda' : 'English'], ['help', 'Help and support', '']];
+    var SROWS = [['user', 'Personal details', ''], ['lock', 'Change PIN', ''], ['shield', 'Security', 'Face ID on'], ['bell', 'Notifications', unread ? unread + ' new' : 'On'], ['book', 'Saved numbers', ''], ['globe', 'Language', s.lang === 'rw' ? 'Kinyarwanda' : 'English'], ['help', 'Help and support', '']];
     V2.settingsRows = SROWS.map(function (r, i) { var o = { label: r[1], value: r[2], divider: i === SROWS.length - 1 ? '0' : '1px solid #F0F1F3',
       go: r[0] === 'globe' ? function () { set({ lang: s.lang === 'rw' ? 'en' : 'rw', profileMsg: '' }); } : r[0] === 'bell' ? function () { set({ overlay: 'notifs', prev: 'profile' }); } : soon(r[1]) };
       ['user', 'lock', 'bell', 'book', 'globe', 'help', 'shield'].forEach(function (k) { o['i_' + k] = k === r[0]; }); return o; });
@@ -3321,11 +3367,33 @@ class Component extends DCLogic {
       forgotPin: function () { set({ loginErr: 'We\'ve sent a reset code to your phone' }); },
       greetName: lu.first
     });
+    // analytics (uses the Activity time range)
+    var cats = {}, srcs = {}, people = {}, aIn = 0, aOut = 0;
+    var catOf = function (t) { if (t.kind === 'save') return 'Savings'; if (t.kind === 'loan') return 'Loan repayments'; if (/^To /.test(t.title)) return 'Transfers'; if (/^Airtime/.test(t.title)) return 'Airtime and data'; if (/^Withdraw/.test(t.title)) return 'Withdrawals'; return 'Bills and purchases'; };
+    var srcOf = function (t) { if (t.kind === 'loan') return 'Loans'; if (/^Top-up/.test(t.title)) return 'Top-ups'; if (/Salary/.test(t.title)) return 'Salary'; if (/^From Savings/.test(t.title)) return 'From savings'; return 'Money received'; };
+    fTx.forEach(function (t) {
+      if (t.amount < 0) { var c = catOf(t); cats[c] = (cats[c] || 0) - t.amount; aOut -= t.amount; if (/^To /.test(t.title) && !/Savings account/.test(t.title)) { var nm = t.title.slice(3); people[nm] = (people[nm] || 0) - t.amount; } }
+      else { var r = srcOf(t); srcs[r] = (srcs[r] || 0) + t.amount; aIn += t.amount; }
+    });
+    var CAT_COL = { 'Transfers': '#2F80ED', 'Bills and purchases': '#E67E22', 'Savings': '#8E44AD', 'Loan repayments': '#E8505B', 'Airtime and data': '#FF7A45', 'Withdrawals': '#1AA7EC' };
+    var sortObj = function (o) { return Object.keys(o).map(function (k) { return [k, o[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); };
+    var catList = sortObj(cats), srcList = sortObj(srcs), pplList = sortObj(people).slice(0, 5);
+    var maxIn = srcList.length ? srcList[0][1] : 1;
+    Object.assign(V2, {
+      isAnalytics: ov === 'analytics', openAnalytics: function () { set({ overlay: 'analytics', prev: null, rangeOpen: false }); },
+      anRange: (RANGE_LABELS[range] || '') + (range === 'custom' && (s.customFrom || s.customTo) ? ' · ' + (s.customFrom || '…') + ' to ' + (s.customTo || '…') : ''),
+      anIn: fmt(aIn), anOut: fmt(aOut),
+      anCats: catList.map(function (c) { var pc = aOut ? Math.round(c[1] / aOut * 100) : 0; return { name: c[0], amount: fmt(c[1]), pct: pc + '%', pctText: pc + '%', color: CAT_COL[c[0]] || '#2F80ED' }; }), anNoOut: catList.length === 0,
+      anSrc: srcList.map(function (c) { return { name: c[0], amount: fmt(c[1]), pct: Math.round(c[1] / maxIn * 100) + '%' }; }), anNoIn: srcList.length === 0,
+      anPeople: pplList.map(function (c, i) { return { name: c[0], amount: fmt(c[1]), divider: i === pplList.length - 1 ? '0' : '1px solid #F0F1F3' }; }), anNoPeople: pplList.length === 0,
+      acctBtnAria: unread ? 'My account and settings, ' + unread + ' unread notifications' : 'My account and settings'
+    });
     // ---- back
     V2.back = function () {
       var p = s.prev, ret = (p === 'notifs' || p === 'buy' || p === 'board' || p === 'groups' || p === 'acct') ? p : null;
       if (ov === 'notifs') { set({ overlay: s.prev === 'profile' ? 'profile' : null, prev: null }); return; }
       if (ov === 'profile') { set({ overlay: null }); return; }
+      if (ov === 'analytics') { set({ overlay: null }); return; }
       if (ov === 'txn' && s.prev === 'acct') { set({ overlay: 'acct', prev: null }); return; }
       if (ov === 'buyProvider' || ov === 'svc' || ov === 'airtime') { set({ overlay: 'buy' }); return; }
       if (ov === 'ussd') { set({ overlay: 'airtime' }); return; }
