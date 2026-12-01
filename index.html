@@ -1045,36 +1045,47 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
     <span style="flex: 1; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 22px;">{{bd.name}}</span>
   </div>
-  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
-    <div style="border-radius: 22px; padding: 16px; border: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 12px;">
-      <div style="display: flex; align-items: center; gap: 12px;">
-        <span style="width: 44px; height: 44px; border-radius: 22px; background: {{brand}}; color: #FFFFFF; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center;">#{{bd.rank}}</span>
-        <span style="display: flex; flex-direction: column; gap: 2px; flex: 1;">
-          <span style="font-size: 14px; color: #6B7280;">You've saved</span>
-          <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 24px;">{{bd.savedText}}</span>
-        </span>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <div style="flex-shrink: 0; border-radius: 22px; padding: 18px; border: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 4px;">
+      <span style="font-size: 14px; color: #6B7280;">{{bd2.label}}</span>
+      <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -1px;">{{bd2.amount}}</span>
+      <div style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+        <button onClick="{{bd.b1}}" disabled="{{bd.b1Off}}" style="height: 46px; border: 0; border-radius: 23px; background: {{btnBg}}; color: #FFFFFF; font-weight: 700; font-size: 15px; cursor: pointer; opacity: {{bd.b1Op}};">{{bd.b1Label}}</button>
+        <button onClick="{{bd.b2}}" disabled="{{bd.b2Off}}" style="height: 46px; border: 1.5px solid #C9D2DE; border-radius: 23px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer; opacity: {{bd.b2Op}};">{{bd.b2Label}}</button>
       </div>
-      <div style="display: flex; justify-content: space-between; font-size: 14px; color: #6B7280;"><span>This month</span><span style="font-weight: 600; color: #0F1B2D;">{{bd.monthText}}</span></div>
-      <div style="height: 8px; border-radius: 4px; background: #EEF2F7; overflow: hidden;"><div style="height: 8px; border-radius: 4px; background: {{brand}}; width: {{bd.pct}};"></div></div>
-      <span style="font-size: 14px; color: #6B7280;">{{bd.borrowLine}}</span>
-        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
-          <button onClick="{{bd.b1}}" disabled="{{bd.b1Off}}" style="height: 46px; border: 0; border-radius: 23px; background: {{btnBg}}; color: #FFFFFF; font-weight: 700; font-size: 15px; cursor: pointer; opacity: {{bd.b1Op}};">{{bd.b1Label}}</button>
-          <button onClick="{{bd.b2}}" disabled="{{bd.b2Off}}" style="height: 46px; border: 1.5px solid #C9D2DE; border-radius: 23px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer; opacity: {{bd.b2Op}};">{{bd.b2Label}}</button>
+    </div>
+    <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Payment requests</span>
+    <sc-if value="{{bdHasReqs}}" hint-placeholder-val="{{ true }}">
+    <div style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 14px;">
+      <sc-for list="{{bdReqs}}" as="q" hint-placeholder-count="2">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: {{q.divider}};">
+          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><span style="font-weight: 600; font-size: 16px;">{{q.title}}</span><span style="font-size: 14px; color: {{q.dueColor}};">{{q.due}}</span></span>
+          <span style="font-weight: 700; font-size: 16px; white-space: nowrap;">{{q.amt}}</span>
+          <button onClick="{{q.pay}}" style="height: 38px; padding: 0 16px; border: 0; border-radius: 19px; background: {{btnBg}}; color: #FFFFFF; font-weight: 700; font-size: 14px; cursor: pointer;">Pay</button>
         </div>
+      </sc-for>
     </div>
-    <div style="display: flex; flex-direction: column; gap: 8px;">
-      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Leaderboard</span>
-      <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 14px;">
-        <sc-for list="{{board}}" as="m" hint-placeholder-count="6">
-          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: {{m.divider}}; background: {{m.rowBg}}; margin: 0 -4px; border-radius: {{m.radius}};">
-            <span style="width: 22px; text-align: center; font-weight: 800; font-size: 15px; color: {{m.rankColor}};">{{m.rank}}</span>
-            <span style="width: 36px; height: 36px; border-radius: 18px; background: {{m.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0;">{{m.short}}</span>
-            <span style="flex: 1; min-width: 0; font-weight: {{m.weight}}; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{m.name}}</span>
-            <span style="font-weight: 600; font-size: 15px; white-space: nowrap;">{{m.totalText}}</span>
-          </div>
-        </sc-for>
-      </div>
+    </sc-if>
+    <sc-if value="{{bdNoReqs}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #6B7280;">No payment requests. You're up to date.</span></sc-if>
+    <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Your payments</span>
+    <div style="display: flex; flex-direction: column;">
+      <sc-for list="{{bdHist}}" as="t" hint-placeholder-count="3">
+        <button onClick="{{t.open}}" aria-label="{{t.aria}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{t.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 12px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+          <span style="width: 40px; height: 40px; border-radius: 12px; background: {{t.iconBg}}; color: {{t.iconColor}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <sc-if value="{{t.isIn}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17"></path><path d="M16 17H7V8"></path></svg></sc-if>
+            <sc-if value="{{t.isOut}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></sc-if>
+            <sc-if value="{{t.isSave}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"></path><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg></sc-if>
+            <sc-if value="{{t.isLoan}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg></sc-if>
+          </span>
+          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
+            <span style="font-weight: 500; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.title}}</span>
+            <span style="font-weight: 600; font-size: 16px; color: {{t.amountColor}}; white-space: nowrap;">{{t.amountText}}</span>
+          </span>
+          <span style="font-size: 14px; color: #586474; white-space: nowrap; text-align: right; align-self: flex-start; padding-top: 2px;">{{t.sub}}</span>
+        </button>
+      </sc-for>
     </div>
+    <sc-if value="{{bdHistEmpty}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #6B7280;">No payments yet.</span></sc-if>
   </div>
 </div>
 </sc-if>
@@ -1664,26 +1675,22 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
   </div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 18px;">
     <div style="flex-shrink: 0; border-radius: 24px; padding: 20px; background: #FFFFFF; border: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 4px;">
-      <span style="font-size: 14px; color: #6B7280;">{{glSum.label}}</span>
-      <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -1px;">{{glSum.amount}}</span>
-      <span style="font-size: 14px; color: #6B7280;">{{glSum.sub}}</span>
+      <span style="font-size: 14px; color: #6B7280;">Borrowed across your groups</span>
+      <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -1px;">{{gLoanTotal}}</span>
+      <span style="font-size: 14px; color: #6B7280;">{{gLoanSub}}</span>
     </div>
     <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Your groups</span>
-    <sc-for list="{{glGroups}}" as="g" hint-placeholder-count="3">
-      <button onClick="{{g.open}}" style="width: 100%; text-align: left; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; cursor: pointer; color: #0F1B2D; font-family: inherit; flex-shrink: 0; border: 1px solid #E5E7EB; border-radius: 20px; padding: 16px; flex-direction: column; align-items: stretch; gap: 10px;">
-        <span style="display: flex; align-items: center; gap: 12px;">
-          <span style="width: 44px; height: 44px; border-radius: 14px; background: {{g.bg}}; color: {{g.fg}}; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{g.mono}}</span>
-          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><span style="font-weight: 700; font-size: 16px;">{{g.name}}</span><span style="font-size: 14px; color: #6B7280;">{{g.label}}</span></span>
+    <div style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 14px;">
+      <sc-for list="{{gSimpleLoan}}" as="g" hint-placeholder-count="3">
+        <button onClick="{{g.open}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{g.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 13px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+          <span style="width: 40px; height: 40px; border-radius: 12px; background: {{g.bg}}; color: {{g.fg}}; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{g.mono}}</span>
+          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><span style="font-weight: 600; font-size: 16px; line-height: 1.3;">{{g.name}}</span><span style="font-size: 14px; color: {{g.subColor}};">{{g.sub}}</span></span>
+          <span style="font-weight: 700; font-size: 16px; white-space: nowrap;">{{g.amt}}</span>
           <span style="color: #9AA6B5;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span>
-        </span>
-        <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 24px;">{{g.amount}}</span>
-        <span style="display: flex; flex-direction: column; gap: 6px;">
-          <span style="display: block; height: 6px; border-radius: 3px; background: #EEF2F7; overflow: hidden;"><span style="display: block; height: 6px; border-radius: 3px; background: {{g.barColor}}; width: {{g.pct}};"></span></span>
-          <span style="font-size: 14px; color: #6B7280;">{{g.sub}}</span>
-        </span>
-      </button>
-    </sc-for>
-    <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Borrowing and repayments</span>
+        </button>
+      </sc-for>
+    </div>
+    <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">All group loan payments</span>
     <div style="display: flex; flex-direction: column;">
       <sc-for list="{{loanGHist}}" as="t" hint-placeholder-count="3">
         <button onClick="{{t.open}}" aria-label="{{t.aria}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{t.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 12px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;">
@@ -1748,27 +1755,23 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
   </div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 18px;">
     <div style="flex-shrink: 0; border-radius: 24px; padding: 20px; background: #FFFFFF; border: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 4px;">
-      <span style="font-size: 14px; color: #6B7280;">Saved across your groups</span>
+      <span style="font-size: 14px; color: #6B7280;">Contributed across your groups</span>
       <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -1px;">{{groupTotalText}}</span>
       <span style="font-size: 14px; color: #6B7280;">{{groupCountText}}</span>
     </div>
     <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Your groups</span>
-      <sc-for list="{{groupCards}}" as="g" hint-placeholder-count="3">
-        <button onClick="{{g.open}}" style="width: 100%; text-align: left; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; cursor: pointer; color: #0F1B2D; font-family: inherit; flex-shrink: 0; border: 1px solid #E5E7EB; border-radius: 20px; padding: 16px; flex-direction: column; align-items: stretch; gap: 12px;">
-          <span style="display: flex; align-items: center; gap: 12px;">
-            <span style="width: 44px; height: 44px; border-radius: 14px; background: {{g.bg}}; color: {{g.fg}}; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{g.mono}}</span>
-            <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><span style="font-weight: 700; font-size: 17px;">{{g.name}}</span><span style="font-size: 14px; color: #6B7280;">{{g.cadence}}</span></span>
-            <span style="color: #9AA6B5;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span>
-          </span>
-          <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 24px;">{{g.savedText}}</span>
-          <span style="display: flex; flex-direction: column; gap: 6px;">
-            <span style="display: block; height: 6px; border-radius: 3px; background: #EEF2F7; overflow: hidden;"><span style="display: block; height: 6px; border-radius: 3px; background: {{btnBg}}; width: {{g.pct}};"></span></span>
-            <span style="font-size: 14px; color: #6B7280;">This month · {{g.monthText}}</span>
-          </span>
+      <div style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 14px;">
+      <sc-for list="{{gSimpleSave}}" as="g" hint-placeholder-count="3">
+        <button onClick="{{g.open}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{g.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 13px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+          <span style="width: 40px; height: 40px; border-radius: 12px; background: {{g.bg}}; color: {{g.fg}}; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{g.mono}}</span>
+          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><span style="font-weight: 600; font-size: 16px; line-height: 1.3;">{{g.name}}</span><span style="font-size: 14px; color: {{g.subColor}};">{{g.sub}}</span></span>
+          <span style="font-weight: 700; font-size: 16px; white-space: nowrap;">{{g.amt}}</span>
+          <span style="color: #9AA6B5;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span>
         </button>
       </sc-for>
+    </div>
       <button onClick="{{openGroupNew}}" style="flex-shrink: 0; height: 52px; border-radius: 16px; border: 1.5px dashed #9AA6B5; background: transparent; color: {{btnBg}}; font-weight: 700; font-size: 16px; cursor: pointer;">+ Create a group</button>
-    <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Group savings history</span>
+    <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">All group payments</span>
     <div style="display: flex; flex-direction: column;">
       <sc-for list="{{savGHist}}" as="t" hint-placeholder-count="3">
         <button onClick="{{t.open}}" aria-label="{{t.aria}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{t.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 12px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;">
@@ -2831,6 +2834,11 @@ var GROUP_MEMBERS = [
   { name: 'Olivier Habineza', short: 'OH', bg: '#E5E7EB', total: 30000, month: 0 },
   { name: 'Yvonne Umutoni', short: 'YU', bg: '#FDF0C2', total: 27000, month: 10000 }
 ];
+var GROUP_REQS = [
+  { id: 'q1', gid: 'g1', title: 'Weekly contribution · week 49', amount: 10000, due: 'Fri, 5 Dec', late: false },
+  { id: 'q2', gid: 'g3', title: 'November contribution', amount: 50000, due: 'Sun, 30 Nov', late: true },
+  { id: 'q3', gid: 'g2', title: 'December contribution', amount: 20000, due: 'Wed, 31 Dec', late: false }
+];
 var GROUPS = [
   { id: 'g1', name: 'Abaturanyi Savings', mono: 'AS', bg: '#E8E0F5', fg: '#3E2A6B', cadence: '12 members · RWF 10,000 weekly', target: 40000, number: '44109035', members: GROUP_MEMBERS },
   { id: 'g2', name: 'Umuryango Family Fund', mono: 'UF', bg: '#FDF0C2', fg: '#5C4300', cadence: '6 members · RWF 20,000 monthly', target: 20000, saved: 60000, month: 20000, number: '44109047',
@@ -2935,7 +2943,7 @@ var INIT = {
   stmtPeriod: 'month', stmtFrom: '', stmtTo: '', stmtDest: 'download', stmtEmail: '', stmtWa: '', stmtFormat: 'pdf',
   reqAmt: '', reqItems: [], reqNote: '', reqMode: false, reqNext: 1, notifRead: {},
   loanMode: 'borrow', loanInput: '', termsOk: false, planTerm: 1,
-  groupsState: { g2: { debt: 30000, debtDue: 'Fri, 18 Dec' } }, groupId: 'g1', customGroups: [], svcId: 'internet', svcProv: '', svcField: '', svcPkg: -1, svcAmt: '', svcSave: false, svcSaveLabel: '', savedAccts: null, airFor: 'me', airNum: '', airTab: 'airtime', airAmt: '', airPack: 0, ussdCopied: false,
+  groupsState: { g2: { debt: 30000, debtDue: 'Fri, 18 Dec' } }, gReqPaid: {}, payReq: null, groupId: 'g1', customGroups: [], svcId: 'internet', svcProv: '', svcField: '', svcPkg: -1, svcAmt: '', svcSave: false, svcSaveLabel: '', savedAccts: null, airFor: 'me', airNum: '', airTab: 'airtime', airAmt: '', airPack: 0, ussdCopied: false,
   gnName: '', gnGoal: '', gnEach: '', gnCadence: 'monthly', gnMembers: {}, moveKind: 'topup', moveAcct: 'current', moveAmt: '', acctKey: 'current', acctMsg: '', groupMonth: 20000,
 
   activeCard: 'current', personalSaved: 85000, payMode: false,
@@ -2977,7 +2985,10 @@ var INIT = {
     { id: 27, kind: 'out', title: 'School fees', at: txAt(20, 10, 30), amount: -85000 },
     { id: 28, kind: 'out', title: 'Electricity', at: txAt(22, 19, 10), amount: -8000 },
     { id: 29, kind: 'in', title: 'Refund – RwandAir', at: txAt(25, 12, 0), amount: 22000 },
-    { id: 30, kind: 'out', title: 'To Jeanne Uwera', at: txAt(28, 17, 15), amount: -9000 }
+    { id: 30, kind: 'out', title: 'To Jeanne Uwera', at: txAt(28, 17, 15), amount: -9000 },
+    { id: 31, kind: 'loan', title: 'Loan from Umuryango Family Fund', at: txAt(17, 11, 20), amount: 30000 },
+    { id: 32, kind: 'loan', title: 'Repaid Kigali Tech Circle', at: txAt(45, 9, 40), amount: -40000 },
+    { id: 33, kind: 'loan', title: 'Loan from Kigali Tech Circle', at: txAt(74, 14, 5), amount: 40000 }
   ]
 };
 var FEE_RATE = 0.03;
@@ -3617,6 +3628,7 @@ class Component extends DCLogic {
         else if (mk === 'gborrow') { upd.balance = s.balance + mAmt; cg.debt = (curGroup.debt || 0) + mAmt; cg.debtDue = shortDay(addDays(30)); gs[curGroup.id] = cg; upd.groupsState = gs; add = self.addTxn(s, 'loan', 'Loan from ' + curGroup.name, mAmt); }
         else if (ma === 'current') { upd.balance = s.balance - mAmt; add = self.addTxn(s, 'out', 'Withdraw to MTN MoMo', -mAmt); }
         else { upd.personalSaved = s.personalSaved - mAmt; upd.balance = s.balance + mAmt; add = self.addTxn(s, 'in', 'From Savings account', mAmt); }
+        if (s.payReq) { var prq = Object.assign({}, s.gReqPaid || {}); prq[s.payReq] = true; upd.gReqPaid = prq; upd.payReq = null; }
         set(Object.assign(upd, add, base)); return;
       }
       if (ck === 'loanRepay' && loan) {
@@ -4461,6 +4473,31 @@ class Component extends DCLogic {
         b1Label: 'Top up', b1: mv7('topup', cg7.need || ''), b1Off: false, b1Op: '1',
         b2Label: 'Withdraw', b2: mv7('gwithdraw'), b2Off: cg7.saved <= 0, b2Op: cg7.saved > 0 ? '1' : '0.4'
       });
+    // ---- simple group pages
+    var reqsFor = function (g, ctx) {
+      if (ctx === 'loan') return (g.debt || 0) > 0 ? [{ id: 'loan-' + g.id, title: 'Loan repayment', amount: g.debt, due: g.debtDue || 'End of month', late: false, kind: 'grepay' }] : [];
+      return GROUP_REQS.filter(function (q) { return q.gid === g.id && !(s.gReqPaid || {})[q.id]; }).map(function (q) { return Object.assign({ kind: 'topup' }, q); });
+    };
+    var histFor = function (g, ctx) { return s.txns.filter(function (t) { return ctx === 'loan' ? (t.title === 'Repaid ' + g.name || t.title === 'Loan from ' + g.name) : (t.title === g.name || t.title === 'From ' + g.name); }).sort(function (a, b) { return b.at - a.at; }); };
+    var simple = function (ctx) { return GLIST.map(function (g, i) {
+      var n = reqsFor(g, ctx).length, owes = (g.debt || 0) > 0;
+      return { name: g.name, mono: g.mono, bg: g.bg, fg: g.fg, divider: i === GLIST.length - 1 ? '0' : '1px solid #F0F1F3',
+        amt: fmt(ctx === 'loan' ? (g.debt || 0) : g.saved),
+        sub: ctx === 'loan' ? (owes ? 'Repay by ' + (g.debtDue || 'end of month') : 'No loan') : (n ? n + ' payment request' + (n > 1 ? 's' : '') : 'Up to date'),
+        subColor: (ctx === 'loan' ? owes : n) ? '#8A5A00' : '#6B7280',
+        open: function () { set({ overlay: 'board', prev: ctx === 'loan' ? 'loanG' : 'savG', boardFrom: ctx === 'loan' ? 'loanG' : 'savG', groupId: g.id, boardCtx: ctx }); } }; }); };
+    V2.gSimpleSave = simple('save'); V2.gSimpleLoan = simple('loan');
+    V2.gLoanTotal = fmtH(gDebt); V2.gLoanSub = GLIST.filter(function (g) { return (g.debt || 0) > 0; }).length + ' of ' + GLIST.length + ' groups with a loan';
+    var bReqs = reqsFor(cg7, bctx);
+    V2.bdReqs = bReqs.map(function (q, i) { return { title: q.title, amt: fmt(q.amount), due: q.late ? 'Overdue · was due ' + q.due : 'Due ' + q.due, dueColor: q.late ? '#B42318' : '#6B7280', divider: i === bReqs.length - 1 ? '0' : '1px solid #F0F1F3',
+      pay: function () { set({ overlay: 'move', prev: 'board', groupId: cg7.id, moveKind: q.kind, moveAcct: 'group', moveAmt: String(q.amount), pin: '', payReq: q.kind === 'topup' ? q.id : null }); } }; });
+    V2.bdHasReqs = bReqs.length > 0; V2.bdNoReqs = bReqs.length === 0;
+    var bH = histFor(cg7, bctx); V2.bdHist = mapTxn(bH); V2.bdHistEmpty = bH.length === 0;
+    V2.bd2 = bctx === 'loan' ? { label: 'You owe', amount: fmtH(cg7.debt || 0) } : { label: "You've contributed", amount: fmtH(cg7.saved) };
+    V2.bd = Object.assign({}, V2.bd, bctx === 'save' ? { b1: function () { set({ overlay: 'move', prev: 'board', groupId: cg7.id, moveKind: 'topup', moveAcct: 'group', moveAmt: '', pin: '', payReq: null }); } } : {});
+    if (V2.hubCards && V2.hubCards[1] && ak6 === 'savings') { var nReq = GLIST.reduce(function (n, g) { return n + reqsFor(g, 'save').length; }, 0);
+      V2.hubCards = [V2.hubCards[0], Object.assign({}, V2.hubCards[1], { label: 'Total contributed', sub: GLIST.length + ' groups · ' + (nReq ? nReq + ' payment request' + (nReq > 1 ? 's' : '') : 'up to date') })]; }
+    if (V2.hubCards && V2.hubCards[1] && ak6 === 'loan') V2.hubCards = [V2.hubCards[0], Object.assign({}, V2.hubCards[1], { label: 'Borrowed across your groups', amount: fmtH(gDebt), sub: gDebt > 0 ? 'Repayment due ' + (nextGDue || 'soon') : 'No group loans right now' })];
     V2.cards = (V2.cards || []).map(function (c) {
       var k = c.isCurrent ? 'current' : c.isLoan ? 'loan' : c.isSavings ? 'savings' : 'group';
       return Object.assign({}, c, { acctLine: fmtAcct(ACCTS[k].number) });
