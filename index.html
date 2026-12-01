@@ -484,9 +484,9 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 
 <!-- ============ TRANSACTION DETAILS ============ -->
 <sc-if value="{{isTxn}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #F3F6FA;">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
   <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
-    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #111111; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
     <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Payment details</span>
   </div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 20px; display: flex; flex-direction: column; gap: 20px;">
@@ -501,10 +501,10 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 38px; letter-spacing: -1px; color: {{tx.amountColor}};">{{tx.amountText}}</span>
       <span style="display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 14px; background: #E1EEFA; color: #0F4C81; font-size: 14px; font-weight: 600;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"></path></svg>Completed</span>
     </div>
-    <div style="background: #FFFFFF; border: 1px solid #E0E6EE; border-radius: 20px; padding: 4px 18px;">
+    <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 4px 18px;">
       <sc-for list="{{tx.rows}}" as="r" hint-placeholder-count="6">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: {{r.divider}};">
-          <span style="font-size: 15px; color: #586474; white-space: nowrap;">{{r.label}}</span>
+          <span style="font-size: 15px; color: #6B7280; white-space: nowrap;">{{r.label}}</span>
           <span style="font-size: 15px; font-weight: 600; text-align: right;">{{r.value}}</span>
         </div>
       </sc-for>
@@ -513,7 +513,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <span style="font-size: 15px; line-height: 1.5; color: #0F4C81; background: #E1EEFA; border-radius: 14px; padding: 12px 14px;">Thanks. Mulla support will contact you about this payment within 24 hours.</span>
     </sc-if>
   </div>
-  <div style="padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #E0E6EE;">
+  <div style="padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #E5E7EB;">
     <button onClick="{{shareReceipt}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer;">{{receiptLabel}}</button>
     <button onClick="{{reportTxn}}" style="width: 100%; height: 48px; border: 0; border-radius: 16px; background: transparent; color: #B42318; font-weight: 600; font-size: 16px; cursor: pointer;">Report a problem</button>
   </div>
@@ -1104,7 +1104,7 @@ function txDetails(t) {
   else if (/^To /.test(t.title)) rows = [['Type', 'Money sent'], ['From', 'Current account'], ['To', name]];
   else rows = [['Type', 'Payment'], ['From', 'Current account'], ['Paid to', name]];
   rows = rows.concat([['Date', fmtFull(t.at)], ['Fee', 'Free'], ['Reference', txRef(t)]]);
-  return rows.map(function (r, i) { return { label: r[0], value: r[1], divider: i === rows.length - 1 ? '0' : '1px solid #EBF0F5' }; });
+  return rows.map(function (r, i) { return { label: r[0], value: r[1], divider: i === rows.length - 1 ? '0' : '1px solid #F0F1F3' }; });
 }
 function fmtWhen(ms) {
   var d = new Date(ms), now = new Date();
