@@ -54,34 +54,41 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <div style="width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px;">AI</div>
       <span style="font-weight: 600; font-size: 21px;">Muraho, Aline</span>
       <span style="flex: 1;"></span>
-      <button onClick="{{toggleHide}}" aria-label="{{hideLabel}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-      </button>
-      <button aria-label="Notifications, 1 new" style="position: relative; width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid rgba(255,255,255,0.9); background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+      <button onClick="{{openNotifs}}" aria-label="{{notifAria}}" style="position: relative; width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid rgba(255,255,255,0.9); background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"></path></svg>
-        <span style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; border-radius: 9px; background: #C62828; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">1</span>
+        <sc-if value="{{hasUnread}}"><span style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; border-radius: 9px; background: #C62828; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{unreadCount}}</span></sc-if>
       </button>
     </div>
     <div style="position: relative; margin: 0 -20px; display: flex; flex-direction: column; gap: 12px;">
       <div class="mulla-scroll" onScroll="{{onCardScroll}}" aria-label="Your accounts" style="display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; padding: 0 20px; -webkit-overflow-scrolling: touch;">
         <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
-          <div style="flex: 0 0 316px; height: 188px; box-sizing: border-box; scroll-snap-align: start; border-radius: 24px; padding: 18px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px rgba(8, 40, 80, 0.18); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between;">
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <span style="width: 34px; height: 34px; border-radius: 12px; background: rgba(255, 255, 255, 0.22); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                <sc-if value="{{c.isCurrent}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"></rect><path d="M3 10h18"></path><path d="M16 14.5h2"></path></svg></sc-if>
-                <sc-if value="{{c.isLoan}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg></sc-if>
-                <sc-if value="{{c.isSavings}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"></path><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg></sc-if>
-                <sc-if value="{{c.isGroup}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.3c2.1.7 3.5 2.8 3.5 5.7"></path></svg></sc-if>
-              </span>
-              <span style="flex: 1; font-weight: 600; font-size: 17px;">{{c.name}}</span>
+          <div style="flex: 0 0 316px; height: 216px; box-sizing: border-box; scroll-snap-align: start; border-radius: 24px; padding: 16px 16px 16px 18px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px rgba(8, 40, 80, 0.18); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between;">
+            <div style="display: flex; align-items: center; gap: 4px;">
+              <button onClick="{{c.details}}" aria-label="{{c.name}} details" style="flex: 1; min-width: 0; text-align: left; border: 0; background: transparent; padding: 0; color: #FFFFFF; display: flex; align-items: center; gap: 10px; cursor: pointer; font-family: inherit;">
+                <span style="width: 36px; height: 36px; border-radius: 12px; background: rgba(255, 255, 255, 0.22); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <sc-if value="{{c.isCurrent}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"></rect><path d="M3 10h18"></path><path d="M16 14.5h2"></path></svg></sc-if>
+                  <sc-if value="{{c.isLoan}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg></sc-if>
+                  <sc-if value="{{c.isSavings}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"></path><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg></sc-if>
+                  <sc-if value="{{c.isGroup}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.3c2.1.7 3.5 2.8 3.5 5.7"></path></svg></sc-if>
+                </span>
+                <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0;">
+                  <span style="font-weight: 600; font-size: 17px;">{{c.name}}</span>
+                  <span style="font-size: 13px; color: rgba(255, 255, 255, 0.88); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{c.acctLine}}</span>
+                </span>
+              </button>
+              <sc-if value="{{c.isCurrent}}">
+                <button onClick="{{toggleHide}}" aria-label="{{hideLabel}}" style="width: 44px; height: 44px; margin-right: -6px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;">
+                  <sc-if value="{{balShown}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if><sc-if value="{{balHidden}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2"></path><path d="M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7c1.9 0 3.6-.6 5-1.5"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></sc-if>
+                </button>
+              </sc-if>
             </div>
             <div style="display: flex; flex-direction: column; gap: 2px;">
               <span style="font-size: 15px; color: rgba(255, 255, 255, 0.88);">{{c.label}}</span>
               <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.8px; line-height: 1.15;">{{c.big}}</span>
             </div>
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
-              <span style="font-size: 14px; color: rgba(255, 255, 255, 0.88); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{c.sub}}</span>
-              <button onClick="{{c.go}}" style="height: 36px; min-width: 44px; padding: 0 14px; border: 0; border-radius: 18px; background: #FFFFFF; color: #0F3F66; font-weight: 600; font-size: 15px; cursor: pointer; white-space: nowrap; flex-shrink: 0;">{{c.cta}}</button>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+              <button onClick="{{c.primary}}" style="height: 42px; border: 0; border-radius: 21px; background: #FFFFFF; color: #0F3F66; font-weight: 700; font-size: 15px; cursor: pointer;">{{c.primaryLabel}}</button>
+              <button onClick="{{c.secondary}}" style="height: 42px; border: 1.5px solid rgba(255, 255, 255, 0.85); border-radius: 21px; background: transparent; color: #FFFFFF; font-weight: 600; font-size: 15px; cursor: pointer;">{{c.secondaryLabel}}</button>
             </div>
           </div>
         </sc-for>
@@ -93,7 +100,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
         </sc-for>
       </div>
     </div>
-    <div style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;">
+    <div style="position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
     <button onClick="{{openSend}}" style="border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; color: #FFFFFF;">
       <span style="width: 56px; height: 56px; border-radius: 28px; border: 1.5px solid rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4z"></path></svg></span>
       <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;">Send</span>
@@ -106,16 +113,12 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <span style="width: 56px; height: 56px; border-radius: 28px; border: 1.5px solid rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg></span>
       <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;">Buy</span>
     </button>
-    <button onClick="{{openMore}}" style="border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; color: #FFFFFF;">
-      <span style="width: 56px; height: 56px; border-radius: 28px; border: 1.5px solid rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>
-      <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;">More</span>
-    </button>
     </div>
   </div>
   <div style="flex: 1; margin-top: -24px; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 24px 20px 28px; display: flex; flex-direction: column; gap: 24px;">
     <div style="display: flex; flex-direction: column; gap: 4px;">
       <div style="display: flex; align-items: center; justify-content: space-between;">
-        <span style="font-weight: 700; font-size: 20px;">Recent activity</span>
+        <span style="font-weight: 700; font-size: 20px;">Recent</span>
         <button onClick="{{goActivity}}" style="height: 44px; padding: 0 4px; border: 0; background: transparent; color: {{brand}}; font-weight: 600; font-size: 16px; cursor: pointer;">See all</button>
       </div>
       <sc-for list="{{recentTxns}}" as="t" hint-placeholder-count="4">
@@ -246,10 +249,24 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 <!-- ACTIVITY TAB -->
 <sc-if value="{{isActivity}}" hint-placeholder-val="{{ false }}">
 <div style="padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 16px;">
-  <div style="display: flex; align-items: center; gap: 4px; margin-left: -12px;">
-    <button onClick="{{goHome}}" aria-label="Back to home" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
-    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.5px;">Activity</h1>
+  <div style="position: relative; display: flex; align-items: center; gap: 4px; margin-left: -12px;">
+    <button onClick="{{goHome}}" aria-label="Back to home" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <h1 style="flex: 1; margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.5px;">Activity</h1>
+    <button onClick="{{toggleRange}}" aria-haspopup="listbox" aria-expanded="{{rangeOpenAria}}" style="height: 40px; padding: 0 12px; border: 1px solid #C9D2DE; border-radius: 20px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; cursor: pointer;">{{rangeLabel}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+    <sc-if value="{{rangeOpen}}" hint-placeholder-val="{{ false }}">
+      <div role="listbox" aria-label="Time range" style="position: absolute; right: 0; top: 48px; z-index: 5; width: 180px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; box-shadow: 0 12px 30px rgba(15, 27, 45, 0.16); padding: 6px;">
+        <sc-for list="{{rangeOptions}}" as="o" hint-placeholder-count="5">
+          <button role="option" aria-selected="{{o.selected}}" onClick="{{o.pick}}" style="width: 100%; text-align: left; height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: {{o.bg}}; color: {{o.color}}; font-weight: 600; font-size: 15px; cursor: pointer;">{{o.label}}</button>
+        </sc-for>
+      </div>
+    </sc-if>
   </div>
+  <sc-if value="{{rangeCustom}}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #6B7280;">From<input type="date" value="{{customFrom}}" onInput="{{onCustomFrom}}" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%; font-size: 16px; padding: 0 10px;"></label>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #6B7280;">To<input type="date" value="{{customTo}}" onInput="{{onCustomTo}}" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%; font-size: 16px; padding: 0 10px;"></label>
+      </div>
+  </sc-if>
   <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
     <div style="background: #FFFFFF; border: 1px solid #E0E6EE; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;">
       <span style="font-size: 14px; color: #586474;">Money in</span>
@@ -260,6 +277,8 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <span style="font-weight: 600; font-size: 17px;">{{outText}}</span>
     </div>
   </div>
+  <button onClick="{{openStmt}}" style="height: 50px; border: 1.5px solid #C9D2DE; border-radius: 16px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Download statement</button>
+  <sc-if value="{{actEmpty}}" hint-placeholder-val="{{ false }}"><span style="text-align: center; padding: 20px 0; font-size: 16px; color: #6B7280;">No transactions in this period.</span></sc-if>
   <div style="background: #FFFFFF; border: 1px solid #E0E6EE; border-radius: 20px; padding: 4px 16px;">
     <sc-for list="{{allTxns}}" as="t" hint-placeholder-count="6">
       <button onClick="{{t.open}}" aria-label="{{t.aria}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{t.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 12px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;">
@@ -350,50 +369,73 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 
 <!-- ============ CONFIRM (shared) ============ -->
 <sc-if value="{{isConfirm}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #F3F6FA;">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
   <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
-    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg>
-    </button>
-    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Check and confirm</span>
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Check and confirm</span>
   </div>
-  <div style="flex: 1; padding: 16px 20px; display: flex; flex-direction: column; gap: 16px;">
-    <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 0 8px;">
-      <span style="font-size: 16px; color: #586474;">{{confirmLead}}</span>
-      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; letter-spacing: -1.5px;">{{confirmAmount}}</span>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 18px;">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 2px;">
+      <span style="font-size: 16px; color: #6B7280;">{{confirmLead}}</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 42px; letter-spacing: -1.5px;">{{confirmAmount}}</span>
     </div>
-    <div style="background: #FFFFFF; border: 1px solid #E0E6EE; border-radius: 20px; padding: 4px 18px;">
-      <sc-for list="{{confirmRows}}" as="r" hint-placeholder-count="4">
-        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: {{r.divider}};">
-          <span style="font-size: 16px; color: #586474;">{{r.label}}</span>
-          <span style="font-size: 16px; font-weight: 600; text-align: right;">{{r.value}}</span>
+    <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 18px;">
+      <sc-for list="{{confirmRows}}" as="r" hint-placeholder-count="5">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: {{r.divider}};">
+          <span style="font-size: 15px; color: #6B7280; white-space: nowrap;">{{r.label}}</span>
+          <span style="font-size: 15px; font-weight: 600; text-align: right; word-break: break-word;">{{r.value}}</span>
         </div>
       </sc-for>
     </div>
-    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500; color: #3E4A5A;">
-      Enter your Mulla PIN
-      <input type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 22px; letter-spacing: 8px; color: #0F1B2D; font-family: inherit;">
-    </label>
+    <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+      <label for="pin-input" style="font-size: 16px; font-weight: 600; color: #0F1B2D;">Enter your 5-digit Mulla PIN</label>
+      <div style="position: relative; display: flex; gap: 10px;">
+        <sc-for list="{{pinBoxes}}" as="b" hint-placeholder-count="5">
+          <span style="width: 54px; height: 62px; border-radius: 14px; border: {{b.border}}; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-sizing: border-box;">
+            <span style="width: 14px; height: 14px; border-radius: 7px; background: #0F1B2D; opacity: {{b.dot}};"></span>
+          </span>
+        </sc-for>
+        <input id="pin-input" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="5" autofocus="autofocus" value="{{pin}}" onInput="{{onPin}}" aria-label="5-digit PIN" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; font-size: 16px; color: transparent; background: transparent; caret-color: transparent;">
+      </div>
+      <span style="font-size: 14px; color: #6B7280;">Your PIN keeps every payment safe</span>
+    </div>
   </div>
-  <div style="padding: 16px 20px 28px;">
-    <button onClick="{{confirm}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer;">{{confirmCta}}</button>
+  <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB;">
+    <button onClick="{{confirm}}" disabled="{{pinBlocked}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer; opacity: {{pinOpacity}};">{{confirmCta}}</button>
   </div>
 </div>
 </sc-if>
 
 <!-- ============ DONE (shared) ============ -->
 <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: {{brand}}; color: #FFFFFF;">
-  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 32px; text-align: center;">
-    <span style="width: 88px; height: 88px; border-radius: 44px; background: #BFDDF6; color: #0F1B2D; display: flex; align-items: center; justify-content: center;">
-      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"></path></svg>
-    </span>
-    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.5px;">{{doneTitle}}</span>
-    <span style="font-size: 17px; line-height: 1.5; color: #E3EEF9; max-width: 300px;">{{doneBody}}</span>
-    <span style="margin-top: 8px; background: rgba(255,255,255,0.12); border-radius: 14px; padding: 10px 16px; font-size: 16px;">New balance · {{balancePlain}}</span>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; justify-content: flex-end; padding: 16px 12px 0;">
+    <button onClick="{{toggleReceiptHide}}" aria-pressed="{{receiptHiddenAria}}" style="height: 44px; padding: 0 12px; border: 0; background: transparent; color: {{brand}}; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px; cursor: pointer;">
+      <sc-if value="{{receiptHidden}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if><sc-if value="{{receiptShown}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2"></path><path d="M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7c1.9 0 3.6-.6 5-1.5"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></sc-if>{{receiptHideLabel}}
+    </button>
   </div>
-  <div style="padding: 16px 20px 28px;">
-    <button onClick="{{finish}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 17px; cursor: pointer;">Done</button>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px 20px; display: flex; flex-direction: column; gap: 18px;">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;">
+      <span style="width: 72px; height: 72px; border-radius: 36px; background: {{brand}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"></path></svg></span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.5px; margin-top: 4px;">{{doneTitle}}</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 38px; letter-spacing: -1px; color: {{brand}};">{{receiptAmount}}</span>
+      <span style="font-size: 15px; line-height: 1.5; color: #6B7280; max-width: 320px;">{{doneBody}}</span>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 18px;">
+      <sc-for list="{{receiptRows}}" as="r" hint-placeholder-count="5">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: {{r.divider}};">
+          <span style="font-size: 15px; color: #6B7280; white-space: nowrap;">{{r.label}}</span>
+          <span style="font-size: 15px; font-weight: 600; text-align: right; word-break: break-word;">{{r.value}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <sc-if value="{{shareMsgShow}}" hint-placeholder-val="{{ false }}">
+      <span style="align-self: center; font-size: 15px; color: {{brand}}; font-weight: 600;">{{shareMsg}}</span>
+    </sc-if>
+  </div>
+  <div style="padding: 12px 20px 28px; display: flex; gap: 10px; border-top: 1px solid #E5E7EB;">
+    <button onClick="{{shareReceipt2}}" style="flex: 1; height: 54px; border: 1.5px solid #C9D2DE; border-radius: 16px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 8 5-5 5 5"></path><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg>Share</button>
+    <button onClick="{{finish}}" style="flex: 1; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer;">Done</button>
   </div>
 </div>
 </sc-if>
@@ -492,7 +534,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
   <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 4px;">
     <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
-    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Send money</span>
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">{{pickerTitle}}</span>
   </div>
   <div style="padding: 4px 20px 12px; display: flex; flex-direction: column; gap: 8px;">
     <label for="ekash-number" style="font-size: 15px; font-weight: 700; color: #586474;">eKash account number</label>
@@ -615,6 +657,375 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
   </div>
   <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB;">
     <button onClick="{{sendFormContinue}}" disabled="{{sendFormBlocked}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer; opacity: {{sendFormOpacity}};">Continue</button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{isAcct}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">{{acctView.name}}</span>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 0 4px;">
+      <div style="padding: 14px; border-radius: 22px; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 6px 20px rgba(15, 27, 45, 0.08);">
+        <svg width="200" height="200" viewBox="{{acctView.qrBox}}" role="img" aria-label="QR code for {{acctView.name}}" shape-rendering="crispEdges"><rect x="0" y="0" width="100%" height="100%" fill="#FFFFFF"></rect><path d="{{acctView.qr}}" fill="#0F1B2D"></path></svg>
+      </div>
+      <span style="font-size: 15px; color: #6B7280;">Scan to pay Aline Ingabire</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: 0.5px;">{{acctView.numberText}}</span>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 18px;">
+      <sc-for list="{{acctRows}}" as="r" hint-placeholder-count="5">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: {{r.divider}};">
+          <span style="font-size: 15px; color: #6B7280; white-space: nowrap;">{{r.label}}</span>
+          <span style="font-size: 15px; font-weight: 600; text-align: right; word-break: break-word;">{{r.value}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <sc-if value="{{acctMsgShow}}" hint-placeholder-val="{{ false }}"><span style="align-self: center; font-size: 15px; font-weight: 600; color: {{brand}};">{{acctMsg}}</span></sc-if>
+  </div>
+  <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 10px;">
+    <div style="display: flex; gap: 10px;">
+      <button onClick="{{copyAcct}}" style="flex: 1; height: 54px; border: 1.5px solid #C9D2DE; border-radius: 16px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 16px; cursor: pointer;">Copy number</button>
+      <button onClick="{{shareAcct}}" style="flex: 1; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 8 5-5 5 5"></path><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg>Share details</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isMove}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">{{moveTitle}}</span>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">From</span>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid #E5E7EB; background: #F7F9FC;">
+        <span style="width: 42px; height: 42px; border-radius: 13px; background: {{moveFrom.bg}}; color: {{moveFrom.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0;">{{moveFrom.mono}}</span>
+        <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
+          <span style="font-weight: 600; font-size: 16px;">{{moveFrom.name}}</span>
+          <span style="font-size: 14px; color: #586474;">{{moveFrom.line}}</span>
+        </span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">To</span>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid #E5E7EB; background: #F7F9FC;">
+        <span style="width: 42px; height: 42px; border-radius: 13px; background: {{moveTo.bg}}; color: {{moveTo.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0;">{{moveTo.mono}}</span>
+        <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;">
+          <span style="font-weight: 600; font-size: 16px;">{{moveTo.name}}</span>
+          <span style="font-size: 14px; color: #586474;">{{moveTo.line}}</span>
+        </span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <label for="move-amount" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Amount</label>
+      <div style="display: flex; align-items: center; gap: 10px; height: 64px; border-radius: 16px; border: 1.5px solid {{moveBorder}}; background: #FFFFFF; padding: 0 16px;">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #586474;">RWF</span>
+        <input id="move-amount" type="text" inputmode="numeric" pattern="[0-9]*" autofocus="autofocus" value="{{moveAmountText}}" onInput="{{onMoveAmount}}" placeholder="0" autocomplete="off" style="flex: 1; min-width: 0; height: 56px; border: 0; outline: none; background: transparent; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; color: #0F1B2D; text-align: right;">
+      </div>
+      <span style="font-size: 14px; color: {{moveHintColor}};">{{moveHint}}</span>
+    </div>
+  </div>
+  <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 10px;">
+    <button onClick="{{moveContinue}}" disabled="{{moveBlocked}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer; opacity: {{moveOpacity}};">Continue</button>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isLoan}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Loan account</span>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <div style="border-radius: 22px; padding: 18px; background: linear-gradient(160deg, #1F86C6 0%, {{brand}} 100%); color: #FFFFFF; display: flex; flex-direction: column; gap: 6px;">
+      <span style="font-size: 15px; color: rgba(255,255,255,0.9);">You owe</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px;">{{owedText}}</span>
+      <span style="font-size: 14px; color: rgba(255,255,255,0.9);">{{owedSub}}</span>
+    </div>
+    <sc-if value="{{hasOwed}}" hint-placeholder-val="{{ false }}">
+      <div role="tablist" aria-label="Loan action" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 4px; border-radius: 14px; background: #EEF2F7;">
+        <button role="tab" aria-selected="{{tabRepaySel}}" onClick="{{setRepay}}" style="height: 42px; border: 0; border-radius: 11px; background: {{tabRepayBg}}; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer; box-shadow: {{tabRepayShadow}};">Repay</button>
+        <button role="tab" aria-selected="{{tabBorrowSel}}" onClick="{{setBorrow}}" style="height: 42px; border: 0; border-radius: 11px; background: {{tabBorrowBg}}; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer; box-shadow: {{tabBorrowShadow}};">Borrow more</button>
+      </div>
+    </sc-if>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <label for="loan-amount" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">{{loanInputLabel}}</label>
+      <div style="display: flex; align-items: center; gap: 10px; height: 64px; border-radius: 16px; border: 1.5px solid {{loanBorder}}; background: #FFFFFF; padding: 0 16px;">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #586474;">RWF</span>
+        <input id="loan-amount" type="text" inputmode="numeric" pattern="[0-9]*" autofocus="autofocus" value="{{loanInputText}}" onInput="{{onLoanInput}}" placeholder="0" autocomplete="off" style="flex: 1; min-width: 0; height: 56px; border: 0; outline: none; background: transparent; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; color: #0F1B2D; text-align: right;">
+      </div>
+      <span style="font-size: 14px; color: {{loanHintColor}};">{{loanHint}}</span>
+    </div>
+  </div>
+  <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 10px;">
+    <button onClick="{{loanContinue}}" disabled="{{loanBlocked}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer; opacity: {{loanOpacity}};">Continue</button>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isLoanTerms}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Loan terms</span>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <span style="font-size: 15px; line-height: 1.5; color: #6B7280;">Please read these terms before you borrow {{loanReqText}}.</span>
+    <div style="display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 18px; border: 1px solid #E5E7EB; background: #F7F9FC;">
+      <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-weight: 700; font-size: 15px;">1. The loan</span><span style="font-size: 15px; line-height: 1.5; color: #3E4A5A;">Mulla lends you the amount you choose, up to your approved limit. The money is paid into your Mulla current account straight away.</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-weight: 700; font-size: 15px;">2. Fees</span><span style="font-size: 15px; line-height: 1.5; color: #3E4A5A;">A flat service fee of 3% of the loan amount is charged for each month of the loan term. There is no other interest. All fees are shown before you accept.</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-weight: 700; font-size: 15px;">3. Repayment</span><span style="font-size: 15px; line-height: 1.5; color: #3E4A5A;">You repay in equal monthly instalments on the dates shown on the next screen. Repayments are taken from your current account. You can repay early at any time with no extra charge.</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-weight: 700; font-size: 15px;">4. Late payment</span><span style="font-size: 15px; line-height: 1.5; color: #3E4A5A;">If a payment is more than 7 days late, a late fee of 1% of the overdue amount may be added and your loan limit may be reduced.</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-weight: 700; font-size: 15px;">5. Your information</span><span style="font-size: 15px; line-height: 1.5; color: #3E4A5A;">Mulla uses your account activity, savings and repayment history to decide your limit. Your repayment record may be shared with licensed credit reference bureaus in Rwanda.</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-weight: 700; font-size: 15px;">6. Cancelling</span><span style="font-size: 15px; line-height: 1.5; color: #3E4A5A;">You can cancel within 24 hours by repaying the full amount borrowed. No fee is charged when you cancel within that time.</span></div>
+    </div>
+    <span style="font-size: 13px; line-height: 1.5; color: #6B7280;">Sample terms for this prototype. Final terms depend on Mulla's licence and lending partner.</span>
+    <button onClick="{{toggleTerms}}" role="checkbox" aria-checked="{{termsAria}}" style="width: 100%; text-align: left; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; padding: 6px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+      <span style="width: 26px; height: 26px; border-radius: 8px; border: 2px solid {{termsBoxBorder}}; background: {{termsBoxBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"></path></svg></span>
+      <span style="font-size: 16px; font-weight: 500;">I have read and accept the Mulla loan terms</span>
+    </button>
+  </div>
+  <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 10px;">
+    <button onClick="{{termsContinue}}" disabled="{{termsBlocked}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer; opacity: {{termsOpacity}};">Accept and continue</button>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isLoanPlan}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">How you will repay</span>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Pay back over</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+        <sc-for list="{{planTerms}}" as="o" hint-placeholder-count="3">
+          <button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 48px; border-radius: 14px; border: {{o.border}}; background: {{o.bg}}; color: {{o.color}}; font-weight: 600; font-size: 16px; cursor: pointer;">{{o.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 18px;">
+      <sc-for list="{{planRows}}" as="r" hint-placeholder-count="5">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: {{r.divider}};">
+          <span style="font-size: 15px; color: #6B7280; white-space: nowrap;">{{r.label}}</span>
+          <span style="font-size: 15px; font-weight: 600; text-align: right; word-break: break-word;">{{r.value}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Payment schedule</span>
+      <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 18px;">
+        <sc-for list="{{planSchedule}}" as="p" hint-placeholder-count="2">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: {{p.divider}};">
+            <span style="width: 30px; height: 30px; border-radius: 15px; background: #E1EEFA; color: #0F4C81; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{p.n}}</span>
+            <span style="flex: 1; font-size: 15px;">{{p.date}}</span>
+            <span style="font-size: 15px; font-weight: 600;">{{p.amount}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 10px;">
+    <button onClick="{{acceptPlan}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer;">{{acceptPlanLabel}}</button>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isBoard}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Abaturanyi Savings</span>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <div style="border-radius: 22px; padding: 18px; background: linear-gradient(160deg, #1F86C6 0%, {{brand}} 100%); color: #FFFFFF; display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; color: #0F3F66; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center;">#{{myRank}}</span>
+        <span style="display: flex; flex-direction: column; gap: 2px; flex: 1;">
+          <span style="font-weight: 700; font-size: 17px;">You · Aline Ingabire</span>
+          <span style="font-size: 14px; color: rgba(255,255,255,0.9);">{{mySavedText}} saved in total</span>
+        </span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <div style="display: flex; justify-content: space-between; font-size: 14px;"><span>This month</span><span style="font-weight: 600;">{{myMonthText}}</span></div>
+        <div style="height: 8px; border-radius: 4px; background: rgba(255,255,255,0.25); overflow: hidden;"><div style="height: 8px; border-radius: 4px; background: #FFFFFF; width: {{myMonthPct}};"></div></div>
+        <span style="font-size: 15px; font-weight: 600;">{{myTopupNeed}}</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.14);">
+        <span style="font-size: 14px; color: rgba(255,255,255,0.9);">You can borrow from the group</span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">{{groupBorrowText}}</span>
+        <span style="font-size: 14px; color: rgba(255,255,255,0.9);">{{groupBorrowWhen}}</span>
+      </div>
+      <button onClick="{{groupTopup}}" style="height: 46px; border: 0; border-radius: 23px; background: #FFFFFF; color: #0F3F66; font-weight: 700; font-size: 16px; cursor: pointer;">{{groupTopupLabel}}</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Leaderboard</span><span style="font-size: 14px; color: #6B7280;">Total saved</span></div>
+      <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 14px;">
+        <sc-for list="{{board}}" as="m" hint-placeholder-count="6">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: {{m.divider}}; background: {{m.rowBg}}; margin: 0 -4px; border-radius: {{m.radius}};">
+            <span style="width: 26px; text-align: center; font-weight: 800; font-size: 15px; color: {{m.rankColor}};">{{m.rank}}</span>
+            <span style="width: 38px; height: 38px; border-radius: 19px; background: {{m.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0;">{{m.short}}</span>
+            <span style="display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0;">
+              <span style="font-weight: {{m.weight}}; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{m.name}}</span>
+              <span style="height: 5px; border-radius: 3px; background: #EEF2F7; overflow: hidden;"><span style="display: block; height: 5px; border-radius: 3px; background: {{brand}}; width: {{m.pct}};"></span></span>
+            </span>
+            <span style="font-weight: 600; font-size: 15px; white-space: nowrap;">{{m.totalText}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <span style="font-size: 13px; color: #6B7280;">Bars show progress towards this month's RWF 40,000 target.</span>
+    </div>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isNotifs}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Notifications</span>
+    <button onClick="{{markAllRead}}" style="height: 44px; padding: 0 8px; border: 0; background: transparent; color: {{brand}}; font-weight: 600; font-size: 15px; cursor: pointer;">Mark all read</button>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <div style="display: flex; flex-direction: column;">
+      <sc-for list="{{notifs}}" as="n" hint-placeholder-count="5">
+        <button onClick="{{n.open}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{n.divider}}; background: transparent; display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+          <span style="width: 42px; height: 42px; border-radius: 13px; background: {{n.iconBg}}; color: {{n.iconFg}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <sc-if value="{{n.iIn}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17"></path><path d="M16 17H7V8"></path></svg></sc-if>
+            <sc-if value="{{n.iReq}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></sc-if>
+            <sc-if value="{{n.iLoan}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg></sc-if>
+            <sc-if value="{{n.iReport}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></sc-if>
+            <sc-if value="{{n.iGroup}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.3c2.1.7 3.5 2.8 3.5 5.7"></path></svg></sc-if>
+          </span>
+          <span style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0;">
+            <span style="font-weight: {{n.weight}}; font-size: 16px;">{{n.title}}</span>
+            <span style="font-size: 14px; line-height: 1.4; color: #6B7280;">{{n.body}}</span>
+          </span>
+          <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0;">
+            <span style="font-size: 13px; color: #6B7280;">{{n.when}}</span>
+            <span style="width: 9px; height: 9px; border-radius: 5px; background: {{brand}}; opacity: {{n.dot}};"></span>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isRequest}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Request money</span>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <label for="req-amount" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">{{reqAmountLabel}}</label>
+      <div style="display: flex; align-items: center; gap: 10px; height: 64px; border-radius: 16px; border: 1.5px solid #C9D2DE; background: #FFFFFF; padding: 0 16px;">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #586474;">RWF</span>
+        <input id="req-amount" type="text" inputmode="numeric" pattern="[0-9]*" autofocus="autofocus" value="{{reqAmountText}}" onInput="{{onReqAmount}}" placeholder="0" autocomplete="off" style="flex: 1; min-width: 0; height: 56px; border: 0; outline: none; background: transparent; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; color: #0F1B2D; text-align: right;">
+      </div>
+      <span style="font-size: 14px; color: {{reqHintColor}};">{{reqHint}}</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Items <span style="text-transform: none; font-weight: 500; letter-spacing: 0;">(optional)</span></span>
+      <sc-for list="{{reqItems}}" as="it" hint-placeholder-count="0">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <input type="text" value="{{it.desc}}" onInput="{{it.onDesc}}" placeholder="Item" aria-label="Item {{it.n}} name" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%; flex: 1; width: auto; min-width: 0;">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" value="{{it.amtText}}" onInput="{{it.onAmt}}" placeholder="0" aria-label="Item {{it.n}} amount" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%; width: 112px; text-align: right;">
+          <button onClick="{{it.remove}}" aria-label="Remove item {{it.n}}" style="width: 40px; height: 44px; border: 0; background: transparent; color: #6B7280; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        </div>
+      </sc-for>
+      <button onClick="{{addItem}}" style="height: 48px; border-radius: 14px; border: 1.5px dashed #9AA6B5; background: transparent; color: {{brand}}; font-weight: 600; font-size: 16px; cursor: pointer;">+ Add item</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <label for="req-note" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">What's it for? <span style="text-transform: none; font-weight: 500; letter-spacing: 0;">(optional)</span></label>
+      <input id="req-note" type="text" value="{{reqNote}}" onInput="{{onReqNote}}" maxlength="60" placeholder="e.g. Shared dinner" autocomplete="off" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%;">
+    </div>
+  </div>
+  <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 10px;">
+    <button onClick="{{reqContinue}}" disabled="{{reqBlocked}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer; opacity: {{reqOpacity}};">Continue</button>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isRequestVia}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Send request</span>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0;">
+      <span style="font-size: 16px; color: #6B7280;">You're requesting</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1px;">{{reqTotalText}}</span>
+      <span style="font-size: 15px; color: #6B7280;">{{reqSummary}}</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Send it via</span>
+      <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 14px;">
+        <sc-for list="{{reqChannels}}" as="ch" hint-placeholder-count="6">
+          <button onClick="{{ch.go}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{ch.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 12px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+            <span style="width: 42px; height: 42px; border-radius: 13px; background: {{ch.bg}}; color: {{ch.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0;">{{ch.mono}}</span>
+            <span style="display: flex; flex-direction: column; gap: 2px; flex: 1;">
+              <span style="font-weight: 600; font-size: 16px;">{{ch.name}}</span>
+              <span style="font-size: 14px; color: #6B7280;">{{ch.sub}}</span>
+            </span>
+            <span style="color: #6B7280;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isStmt}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px;">
+    <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+    <span style="flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px;">Download statement</span>
+  </div>
+  <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Period</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
+        <sc-for list="{{stmtPeriods}}" as="o" hint-placeholder-count="3">
+          <button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 46px; border-radius: 14px; border: {{o.border}}; background: {{o.bg}}; color: {{o.color}}; font-weight: 600; font-size: 15px; cursor: pointer;">{{o.label}}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{stmtCustom}}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #6B7280;">From<input type="date" value="{{stmtFrom}}" onInput="{{onStmtFrom}}" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%; font-size: 16px; padding: 0 10px;"></label>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #6B7280;">To<input type="date" value="{{stmtTo}}" onInput="{{onStmtTo}}" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%; font-size: 16px; padding: 0 10px;"></label>
+      </div>
+      </sc-if>
+    </div>
+    <div role="radiogroup" aria-label="Send statement to" style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Send to</span>
+      <sc-for list="{{stmtDests}}" as="d" hint-placeholder-count="3">
+        <button onClick="{{d.pick}}" role="radio" aria-checked="{{d.checked}}" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: {{d.border}}; background: {{d.bg}}; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1;"><span style="font-weight: 600; font-size: 16px;">{{d.name}}</span><span style="font-size: 14px; color: #6B7280;">{{d.sub}}</span></span>
+          <span style="width: 22px; height: 22px; border-radius: 11px; border: {{d.ring}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span style="width: 12px; height: 12px; border-radius: 6px; background: {{d.dot}};"></span></span>
+        </button>
+      </sc-for>
+      <sc-if value="{{stmtNeedsEmail}}" hint-placeholder-val="{{ false }}">
+        <input type="email" value="{{stmtEmail}}" onInput="{{onStmtEmail}}" placeholder="you@example.com" aria-label="Email address" autocomplete="email" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%;">
+      </sc-if>
+      <sc-if value="{{stmtNeedsWa}}" hint-placeholder-val="{{ false }}">
+        <input type="tel" value="{{stmtWa}}" onInput="{{onStmtWa}}" placeholder="078 000 0000" aria-label="WhatsApp number" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%;">
+      </sc-if>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Format</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
+        <sc-for list="{{stmtFormats}}" as="o" hint-placeholder-count="3">
+          <button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 46px; border-radius: 14px; border: {{o.border}}; background: {{o.bg}}; color: {{o.color}}; font-weight: 600; font-size: 15px; cursor: pointer;">{{o.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 10px;">
+    <button onClick="{{stmtGo}}" disabled="{{stmtBlocked}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{brand}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer; opacity: {{stmtOpacity}};">{{stmtCta}}</button>
   </div>
 </div>
 </sc-if>
@@ -1295,12 +1706,52 @@ function fmtWhen(ms) {
   if (d.toDateString() === now.toDateString()) return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   return pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1);
 }
+
+var ACCTS = {
+  current: { name: 'Current account', type: 'Current account', number: '441022860193', mono: 'CA' },
+  savings: { name: 'Savings account', type: 'Savings account', number: '441022860271', mono: 'SA' },
+  group: { name: 'Group account', type: 'Group savings (Abaturanyi Savings)', number: '441090350012', mono: 'GA' },
+  loan: { name: 'Loan account', type: 'Loan account', number: '441022867704', mono: 'LA' }
+};
+var QR = {"current": {"n": 41, "d": "M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM29 14h1v1h-1zM31 14h1v1h-1zM33 14h1v1h-1zM34 14h1v1h-1zM35 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM4 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM19 16h1v1h-1zM22 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM35 16h1v1h-1zM36 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM34 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM5 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM33 18h1v1h-1zM34 18h1v1h-1zM35 18h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM35 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM32 20h1v1h-1zM35 20h1v1h-1zM36 20h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM36 21h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM25 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM34 22h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM35 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM35 24h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM33 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM4 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM36 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM25 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM22 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM19 33h1v1h-1zM20 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM32 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM17 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM27 34h1v1h-1zM29 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM33 34h1v1h-1zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM14 35h1v1h-1zM15 35h1v1h-1zM16 35h1v1h-1zM17 35h1v1h-1zM18 35h1v1h-1zM20 35h1v1h-1zM24 35h1v1h-1zM25 35h1v1h-1zM28 35h1v1h-1zM33 35h1v1h-1zM34 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM16 36h1v1h-1zM20 36h1v1h-1zM21 36h1v1h-1zM22 36h1v1h-1zM24 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM31 36h1v1h-1zM35 36h1v1h-1z"}, "savings": {"n": 41, "d": "M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM17 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM29 14h1v1h-1zM31 14h1v1h-1zM33 14h1v1h-1zM34 14h1v1h-1zM35 14h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM4 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM19 16h1v1h-1zM22 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM35 16h1v1h-1zM36 16h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM34 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM4 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM33 18h1v1h-1zM34 18h1v1h-1zM35 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM35 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM16 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM32 20h1v1h-1zM35 20h1v1h-1zM36 20h1v1h-1zM4 21h1v1h-1zM8 21h1v1h-1zM12 21h1v1h-1zM17 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM36 21h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM25 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM34 22h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM8 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM35 23h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM35 24h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM33 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM4 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM36 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM25 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM19 32h1v1h-1zM22 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM17 33h1v1h-1zM18 33h1v1h-1zM19 33h1v1h-1zM20 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM32 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM18 34h1v1h-1zM21 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM27 34h1v1h-1zM29 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM33 34h1v1h-1zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM14 35h1v1h-1zM15 35h1v1h-1zM16 35h1v1h-1zM17 35h1v1h-1zM18 35h1v1h-1zM20 35h1v1h-1zM22 35h1v1h-1zM24 35h1v1h-1zM25 35h1v1h-1zM28 35h1v1h-1zM33 35h1v1h-1zM34 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM14 36h1v1h-1zM18 36h1v1h-1zM20 36h1v1h-1zM21 36h1v1h-1zM22 36h1v1h-1zM24 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM31 36h1v1h-1zM35 36h1v1h-1z"}, "group": {"n": 41, "d": "M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM29 14h1v1h-1zM31 14h1v1h-1zM33 14h1v1h-1zM34 14h1v1h-1zM35 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM19 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM35 16h1v1h-1zM36 16h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM34 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM33 18h1v1h-1zM34 18h1v1h-1zM35 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM35 19h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM32 20h1v1h-1zM35 20h1v1h-1zM36 20h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM14 21h1v1h-1zM17 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM36 21h1v1h-1zM5 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM25 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM34 22h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM35 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM35 24h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM11 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM33 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM8 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM4 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM18 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM36 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM15 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM25 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM19 32h1v1h-1zM22 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM19 33h1v1h-1zM20 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM32 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM27 34h1v1h-1zM29 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM33 34h1v1h-1zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM15 35h1v1h-1zM16 35h1v1h-1zM18 35h1v1h-1zM20 35h1v1h-1zM22 35h1v1h-1zM24 35h1v1h-1zM25 35h1v1h-1zM28 35h1v1h-1zM33 35h1v1h-1zM34 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM16 36h1v1h-1zM17 36h1v1h-1zM20 36h1v1h-1zM21 36h1v1h-1zM22 36h1v1h-1zM24 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM31 36h1v1h-1zM35 36h1v1h-1z"}, "loan": {"n": 41, "d": "M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM17 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM29 14h1v1h-1zM31 14h1v1h-1zM33 14h1v1h-1zM34 14h1v1h-1zM35 14h1v1h-1zM4 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM4 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM19 16h1v1h-1zM22 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM35 16h1v1h-1zM36 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM34 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM4 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM33 18h1v1h-1zM34 18h1v1h-1zM35 18h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM35 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM32 20h1v1h-1zM35 20h1v1h-1zM36 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM12 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM36 21h1v1h-1zM5 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM25 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM34 22h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM35 23h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM35 24h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM33 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM8 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM25 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM4 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM36 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM25 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM19 32h1v1h-1zM22 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM19 33h1v1h-1zM20 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM32 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM21 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM27 34h1v1h-1zM29 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM33 34h1v1h-1zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM15 35h1v1h-1zM16 35h1v1h-1zM18 35h1v1h-1zM20 35h1v1h-1zM24 35h1v1h-1zM25 35h1v1h-1zM28 35h1v1h-1zM33 35h1v1h-1zM34 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM14 36h1v1h-1zM18 36h1v1h-1zM20 36h1v1h-1zM21 36h1v1h-1zM22 36h1v1h-1zM24 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM31 36h1v1h-1zM35 36h1v1h-1z"}};
+var MY_EKASH = '078 512 3480';
+var GROUP_TARGET = 40000;
+var GROUP_MEMBERS = [
+  { name: 'Divine Uwase', short: 'DU', bg: '#FCE3C4', total: 95000, month: 40000 },
+  { name: 'Jean Bosco Habimana', short: 'JB', bg: '#BFDDF6', total: 82000, month: 40000 },
+  { name: 'Claudine Ishimwe', short: 'CI', bg: '#FCE3C4', total: 71000, month: 30000 },
+  { name: 'Grace Mukamana', short: 'GM', bg: '#EBDDF3', total: 64000, month: 40000 },
+  { name: 'Eric Nshimiyimana', short: 'EN', bg: '#D6E4F7', total: 52000, month: 10000 },
+  { name: 'Patrick Mugisha', short: 'PM', bg: '#D6E4F7', total: 48000, month: 20000 },
+  { name: 'Sandrine Uwimana', short: 'SU', bg: '#EBDDF3', total: 45000, month: 30000 },
+  { name: 'Aimable Niyonzima', short: 'AN', bg: '#DCEBFB', total: 40000, month: 20000 },
+  { name: 'Josiane Mukeshimana', short: 'JM', bg: '#FBE3E3', total: 36000, month: 10000 },
+  { name: 'Olivier Habineza', short: 'OH', bg: '#E5E7EB', total: 30000, month: 0 },
+  { name: 'Yvonne Umutoni', short: 'YU', bg: '#FDF0C2', total: 27000, month: 10000 }
+];
+var NOTIF_SEED = [
+  { id: 'n1', type: 'in', title: 'You received RWF 35,000', body: 'From Eric Nshimiyimana to your current account', at: txAt(0, 9, 14) },
+  { id: 'n2', type: 'req', title: 'Divine Uwase requested RWF 6,000', body: 'For: Lunch on Friday. Tap to pay.', at: txAt(0, 8, 2) },
+  { id: 'n3', type: 'group', title: 'Group contribution due Friday', body: 'Abaturanyi Savings needs RWF 10,000 for week 6', at: txAt(1, 10, 0) },
+  { id: 'n4', type: 'report', title: 'Your November spending report', body: 'See where your money went last month', at: txAt(1, 7, 30) },
+  { id: 'n5', type: 'loan', title: 'Loan repayment reminder', body: '', at: txAt(2, 18, 0) }
+];
+var MONTH_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var RANGE_LABELS = { today: 'Today', week: 'This week', month: 'This month', year: 'This year', custom: 'Custom' };
+var RANGE_KEYS = ['today', 'week', 'month', 'year', 'custom'];
 var INIT = {
+  pin: '', receipt: null, receiptHidden: false, shareMsg: '', afterDone: null,
+  range: 'month', rangeOpen: false, customFrom: '', customTo: '',
+  stmtPeriod: 'month', stmtFrom: '', stmtTo: '', stmtDest: 'download', stmtEmail: '', stmtWa: '', stmtFormat: 'pdf',
+  reqAmt: '', reqItems: [], reqNote: '', reqMode: false, reqNext: 1, notifRead: {},
+  loanMode: 'borrow', loanInput: '', termsOk: false, planTerm: 1,
+  moveKind: 'topup', moveAcct: 'current', moveAmt: '', acctKey: 'current', acctMsg: '', groupMonth: 20000,
+
   activeCard: 'current', personalSaved: 85000, payMode: false,
   tab: 'home', overlay: null, prev: null,
   balance: 248500, hidden: false,
   saved: 50000, groupPaid: 7, youPaid: false,
-  buyMode: false, buyQuery: '', sendFrom: 'current', toText: '', noteText: '', limit: 150000, loan: { principal: 100000, total: 106000, paid: 53000, term: 2, installment: 53000, due: 'Wed, 30 Dec' },
+  buyMode: false, buyQuery: '', sendFrom: 'current', toText: '', noteText: '', limit: 150000, loan: null,
   amountMode: 'send', topupTarget: 'current', fromContacts: false,
   sendTo: 'c1', amountStr: '',
   confirmKind: null, doneKind: null, doneInfo: null,
@@ -1363,7 +1814,7 @@ class Component extends DCLogic {
 
     // navigation
     var goTab = function (tab) { return function () { set({ tab: tab, overlay: null }); }; };
-    var open = function (o, extra) { set(Object.assign({ overlay: o, prev: ov }, extra || {})); };
+    var open = function (o, extra) { set(Object.assign({ overlay: o, prev: ov, pin: '' }, extra || {})); };
     var back = function () {
       if (ov === 'contacts' && s.prev === 'sendPicker') { set({ overlay: 'sendPicker', prev: null }); return; }
       if (ov === 'sendForm') { set({ overlay: s.prev === 'contacts' ? 'contacts' : s.prev === 'sendPicker' ? 'sendPicker' : null }); return; }
@@ -1399,6 +1850,7 @@ class Component extends DCLogic {
     var ek = s.ekStr || '';
     var fmtEk = fmtAcct;
     var toForm = function (c) {
+      if (s.reqMode) return reqDoneState('Mulla', c.name);
       var base = { overlay: 'sendForm', prev: 'sendPicker', amountStr: '', noteText: '', sendFrom: 'current', payMode: false, buyMode: false };
       return Object.assign(base, { sendTo: c.id, recipientPicked: true, toText: c.name });
     };
@@ -1571,8 +2023,8 @@ class Component extends DCLogic {
       var items = g.items.filter(function (it) { return !q || (it.name + ' ' + it.phone + ' ' + g.title).toLowerCase().indexOf(q) >= 0; });
       return { title: g.title, items: items.map(function (it, i) {
         return Object.assign({}, it, { divider: i === items.length - 1 ? '0' : '1px solid #EBF0F5', pick: function () {
-          if (it.action === 'repay' && loan) { set({ overlay: 'confirm', confirmKind: 'repay', prev: 'buy' }); return; }
-          if (it.action === 'savings') { set({ overlay: 'sendAmount', amountMode: 'topup', topupTarget: 'savings', amountStr: '', buyMode: true }); return; }
+          if (it.action === 'repay') { set({ overlay: 'loan', prev: 'buy', loanMode: loan ? 'repay' : 'borrow', loanInput: '' }); return; }
+          if (it.action === 'savings') { set({ overlay: 'move', prev: 'buy', moveKind: 'topup', moveAcct: 'savings', moveAmt: '' }); return; }
           set({ sendTo: it.id, amountStr: '', overlay: 'sendAmount', amountMode: 'send', payMode: true, buyMode: true, fromContacts: false });
         } });
       }) };
@@ -1599,7 +2051,7 @@ class Component extends DCLogic {
       if (i !== cardIdx) set({ cardIdx: i });
     };
 
-    return {
+    var R = {
       brand: brand,
       headTop: headTop,
       showTabs: !ov || ov === 'more',
@@ -1651,7 +2103,7 @@ class Component extends DCLogic {
       noteText: s.noteText || '',
       onNoteInput: function (e) { set({ noteText: (e.target.value || '').slice(0, 60) }); },
       sendFormBlocked: sendFormBlocked, sendFormOpacity: sendFormBlocked ? '0.45' : '1',
-      sendFormContinue: function () { if (!sendFormBlocked) set({ overlay: 'confirm', confirmKind: 'sendForm' }); },
+      sendFormContinue: function () { if (!sendFormBlocked) set({ overlay: 'confirm', pin: '', confirmKind: 'sendForm' }); },
       openRequest: function () { open('receive', { copied: false }); },
       openContacts: function () { open('contacts'); },
       openMore: function () { open('more'); },
@@ -1692,7 +2144,7 @@ class Component extends DCLogic {
       amountHintColor: overBal ? '#A3261B' : '#586474',
       sendBlocked: sendBlocked,
       sendOpacity: sendBlocked ? '0.45' : '1',
-      toSendConfirm: function () { if (!sendBlocked) set({ overlay: 'confirm', confirmKind: isTopup ? 'topup' : 'send' }); },
+      toSendConfirm: function () { if (!sendBlocked) set({ overlay: 'confirm', pin: '', confirmKind: isTopup ? 'topup' : 'send' }); },
 
       confirmLead: confirmLead, confirmAmount: confirmAmount, confirmRows: confirmRows, confirmCta: confirmCta, confirm: confirm,
       doneTitle: doneTitle, doneBody: doneBody,
@@ -1720,6 +2172,380 @@ class Component extends DCLogic {
       loanPickText: fmt(s.loanAmt),
       acceptLoan: acceptLoan
     };
+
+    // ================= v2 screens =================
+    var V2 = {};
+    var origConfirm = R.confirm, origBack = R.back;
+    var pin = s.pin || '';
+    var addDays = function (n) { var d = new Date(); d.setDate(d.getDate() + n); return d; };
+    var dayText = function (d) { return DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MON_LONG[d.getMonth()] + ' ' + d.getFullYear(); };
+    var shortDay = function (d) { return DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MON_LONG[d.getMonth()]; };
+    var rowsOf = function (pairs) { return pairs.map(function (r, i) { return { label: r[0], value: r[1], divider: i === pairs.length - 1 ? '0' : '1px solid #F0F1F3' }; }); };
+    var chipOf = function (on) { return { bg: on ? brand : '#FFFFFF', color: on ? '#FFFFFF' : '#0F1B2D', border: on ? '1.5px solid ' + brand : '1px solid #C9D2DE', pressed: on ? 'true' : 'false' }; };
+    var radioOf = function (on) { return { checked: on ? 'true' : 'false', border: on ? '1.5px solid ' + brand : '1px solid #E5E7EB', bg: on ? '#F3F8FD' : '#FFFFFF', ring: on ? '2px solid ' + brand : '2px solid #B6C2D1', dot: on ? brand : 'transparent' }; };
+    var digitsOf = function (v, n) { return (v || '').replace(/\D/g, '').slice(0, n || 9); };
+    var bal = function (k) { return k === 'current' ? s.balance : k === 'savings' ? s.personalSaved : s.saved; };
+    var copyText = function (t, okMsg, key) {
+      var done = function () { var o = {}; o[key] = okMsg; set(o); };
+      try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, done); return; } } catch (e) {}
+      done();
+    };
+    var shareText = function (title, t, key, copiedMsg) {
+      try { if (navigator.share) { navigator.share({ title: title, text: t }).catch(function () {}); return; } } catch (e) {}
+      copyText(t, copiedMsg, key);
+    };
+    var MOMO = { name: 'MTN MoMo wallet', line: MY_EKASH + ' · MTN MoMo', mono: 'MoMo', bg: '#FDF0C2', fg: '#5C4300', inst: 'MTN MoMo', number: MY_EKASH };
+    var acctParty = function (k) { var a = ACCTS[k]; return { name: a.name, line: fmtAcct(a.number) + ' · Mulla', mono: a.mono, bg: '#DCEBFB', fg: '#0F3F66', inst: 'Mulla', number: fmtAcct(a.number) }; };
+    var owed = loan ? loan.total - loan.paid : 0;
+
+    // ---- navigation helpers
+    var openMove = function (kind, acct, amt) { return function () { set({ overlay: 'move', prev: ov, moveKind: kind, moveAcct: acct, moveAmt: amt ? String(amt) : '', pin: '' }); }; };
+    var openAcct = function (k) { return function () { set({ overlay: 'acct', prev: ov, acctKey: k, acctMsg: '' }); }; };
+    var openBoard = function () { set({ overlay: 'board', prev: ov }); };
+    var openLoan = function (mode) { return function () { set({ overlay: 'loan', prev: ov, loanMode: mode, loanInput: '' }); }; };
+
+    // ---- move (top up / withdraw)
+    var mk = s.moveKind, ma = s.moveAcct;
+    var moveFrom = mk === 'topup' ? (ma === 'current' ? MOMO : acctParty('current')) : acctParty(ma);
+    var moveTo = mk === 'topup' ? acctParty(ma) : (ma === 'current' ? MOMO : acctParty('current'));
+    var mAmt = parseInt(s.moveAmt || '0', 10) || 0;
+    var srcBal = (mk === 'topup' && ma === 'current') ? Infinity : bal(mk === 'topup' ? 'current' : ma);
+    var mOver = mAmt > srcBal;
+    var moveBlocked = mAmt <= 0 || mOver;
+    Object.assign(V2, {
+      isMove: ov === 'move', moveFrom: moveFrom, moveTo: moveTo,
+      moveTitle: mk === 'topup' ? 'Top up ' + ACCTS[ma].name.toLowerCase() : 'Withdraw from ' + ACCTS[ma].name.toLowerCase(),
+      moveAmountText: mAmt > 0 ? mAmt.toLocaleString('en-US') : '',
+      onMoveAmount: function (e) { set({ moveAmt: digitsOf(e.target.value) }); },
+      moveHint: mOver ? 'That\'s more than you have in your ' + moveFrom.name.toLowerCase() : (srcBal === Infinity ? 'From your MTN MoMo wallet' : 'Available: ' + fmt(srcBal)),
+      moveHintColor: mOver ? '#B42318' : '#586474', moveBorder: mOver ? '#B42318' : '#C9D2DE',
+      moveBlocked: moveBlocked, moveOpacity: moveBlocked ? '0.45' : '1',
+      moveContinue: function () { if (!moveBlocked) set({ overlay: 'confirm', confirmKind: 'move', pin: '' }); }
+    });
+
+    // ---- loan
+    var limitLeft = Math.max(0, s.limit - owed);
+    var lm = owed > 0 ? (s.loanMode === 'borrow' ? 'borrow' : 'repay') : 'borrow';
+    var lAmt = parseInt(s.loanInput || '0', 10) || 0;
+    var lOver = lm === 'borrow' ? lAmt > limitLeft : (lAmt > owed || lAmt > s.balance);
+    var loanBlocked = lAmt <= 0 || lOver;
+    var tabStyle = function (on) { return { bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 3px rgba(15, 27, 45, 0.15)' : 'none', sel: on ? 'true' : 'false' }; };
+    var tR = tabStyle(lm === 'repay'), tB = tabStyle(lm === 'borrow');
+    var pt = s.planTerm || 1;
+    var pTotal = Math.round(lAmt * (1 + FEE_RATE * pt)), pInst = Math.round(pTotal / pt);
+    var firstDue = addDays(30);
+    Object.assign(V2, {
+      isLoan: ov === 'loan', isLoanTerms: ov === 'loanTerms', isLoanPlan: ov === 'loanPlan',
+      owedText: fmtH(owed), hasOwed: owed > 0,
+      owedSub: owed > 0 ? 'Next payment ' + fmt(Math.min(loan.installment, owed)) + ' · due ' + loan.due : 'No active loan · your limit is ' + fmt(s.limit),
+      tabRepayBg: tR.bg, tabRepayShadow: tR.shadow, tabRepaySel: tR.sel, tabBorrowBg: tB.bg, tabBorrowShadow: tB.shadow, tabBorrowSel: tB.sel,
+      setRepay: function () { set({ loanMode: 'repay', loanInput: '' }); }, setBorrow: function () { set({ loanMode: 'borrow', loanInput: '' }); },
+      loanInputLabel: lm === 'borrow' ? 'How much do you want to borrow?' : 'Enter amount you want to pay',
+      loanInputText: lAmt > 0 ? lAmt.toLocaleString('en-US') : '',
+      onLoanInput: function (e) { set({ loanInput: digitsOf(e.target.value) }); },
+      loanHint: lm === 'borrow' ? (lOver ? 'Your available limit is ' + fmt(limitLeft) : 'You can borrow up to ' + fmt(limitLeft))
+        : (lAmt > owed ? 'You only owe ' + fmt(owed) : lAmt > s.balance ? 'Not enough in your current account' : 'From your current account · ' + fmt(s.balance) + ' available'),
+      loanHintColor: lOver ? '#B42318' : '#586474', loanBorder: lOver ? '#B42318' : '#C9D2DE',
+      loanBlocked: loanBlocked, loanOpacity: loanBlocked ? '0.45' : '1',
+      loanContinue: function () {
+        if (loanBlocked) return;
+        if (lm === 'borrow') set({ overlay: 'loanTerms', termsOk: false, planTerm: 1 });
+        else set({ overlay: 'confirm', confirmKind: 'loanRepay', pin: '' });
+      },
+      loanReqText: fmt(lAmt),
+      toggleTerms: function () { set({ termsOk: !s.termsOk }); }, termsAria: s.termsOk ? 'true' : 'false',
+      termsBoxBorder: s.termsOk ? brand : '#9AA6B5', termsBoxBg: s.termsOk ? brand : '#FFFFFF',
+      termsBlocked: !s.termsOk, termsOpacity: s.termsOk ? '1' : '0.45',
+      termsContinue: function () { if (s.termsOk) set({ overlay: 'loanPlan' }); },
+      planTerms: [1, 2, 3].map(function (t) { return Object.assign({ label: t + (t > 1 ? ' months' : ' month'), pick: function () { set({ planTerm: t }); } }, chipOf(t === pt)); }),
+      planRows: rowsOf([['Loan amount', fmt(lAmt)], ['Service fee (3% × ' + pt + (pt > 1 ? ' months)' : ' month)'), fmt(pTotal - lAmt)], ['Total to repay', fmt(pTotal)],
+        ['Payments', pt + ' × ' + fmt(pInst)], ['First payment', dayText(firstDue)], ['Paid into', 'Current account']]),
+      planSchedule: Array.apply(null, Array(pt)).map(function (_, i) { return { n: String(i + 1), date: dayText(addDays(30 * (i + 1))), amount: fmt(i === pt - 1 ? pTotal - pInst * (pt - 1) : pInst), divider: i === pt - 1 ? '0' : '1px solid #F0F1F3' }; }),
+      acceptPlanLabel: 'Accept and borrow ' + fmt(lAmt),
+      acceptPlan: function () {
+        var dueT = shortDay(firstDue);
+        var nl = loan ? Object.assign({}, loan, { principal: loan.principal + lAmt, total: loan.total + pTotal, term: pt, installment: Math.round((owed + pTotal) / pt), due: dueT })
+          : { principal: lAmt, total: pTotal, paid: 0, term: pt, installment: pInst, due: dueT };
+        var add = self.addTxn(s, 'loan', 'Mulla loan', lAmt);
+        set(Object.assign({ balance: s.balance + lAmt, loan: nl, overlay: 'done', doneKind: 'loanBorrow', doneInfo: { amt: lAmt }, afterDone: 'loan', loanMode: 'repay', loanInput: '',
+          receipt: { amount: fmt(lAmt), ref: 'MUL' + Date.now().toString(36).toUpperCase().slice(-8), rows: [['From', 'Mulla Loans'], ['To', 'Current account'], ['Bank/Wallet', 'Mulla'], ['Account number', fmtAcct(ACCTS.current.number)], ['Service fee', fmt(pTotal - lAmt)], ['Total to repay', fmt(pTotal)], ['Payments', pt + ' × ' + fmt(pInst)], ['First payment', dayText(firstDue)]] },
+          receiptHidden: false, shareMsg: '' }, add));
+      }
+    });
+
+    // ---- confirm (PIN + rows)
+    var cRows = null, cLead = null, cAmt = null, cCta = null;
+    if (ck === 'move') {
+      cLead = mk === 'topup' ? 'You are adding' : 'You are withdrawing'; cAmt = fmt(mAmt); cCta = (mk === 'topup' ? 'Top up ' : 'Withdraw ') + fmt(mAmt);
+      cRows = [['From', moveFrom.name], ['To', moveTo.name], ['Bank/Wallet', moveTo.inst], ['Account number', moveTo.number], ['Fee', 'Free']];
+    } else if (ck === 'loanRepay') {
+      cLead = 'Loan repayment'; cAmt = fmt(lAmt); cCta = 'Pay ' + fmt(lAmt);
+      cRows = [['From', 'Current account'], ['To', 'Mulla Loans'], ['Bank/Wallet', 'Mulla'], ['Account number', fmtAcct(ACCTS.loan.number)], ['Fee', 'Free']];
+    } else if (ck === 'sendForm' && recipient) {
+      cRows = [['From', 'Current account'], ['To', recipient.name], ['Bank/Wallet', picked ? picked.instName : 'eKash'], ['Account number', recipient.phone || recipient.name], ['Fee', 'Free']];
+      if ((s.noteText || '').trim()) cRows.splice(4, 0, ['Note', s.noteText.trim()]);
+    } else if (ck === 'send') {
+      cRows = [['From', 'Current account'], ['To', contact.name], ['Bank/Wallet', 'Mulla Pay'], ['Account number', '[ACCOUNT NUMBER]'], ['Fee', 'Free']];
+    } else if (ck === 'contribute') {
+      cRows = [['From', 'Current account'], ['To', 'Abaturanyi Savings'], ['Bank/Wallet', 'Mulla'], ['Account number', fmtAcct(ACCTS.group.number)], ['Fee', 'Free']];
+    } else if (ck === 'repay' && loan) {
+      cRows = [['From', 'Current account'], ['To', 'Mulla Loans'], ['Bank/Wallet', 'Mulla'], ['Account number', fmtAcct(ACCTS.loan.number)], ['Fee', 'Free']];
+    }
+    var confirmPairs = cRows || R.confirmRows.filter(function (r) { return !/balance after/i.test(r.label); }).map(function (r) { return [r.label, r.value]; });
+    V2.confirmRows = rowsOf(confirmPairs);
+    if (cLead) { V2.confirmLead = cLead; V2.confirmAmount = cAmt; V2.confirmCta = cCta; }
+    var confirmAmountNow = cAmt || R.confirmAmount;
+    V2.pin = pin;
+    V2.onPin = function (e) { set({ pin: digitsOf(e.target.value, 5) }); };
+    V2.pinBoxes = [0, 1, 2, 3, 4].map(function (i) { return { border: i === pin.length ? '2px solid ' + brand : i < pin.length ? '1.5px solid #0F1B2D' : '1.5px solid #C9D2DE', dot: i < pin.length ? '1' : '0' }; });
+    V2.pinBlocked = pin.length < 5; V2.pinOpacity = pin.length < 5 ? '0.45' : '1';
+    V2.confirm = function () {
+      if (pin.length < 5) return;
+      var base = { pin: '', receiptHidden: false, shareMsg: '', receipt: { amount: confirmAmountNow, rows: confirmPairs, ref: 'MUL' + Date.now().toString(36).toUpperCase().slice(-8) } };
+      if (ck === 'move') {
+        var upd = { overlay: 'done', doneKind: mk === 'topup' ? 'moveTopup' : 'moveWithdraw', doneInfo: { amt: mAmt, name: moveTo.name }, afterDone: s.prev === 'board' ? 'board' : null };
+        var add;
+        if (mk === 'topup' && ma === 'current') { upd.balance = s.balance + mAmt; add = self.addTxn(s, 'in', 'Top-up from MTN MoMo', mAmt); }
+        else if (mk === 'topup' && ma === 'savings') { upd.balance = s.balance - mAmt; upd.personalSaved = s.personalSaved + mAmt; add = self.addTxn(s, 'save', 'To Savings account', -mAmt); }
+        else if (mk === 'topup') { upd.balance = s.balance - mAmt; upd.saved = s.saved + mAmt; upd.groupMonth = (s.groupMonth || 0) + mAmt; if (mAmt >= 10000) upd.youPaid = true; add = self.addTxn(s, 'save', 'Abaturanyi Savings', -mAmt); }
+        else if (ma === 'current') { upd.balance = s.balance - mAmt; add = self.addTxn(s, 'out', 'Withdraw to MTN MoMo', -mAmt); }
+        else { upd.personalSaved = s.personalSaved - mAmt; upd.balance = s.balance + mAmt; add = self.addTxn(s, 'in', 'From Savings account', mAmt); }
+        set(Object.assign(upd, add, base)); return;
+      }
+      if (ck === 'loanRepay' && loan) {
+        var paid = loan.paid + lAmt, cleared = paid >= loan.total - 1;
+        var add2 = self.addTxn(s, 'loan', 'Loan repayment', -lAmt);
+        set(Object.assign({ balance: s.balance - lAmt, loan: cleared ? null : Object.assign({}, loan, { paid: paid }), limit: cleared ? s.limit + 25000 : s.limit,
+          overlay: 'done', doneKind: cleared ? 'loanCleared' : 'loanRepay', doneInfo: { amt: lAmt }, afterDone: 'loan', loanInput: '', loanMode: 'repay' }, add2, base));
+        return;
+      }
+      origConfirm();
+      set(base);
+    };
+
+    // ---- receipt
+    var rc = s.receipt || { amount: '', rows: [], ref: '' };
+    var mask = function (label, v) {
+      if (!s.receiptHidden) return v;
+      if (/account number/i.test(label)) return '•••• ' + String(v).replace(/\s/g, '').slice(-4);
+      if (/RWF/.test(v)) return 'RWF ••••••';
+      return v;
+    };
+    var recPairs = rc.rows.concat([['Date', fmtFull(Date.now())]]).concat(rc.ref ? [['Reference', rc.ref]] : []);
+    V2.receiptRows = rowsOf(recPairs.map(function (r) { return [r[0], mask(r[0], r[1])]; }));
+    V2.receiptAmount = s.receiptHidden && rc.amount ? 'RWF ••••••' : rc.amount;
+    V2.receiptHidden = !!s.receiptHidden; V2.receiptShown = !s.receiptHidden; V2.receiptHiddenAria = s.receiptHidden ? 'true' : 'false';
+    V2.receiptHideLabel = s.receiptHidden ? 'Show details' : 'Hide details';
+    V2.toggleReceiptHide = function () { set({ receiptHidden: !s.receiptHidden }); };
+    V2.shareMsg = s.shareMsg || ''; V2.shareMsgShow = !!s.shareMsg;
+    var dk2 = s.doneKind, di2 = s.doneInfo || {};
+    var titles = {
+      moveTopup: ['Top-up complete', fmt(di2.amt || 0) + ' has been added to your ' + (di2.name || '').toLowerCase() + '.'],
+      moveWithdraw: ['Withdrawal complete', fmt(di2.amt || 0) + ' has been sent to your ' + (di2.name || '') + '.'],
+      loanBorrow: ['Loan sent to your account', 'The money is in your current account now. You can repay early at any time.'],
+      loanRepay: ['Payment received', 'Thanks for paying on time. Every on-time payment helps your limit grow.'],
+      request: ['Request sent', 'We\'ll let you know as soon as ' + (di2.who || 'they') + ' pays.'],
+      statement: ['Statement ready', di2.body || '']
+    };
+    if (titles[dk2]) { V2.doneTitle = titles[dk2][0]; V2.doneBody = titles[dk2][1]; }
+    V2.shareReceipt2 = function () {
+      var t = 'Mulla receipt\n' + (V2.doneTitle || R.doneTitle) + (rc.amount ? ': ' + rc.amount : '') + '\n' + recPairs.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n');
+      shareText('Mulla receipt', t, 'shareMsg', 'Receipt copied. Paste it anywhere to share.');
+    };
+    V2.finish = function () { set({ overlay: s.afterDone || null, afterDone: null, prev: null, amountStr: '', pin: '', receiptHidden: false, shareMsg: '', reqMode: false }); };
+
+    // ---- home cards
+    var cardDefs = {
+      current: { name: 'Current account', acctLine: 'Acc ' + fmtAcct(ACCTS.current.number), label: 'Available balance', big: fmtH(s.balance), primaryLabel: 'Top up', primary: openMove('topup', 'current'), secondaryLabel: 'Withdraw', secondary: openMove('withdraw', 'current'), details: openAcct('current') },
+      savings: { name: 'Savings account', acctLine: 'Acc ' + fmtAcct(ACCTS.savings.number), label: 'Saved', big: fmtH(s.personalSaved), primaryLabel: 'Top up', primary: openMove('topup', 'savings'), secondaryLabel: 'Withdraw', secondary: openMove('withdraw', 'savings'), details: openAcct('savings') },
+      group: { name: 'Group account', acctLine: 'Abaturanyi Savings · ' + groupPaid + ' of 12 paid', label: 'Your contributions', big: fmtH(s.saved), primaryLabel: 'Top up', primary: openMove('topup', 'group'), secondaryLabel: 'Leaderboard', secondary: openBoard, details: openBoard },
+      loan: { name: 'Loan account', acctLine: 'Acc ' + fmtAcct(ACCTS.loan.number), label: 'You owe', big: fmtH(owed), primaryLabel: owed > 0 ? 'Repay' : 'Borrow', primary: openLoan(owed > 0 ? 'repay' : 'borrow'), secondaryLabel: 'Details', secondary: openAcct('loan'), details: openLoan(owed > 0 ? 'repay' : 'borrow') }
+    };
+    V2.cards = ACCOUNTS.map(function (k) { return Object.assign({}, cardDefs[k], { isCurrent: k === 'current', isLoan: k === 'loan', isSavings: k === 'savings', isGroup: k === 'group' }); });
+    V2.balShown = !s.hidden; V2.balHidden = !!s.hidden;
+
+    // ---- account details
+    var ak = s.acctKey || 'current', av = ACCTS[ak];
+    var qr = QR[ak] || QR.current;
+    V2.isAcct = ov === 'acct';
+    V2.acctView = { name: av.name, numberText: fmtAcct(av.number), qr: qr.d, qrBox: '0 0 ' + qr.n + ' ' + qr.n };
+    var acctPairs = [['Account name', 'Aline Ingabire'], ['Account type', av.type], ['Account number', fmtAcct(av.number)], ['eKash number', MY_EKASH], ['Bank/Wallet', 'Mulla'], ['Currency', 'RWF']];
+    if (ak === 'loan') acctPairs = acctPairs.concat([['You owe', fmtH(owed)], ['Loan limit', fmt(s.limit)], ['Next payment', loan ? fmt(Math.min(loan.installment, owed)) + ' · ' + loan.due : 'None']]);
+    else acctPairs = acctPairs.concat([['Balance', fmtH(bal(ak))], ['Daily limit', 'RWF 1,000,000']]);
+    acctPairs = acctPairs.concat([['Status', 'Active'], ['Opened', 'Wed, 12 Mar 2025']]);
+    V2.acctRows = rowsOf(acctPairs);
+    V2.acctMsg = s.acctMsg || ''; V2.acctMsgShow = !!s.acctMsg;
+    V2.copyAcct = function () { copyText(av.number, 'Account number copied', 'acctMsg'); };
+    V2.shareAcct = function () { shareText('My Mulla account', 'Pay me on Mulla\nName: Aline Ingabire\n' + av.name + ': ' + fmtAcct(av.number) + '\neKash: ' + MY_EKASH, 'acctMsg', 'Details copied. Paste them anywhere to share.'); };
+
+    // ---- group leaderboard
+    var myMonth = s.groupMonth || 0, need = Math.max(0, GROUP_TARGET - myMonth);
+    var everyone = GROUP_MEMBERS.map(function (m) { return Object.assign({}, m, { me: false }); }).concat([{ name: 'You', short: 'AI', bg: '#BFDDF6', total: s.saved, month: myMonth, me: true }]);
+    everyone.sort(function (a, b) { return b.total - a.total; });
+    var myRank = 0;
+    V2.board = everyone.map(function (m, i) {
+      if (m.me) myRank = i + 1;
+      return { rank: String(i + 1), name: m.name, short: m.short, bg: m.bg, totalText: fmt(m.total), pct: Math.min(100, Math.round(m.month / GROUP_TARGET * 100)) + '%',
+        rowBg: m.me ? '#EEF5FD' : 'transparent', radius: m.me ? '12px' : '0', weight: m.me ? '700' : '500', rankColor: i < 3 ? brand : '#6B7280', divider: i === everyone.length - 1 ? '0' : '1px solid #F0F1F3' };
+    });
+    var borrowCap = Math.floor(s.saved * 2 / 5000) * 5000;
+    Object.assign(V2, {
+      isBoard: ov === 'board', myRank: String(myRank), mySavedText: fmtH(s.saved),
+      myMonthText: fmt(myMonth) + ' of ' + fmt(GROUP_TARGET), myMonthPct: Math.min(100, Math.round(myMonth / GROUP_TARGET * 100)) + '%',
+      myTopupNeed: need > 0 ? 'Top up ' + fmt(need) + ' to reach this month\'s target' : 'You\'ve reached this month\'s target',
+      groupBorrowText: fmt(borrowCap),
+      groupBorrowWhen: need > 0 ? 'Available once this month\'s ' + fmt(GROUP_TARGET) + ' is in' : 'Available now · repay within 3 months',
+      groupTopupLabel: need > 0 ? 'Top up ' + fmt(need) : 'Top up more',
+      groupTopup: openMove('topup', 'group', need || '')
+    });
+
+    // ---- activity range
+    var range = s.range || 'month';
+    var startOf = function (r) { var d = new Date(); d.setHours(0, 0, 0, 0); if (r === 'week') d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); else if (r === 'month') d.setDate(1); else if (r === 'year') d.setMonth(0, 1); return d.getTime(); };
+    var inPeriod = function (r, from, to) {
+      return function (t) {
+        if (r === 'custom') { var f = from ? new Date(from + 'T00:00:00').getTime() : -Infinity, e = to ? new Date(to + 'T23:59:59').getTime() : Infinity; return t.at >= f && t.at <= e; }
+        return t.at >= startOf(r);
+      };
+    };
+    var fTx = s.txns.filter(inPeriod(range, s.customFrom, s.customTo));
+    var fIn = 0, fOut = 0; fTx.forEach(function (t) { if (t.amount > 0) fIn += t.amount; else fOut -= t.amount; });
+    Object.assign(V2, {
+      allTxns: mapTxn(fTx), inText: '+ ' + fmt(fIn), outText: '− ' + fmt(fOut), actEmpty: fTx.length === 0,
+      rangeLabel: RANGE_LABELS[range], rangeOpen: !!s.rangeOpen, rangeOpenAria: s.rangeOpen ? 'true' : 'false', rangeCustom: range === 'custom',
+      toggleRange: function () { set({ rangeOpen: !s.rangeOpen }); },
+      rangeOptions: RANGE_KEYS.map(function (k) { var on = k === range; return { label: RANGE_LABELS[k], selected: on ? 'true' : 'false', bg: on ? '#E1EEFA' : 'transparent', color: on ? '#0F4C81' : '#0F1B2D', pick: function () { set({ range: k, rangeOpen: false }); } }; }),
+      customFrom: s.customFrom || '', customTo: s.customTo || '',
+      onCustomFrom: function (e) { set({ customFrom: e.target.value }); }, onCustomTo: function (e) { set({ customTo: e.target.value }); },
+      openStmt: function () { set({ overlay: 'stmt', prev: null, stmtPeriod: range, stmtFrom: s.customFrom || '', stmtTo: s.customTo || '', rangeOpen: false }); }
+    });
+
+    // ---- statement
+    var sp = s.stmtPeriod || 'month', sd = s.stmtDest || 'download', sf = s.stmtFormat || 'pdf';
+    var DESTS = [['download', 'Download to this phone', 'Save the file on your phone'], ['email', 'Email', 'Send it to an email address'], ['whatsapp', 'WhatsApp', 'Send it to a WhatsApp number']];
+    var FORMATS = [['pdf', 'PDF'], ['xlsx', 'Excel'], ['csv', 'CSV']];
+    var sTx = s.txns.filter(inPeriod(sp, s.stmtFrom, s.stmtTo));
+    var stmtBlocked = (sp === 'custom' && (!s.stmtFrom || !s.stmtTo)) || (sd === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.stmtEmail || '')) || (sd === 'whatsapp' && digitsOf(s.stmtWa, 12).length < 10);
+    var periodText = sp === 'custom' ? (s.stmtFrom || '…') + ' to ' + (s.stmtTo || '…') : RANGE_LABELS[sp];
+    Object.assign(V2, {
+      isStmt: ov === 'stmt', stmtCustom: sp === 'custom',
+      stmtPeriods: RANGE_KEYS.map(function (k) { return Object.assign({ label: RANGE_LABELS[k], pick: function () { set({ stmtPeriod: k }); } }, chipOf(k === sp)); }),
+      stmtFrom: s.stmtFrom || '', stmtTo: s.stmtTo || '',
+      onStmtFrom: function (e) { set({ stmtFrom: e.target.value }); }, onStmtTo: function (e) { set({ stmtTo: e.target.value }); },
+      stmtDests: DESTS.map(function (d) { return Object.assign({ name: d[1], sub: d[2], pick: function () { set({ stmtDest: d[0] }); } }, radioOf(d[0] === sd)); }),
+      stmtNeedsEmail: sd === 'email', stmtNeedsWa: sd === 'whatsapp', stmtEmail: s.stmtEmail || '', stmtWa: s.stmtWa || '',
+      onStmtEmail: function (e) { set({ stmtEmail: e.target.value }); }, onStmtWa: function (e) { set({ stmtWa: e.target.value }); },
+      stmtFormats: FORMATS.map(function (f) { return Object.assign({ label: f[1], pick: function () { set({ stmtFormat: f[0] }); } }, chipOf(f[0] === sf)); }),
+      stmtBlocked: stmtBlocked, stmtOpacity: stmtBlocked ? '0.45' : '1', stmtCta: sd === 'download' ? 'Download statement' : 'Send statement',
+      stmtGo: function () {
+        if (stmtBlocked) return;
+        var fmtName = FORMATS.filter(function (f) { return f[0] === sf; })[0][1];
+        var to = sd === 'download' ? 'This phone' : sd === 'email' ? s.stmtEmail : 'WhatsApp ' + s.stmtWa;
+        var body = sd === 'download' ? 'Your ' + fmtName + ' statement has been saved.' : 'We\'ve sent your ' + fmtName + ' statement to ' + to + '.';
+        if (sd === 'download' && sf === 'csv') {
+          try {
+            var csv = 'Date,Description,Amount (RWF),Reference\n' + sTx.map(function (t) { return '"' + fmtFull(t.at) + '","' + t.title.replace(/"/g, '""') + '",' + t.amount + ',' + txRef(t); }).join('\n');
+            var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'mulla-statement.csv'; document.body.appendChild(a); a.click(); a.remove();
+          } catch (e) {}
+        }
+        set({ overlay: 'done', doneKind: 'statement', doneInfo: { body: body }, afterDone: null, receiptHidden: false, shareMsg: '',
+          receipt: { amount: '', ref: '', rows: [['Account', 'Current account'], ['Period', periodText], ['Transactions', String(sTx.length)], ['Format', fmtName], ['Sent to', to]] } });
+      }
+    });
+
+    // ---- request money
+    var items = s.reqItems || [];
+    var itemsTotal = items.reduce(function (a, it) { return a + (parseInt(it.amt || '0', 10) || 0); }, 0);
+    var reqTotal = itemsTotal > 0 ? itemsTotal : (parseInt(s.reqAmt || '0', 10) || 0);
+    var reqNote = (s.reqNote || '').trim();
+    var itemNames = items.filter(function (it) { return (it.desc || '').trim(); }).map(function (it) { return it.desc.trim() + (it.amt ? ' (' + fmt(parseInt(it.amt, 10)) + ')' : ''); });
+    var updItem = function (id, patch) { return items.map(function (it) { return it.id === id ? Object.assign({}, it, patch) : it; }); };
+    var reqLink = 'https://crepinkayisire.github.io/mulla/';
+    var reqMsg = 'Aline Ingabire is requesting ' + fmt(reqTotal) + (reqNote ? ' for ' + reqNote : '') + ' on Mulla.' + (itemNames.length ? '\nItems: ' + itemNames.join(', ') : '') + '\nPay here: ' + reqLink;
+    var reqBlocked = reqTotal <= 0;
+    function reqDoneState(via, who) {
+      return { overlay: 'done', doneKind: 'request', doneInfo: { amt: reqTotal, who: who }, reqMode: false, afterDone: null, receiptHidden: false, shareMsg: '',
+        receipt: { amount: fmt(reqTotal), ref: 'REQ' + Date.now().toString(36).toUpperCase().slice(-7), rows: [['Requested from', who || 'Anyone with the link'], ['Sent via', via], ['Items', itemNames.length ? itemNames.join(', ') : 'None'], ['Note', reqNote || 'None'], ['Pay to', 'Current account · ' + fmtAcct(ACCTS.current.number)]] } };
+    }
+    var ext = function (url) { try { window.open(url, '_blank'); } catch (e) {} };
+    var enc = encodeURIComponent;
+    Object.assign(V2, {
+      openRequest: function () { set({ overlay: 'request', prev: null, reqAmt: '', reqItems: [], reqNote: '', reqMode: false, reqNext: 1 }); },
+      isRequest: ov === 'request', isRequestVia: ov === 'requestVia',
+      reqAmountLabel: 'Amount', reqAmountText: reqTotal > 0 ? reqTotal.toLocaleString('en-US') : '',
+      onReqAmount: function (e) { if (itemsTotal > 0) return; set({ reqAmt: digitsOf(e.target.value) }); },
+      reqHint: itemsTotal > 0 ? 'Total of your items' : 'How much are you asking for?', reqHintColor: '#586474',
+      reqItems: items.map(function (it, i) { return { n: String(i + 1), desc: it.desc || '', amtText: it.amt ? (parseInt(it.amt, 10) || 0).toLocaleString('en-US') : '',
+        onDesc: function (e) { set({ reqItems: updItem(it.id, { desc: e.target.value.slice(0, 40) }) }); },
+        onAmt: function (e) { set({ reqItems: updItem(it.id, { amt: digitsOf(e.target.value) }) }); },
+        remove: function () { set({ reqItems: items.filter(function (x) { return x.id !== it.id; }) }); } }; }),
+      addItem: function () { set({ reqItems: items.concat([{ id: s.reqNext || 1, desc: '', amt: '' }]), reqNext: (s.reqNext || 1) + 1 }); },
+      reqNote: s.reqNote || '', onReqNote: function (e) { set({ reqNote: e.target.value.slice(0, 60) }); },
+      reqBlocked: reqBlocked, reqOpacity: reqBlocked ? '0.45' : '1',
+      reqContinue: function () { if (!reqBlocked) set({ overlay: 'requestVia' }); },
+      reqTotalText: fmt(reqTotal),
+      reqSummary: (items.length ? items.length + (items.length > 1 ? ' items' : ' item') : 'No items') + (reqNote ? ' · ' + reqNote : ''),
+      reqChannels: [
+        { name: 'Mulla', sub: 'Request from a Mulla or eKash user', mono: 'M', bg: brand, fg: '#FFFFFF', go: function () { set({ overlay: 'sendPicker', reqMode: true, ekStr: '' }); } },
+        { name: 'WhatsApp', sub: 'Send to a chat or group', mono: 'WA', bg: '#E5E7EB', fg: '#1F2937', go: function () { ext('https://wa.me/?text=' + enc(reqMsg)); set(reqDoneState('WhatsApp', '')); } },
+        { name: 'SMS', sub: 'Send as a text message', mono: 'SMS', bg: '#DCEBFB', fg: '#0F3F66', go: function () { ext('sms:?&body=' + enc(reqMsg)); set(reqDoneState('SMS', '')); } },
+        { name: 'Email', sub: 'Send to any email address', mono: '@', bg: '#E8E0F5', fg: '#3E2A6B', go: function () { ext('mailto:?subject=' + enc('Payment request from Aline Ingabire') + '&body=' + enc(reqMsg)); set(reqDoneState('Email', '')); } },
+        { name: 'Copy link', sub: 'Paste it anywhere', mono: 'LINK', bg: '#FDF0C2', fg: '#5C4300', go: function () { copyText(reqMsg, '', 'shareMsg'); set(reqDoneState('Link', '')); } },
+        { name: 'More options', sub: 'Use your phone\'s share menu', mono: '•••', bg: '#F3F6FA', fg: '#0F1B2D', go: function () { shareText('Payment request', reqMsg, 'shareMsg', ''); set(reqDoneState('Share menu', '')); } }
+      ].map(function (c, i, a) { return Object.assign(c, { divider: i === a.length - 1 ? '0' : '1px solid #F0F1F3' }); }),
+      pickerTitle: s.reqMode ? 'Request from' : 'Send money',
+      openSend: function () { set({ overlay: 'sendPicker', ekStr: '', reqMode: false, prev: null }); }
+    });
+
+    // ---- notifications
+    var readMap = s.notifRead || {};
+    var prevMonth = new Date(); prevMonth.setDate(1); prevMonth.setMonth(prevMonth.getMonth() - 1);
+    var pmEnd = new Date(prevMonth.getFullYear(), prevMonth.getMonth() + 1, 0);
+    var iso = function (d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
+    var NAV = {
+      n1: function () { return { overlay: 'txn', txnId: 1, prev: 'notifs', receiptCopied: false, reported: false }; },
+      n2: function () { return { overlay: 'sendForm', prev: 'notifs', sendTo: 'c2', recipientPicked: true, toText: 'Divine Uwase', amountStr: '6000', noteText: 'Lunch on Friday', payMode: false, buyMode: false }; },
+      n3: function () { return { overlay: 'board', prev: 'notifs' }; },
+      n4: function () { return { overlay: null, tab: 'activity', range: 'custom', customFrom: iso(prevMonth), customTo: iso(pmEnd), rangeOpen: false }; },
+      n5: function () { return { overlay: 'loan', prev: 'notifs', loanMode: owed > 0 ? 'repay' : 'borrow', loanInput: '' }; }
+    };
+    var nList = NOTIF_SEED.map(function (n) {
+      var title = n.title, body = n.body;
+      if (n.id === 'n4') title = 'Your ' + MONTH_FULL[prevMonth.getMonth()] + ' spending report';
+      if (n.id === 'n5') { body = owed > 0 ? fmt(Math.min(loan.installment, owed)) + ' due ' + loan.due + ' from your current account' : 'Nothing due. You can borrow up to ' + fmt(limitLeft) + ' today.'; }
+      return Object.assign({}, n, { title: title, body: body });
+    });
+    var unread = nList.filter(function (n) { return !readMap[n.id]; }).length;
+    Object.assign(V2, {
+      isNotifs: ov === 'notifs', hasUnread: unread > 0, unreadCount: String(unread),
+      notifAria: unread ? 'Notifications, ' + unread + ' unread' : 'Notifications',
+      openNotifs: function () { set({ overlay: 'notifs', prev: null }); },
+      markAllRead: function () { var m = {}; nList.forEach(function (n) { m[n.id] = true; }); set({ notifRead: m }); },
+      notifs: nList.map(function (n, i) {
+        var isRead = !!readMap[n.id];
+        var col = { in: ['#E1EEFA', '#0F4C81'], req: ['#FDF0C2', '#5C4300'], group: ['#E8E0F5', '#3E2A6B'], report: ['#DCEBFB', '#0F3F66'], loan: ['#FBE3E3', '#7A1616'] }[n.type];
+        return { title: n.title, body: n.body, when: fmtWhen(n.at), iconBg: col[0], iconFg: col[1], weight: isRead ? '500' : '700', dot: isRead ? '0' : '1',
+          iIn: n.type === 'in', iReq: n.type === 'req', iGroup: n.type === 'group', iReport: n.type === 'report', iLoan: n.type === 'loan',
+          divider: i === nList.length - 1 ? '0' : '1px solid #F0F1F3',
+          open: function () { var m = Object.assign({}, readMap); m[n.id] = true; set(Object.assign({ notifRead: m }, NAV[n.id]())); } };
+      })
+    });
+
+    // ---- back
+    V2.back = function () {
+      var p = s.prev, ret = (p === 'notifs' || p === 'buy' || p === 'board') ? p : null;
+      if (ov === 'notifs') { set({ overlay: null }); return; }
+      if (ov === 'move' || ov === 'acct' || ov === 'board' || ov === 'request' || ov === 'stmt' || ov === 'loan') { set({ overlay: ret, prev: null }); return; }
+      if (ov === 'loanTerms') { set({ overlay: 'loan' }); return; }
+      if (ov === 'loanPlan') { set({ overlay: 'loanTerms' }); return; }
+      if (ov === 'requestVia') { set({ overlay: 'request' }); return; }
+      if (ov === 'sendPicker' && s.reqMode) { set({ overlay: 'requestVia', reqMode: false }); return; }
+      if (ov === 'confirm' && ck === 'move') { set({ overlay: 'move', pin: '' }); return; }
+      if (ov === 'confirm' && ck === 'loanRepay') { set({ overlay: 'loan', pin: '' }); return; }
+      if ((ov === 'txn' || ov === 'sendForm') && p === 'notifs') { set({ overlay: 'notifs' }); return; }
+      origBack();
+    };
+    return Object.assign(R, V2);
   }
 }
 
