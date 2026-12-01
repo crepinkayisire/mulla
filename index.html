@@ -4430,6 +4430,10 @@ class Component extends DCLogic {
         b1Label: 'Top up', b1: mv7('topup', cg7.need || ''), b1Off: false, b1Op: '1',
         b2Label: 'Withdraw', b2: mv7('gwithdraw'), b2Off: cg7.saved <= 0, b2Op: cg7.saved > 0 ? '1' : '0.4'
       });
+    V2.cards = (V2.cards || []).map(function (c) {
+      var k = c.isCurrent ? 'current' : c.isLoan ? 'loan' : c.isSavings ? 'savings' : 'group';
+      return Object.assign({}, c, { acctLine: fmtAcct(ACCTS[k].number) });
+    });
     // shareable receipt
     var rcPayload = { t: V2.doneTitle || R.doneTitle || 'Payment receipt', a: rc.amount || '', s: /approval/i.test(V2.doneTitle || '') ? 'Pending Approval' : 'Completed',
       r: recPairs.map(function (r) { return [String(r[0]), String(r[1])]; }), i: (rc.items || []).map(function (it) { return [it.desc || 'Item', it.amt ? fmt(parseInt(it.amt, 10)) : '']; }), f: rc.ref || '' };
