@@ -31,9 +31,9 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 @media (max-width:500px){
   body{background:#F3F6FA}
   html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
-  #frame.kb{padding-bottom:0 !important}
+  #frame.kb{bottom:auto}
   #app{display:block}
-  #frame{border-radius:0;box-shadow:none;width:100vw;height:100vh;height:100dvh;box-sizing:border-box;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);background:#1F86C6}
+  #frame{border-radius:0;box-shadow:none;position:fixed;inset:0;width:auto;height:auto;box-sizing:border-box;padding-top:env(safe-area-inset-top);background:linear-gradient(to bottom,#1F86C6 0,#1F86C6 env(safe-area-inset-top),#FFFFFF env(safe-area-inset-top))}
   #frame>div{width:100% !important;height:100% !important}
 }
 </style>
@@ -50,7 +50,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 
 <!-- HOME -->
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex-direction: column; min-height: 844px; background: linear-gradient(160deg, {{headTop}} 0%, {{brand}} 100%);">
+<div style="display: flex; flex-direction: column; min-height: 100%; background: linear-gradient(160deg, {{headTop}} 0%, {{brand}} 100%);">
   <div style="position: relative; overflow: hidden; padding: 20px 20px 52px; color: #FFFFFF; display: flex; flex-direction: column; gap: 24px;">
     <svg width="390" height="520" viewBox="0 0 390 520" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2" aria-hidden="true" style="position: absolute; left: 0; top: 0; pointer-events: none;"><path d="M-20 70 C 80 20, 160 120, 260 60 S 400 40, 420 90"></path><path d="M-20 170 C 90 120, 170 220, 270 160 S 400 140, 420 190"></path><path d="M-20 250 C 100 210, 200 290, 300 240 S 400 230, 420 260"></path><path d="M-20 360 C 90 320, 190 400, 290 350 S 400 330, 420 380"></path><path d="M-20 460 C 100 420, 200 500, 300 450 S 400 440, 420 470"></path></svg>
     <div style="position: relative; display: flex; align-items: center; gap: 12px;">
@@ -118,7 +118,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     </button>
     </div>
   </div>
-  <div style="flex: 1; margin-top: -24px; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 24px 20px 28px; display: flex; flex-direction: column; gap: 24px;">
+  <div style="flex: 1; margin-top: -24px; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 24px 20px calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 24px;">
     <div style="display: flex; flex-direction: column; gap: 4px;">
       <div style="display: flex; align-items: center; justify-content: space-between;">
         <span style="font-weight: 700; font-size: 20px;">Recent</span>
@@ -3093,8 +3093,8 @@ ReactDOM.createRoot(document.getElementById('frame')).render(React.createElement
     if (window.innerWidth > 500) { f.style.height = ''; f.style.transform = ''; f.classList.remove('kb'); return; }
     var kb = vv.height < window.innerHeight - 120;
     f.classList.toggle('kb', kb);
-    f.style.height = vv.height + 'px';
-    f.style.transform = 'translateY(' + vv.offsetTop + 'px)';
+    f.style.height = kb ? vv.height + 'px' : '';
+    f.style.transform = kb ? 'translateY(' + vv.offsetTop + 'px)' : '';
     if (window.scrollY) window.scrollTo(0, 0);
   }
   vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); window.addEventListener('orientationchange', fit);
