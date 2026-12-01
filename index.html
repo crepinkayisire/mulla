@@ -381,10 +381,6 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     <span style="flex: 1; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 22px;">Check and confirm</span>
   </div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 18px;">
-    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 2px;">
-      <span style="font-size: 16px; color: #6B7280;">{{confirmLead}}</span>
-      <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 42px; letter-spacing: -1.5px;">{{confirmAmount}}</span>
-    </div>
     <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 18px;">
       <sc-for list="{{confirmRows}}" as="r" hint-placeholder-count="5">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: {{r.divider}};">
@@ -3293,8 +3289,9 @@ class Component extends DCLogic {
     var pick = function (re) { var r = allRows.filter(function (x) { return re.test(x[0]); })[0]; return r ? r[1] : ''; };
     var cTo = pick(/^To$/), cBank = pick(/^Bank\/Wallet$/), cFee = pick(/^Fee$/) || 'Free';
     var cAcct = pick(/number|TIN|ID|email|Account$|reference/i);
-    if (cTo) V2.confirmRows = rowsOf([['To', cTo], ['Account', [cAcct, cBank].filter(Boolean).join(' · ') || '—'], ['Fee', cFee]]);
-    else V2.confirmRows = rowsOf(allRows.slice(0, 3));
+    var cAmt4 = V2.confirmAmount || R.confirmAmount || '';
+    if (cTo) V2.confirmRows = rowsOf([['Amount', cAmt4], ['Name', cTo], ['Account number', [cAcct, cBank].filter(Boolean).join(' · ') || '—'], ['Fee', cFee]]);
+    else V2.confirmRows = rowsOf([['Amount', cAmt4]].concat(allRows.slice(0, 3)));
     // ---- entry flow
     var stage = s.stage || 'splash';
     var lu = LOGIN_ACCOUNTS.filter(function (a) { return a.id === s.loginId; })[0] || LOGIN_ACCOUNTS[0];
