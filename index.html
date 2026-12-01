@@ -4083,13 +4083,23 @@ class Component extends DCLogic {
     var first6 = (s.suFirst || '').trim(), last6 = (s.suLast || '').trim();
     var TT = { 1: ['Create your account', 'Enter your phone number to get started.'], 2: ['Verify your number', 'Enter the 6-digit code we sent to +250 ' + fmt9(suPh) + '.'],
       3: ['About you', 'Use the name on your national ID.'], 4: ['Verify your identity', 'We check every account to keep Mulla safe.'],
-      5: phase === 1 ? ['Create a PIN', 'Choose 5 digits you\'ll remember. Don\'t use your birthday.'] : ['Confirm your PIN', 'Enter the same 5 digits again.'],
+      5: phase === 1 ? ['Create a PIN', 'Choose 5 digits you\'ll remember.'] : ['Confirm your PIN', 'Enter the same 5 digits again.'],
       6: ['You\'re all set, ' + (first6 || 'friend') + '!', 'Your Mulla account is ready to use.'] };
     var blocked6 = st6 === 1 ? !phOk : st6 === 2 ? suCodeV.length < 6 : st6 === 3 ? !(first6 && last6 && s.suDob) : st6 === 4 ? !(nid.length === 16 && s.suIdDone && s.suSelfieDone) : false;
     var newAcct = '4410 ' + (suPh.slice(-4) || '0000');
+    var simplePin = function (p) {
+      if (/^(\d)\1+$/.test(p)) return true;
+      var up = true, down = true;
+      for (var i = 1; i < p.length; i++) { var d = +p[i] - +p[i - 1]; if (d !== 1) up = false; if (d !== -1) down = false; }
+      return up || down || /^(\d\d)\1\d?$/.test(p) || /^(\d)\1(\d)\2\d$/.test(p) && p[4] === p[3];
+    };
     var pressSu = function (k) { return function () {
       if (k === 'del') { set(phase === 1 ? { suPin1: p1.slice(0, -1), suPinErr: '' } : { suPin2: p2.slice(0, -1), suPinErr: '' }); return; }
-      if (phase === 1) { set({ suPin1: (p1 + k).slice(0, 5), suPinErr: '' }); return; }
+      if (phase === 1) {
+        var n1 = (p1 + k).slice(0, 5);
+        if (n1.length === 5 && simplePin(n1)) { set({ suPin1: '', suPinErr: 'That PIN is too simple. Choose one that is harder to guess.' }); return; }
+        set({ suPin1: n1, suPinErr: '' }); return;
+      }
       var np = (p2 + k).slice(0, 5);
       if (np.length < 5) { set({ suPin2: np }); return; }
       if (np === p1) set({ suPin2: np, suStep: 6, suPinErr: '' }); else set({ suPin1: '', suPin2: '', suPinErr: 'Those PINs didn\'t match. Start again.' });
