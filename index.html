@@ -417,9 +417,9 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
   <div style="height: 28px;"></div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px 20px; display: flex; flex-direction: column; gap: 18px;">
     <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;">
-      <span style="width: 72px; height: 72px; border-radius: 36px; background: {{brand}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"></path></svg></span>
+      <span style="width: 72px; height: 72px; border-radius: 36px; background: {{btnBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"></path></svg></span>
       <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.5px; margin-top: 4px;">{{doneTitle}}</span>
-      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 38px; letter-spacing: -1px; color: {{brand}};">{{receiptAmount}}</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 38px; letter-spacing: -1px; color: {{btnBg}};">{{receiptAmount}}</span>
       <span style="font-size: 15px; line-height: 1.5; color: #6B7280; max-width: 320px;">{{doneBody}}</span>
     </div>
     <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 18px;">
@@ -696,10 +696,12 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       </div>
     </div>
     </sc-if>
+    <sc-if value="{{acctShowBal}}" hint-placeholder-val="{{ false }}">
     <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
       <span style="font-size: 15px; color: #6B7280;">{{acctBalLabel}}</span>
       <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -1px;">{{acctBalText}}</span>
     </div>
+    </sc-if>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
       <button onClick="{{acctBtn1}}" style="height: 52px; border: 0; border-radius: 26px; background: {{btnBg}}; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer; grid-column: {{acctBtn1Span}};">{{acctBtn1Label}}</button>
       <sc-if value="{{acctHasBtn2}}" hint-placeholder-val="{{ true }}"><button onClick="{{acctBtn2}}" style="height: 52px; border: 1.5px solid #C9D2DE; border-radius: 26px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 16px; cursor: pointer;">{{acctBtn2Label}}</button></sc-if>
@@ -2752,7 +2754,7 @@ class Component extends DCLogic {
     var confirmAmountNow = cAmt || R.confirmAmount;
     V2.pin = pin;
     V2.onPin = function (e) { set({ pin: digitsOf(e.target.value, 5) }); };
-    V2.pinBoxes = [0, 1, 2, 3, 4].map(function (i) { return { border: i === pin.length ? '2px solid ' + brand : i < pin.length ? '1.5px solid #0F1B2D' : '1.5px solid #C9D2DE', dot: i < pin.length ? '1' : '0' }; });
+    V2.pinBoxes = [0, 1, 2, 3, 4].map(function (i) { return { border: i === pin.length ? '2px solid ' + BTN_BLUE : i < pin.length ? '1.5px solid #0F1B2D' : '1.5px solid #C9D2DE', dot: i < pin.length ? '1' : '0' }; });
     V2.pinBlocked = pin.length < 5; V2.pinOpacity = pin.length < 5 ? '0.45' : '1';
     V2.confirm = function () {
       if (pin.length < 5) return;
@@ -3222,6 +3224,14 @@ class Component extends DCLogic {
     V2.acctTabIsActivity = at5 === 'activity'; V2.acctTabIsDetails = at5 === 'details';
     V2.acctTabA = Object.assign(segOf(at5 === 'activity'), { pick: function () { set({ acctTab: 'activity' }); } });
     V2.acctTabD = Object.assign(segOf(at5 === 'details'), { pick: function () { set({ acctTab: 'details' }); } });
+    V2.acctShowBal = (s.acctKey || 'current') !== 'current';
+    // check and confirm: only the three essential rows (the receipt keeps the full set)
+    var allRows = (V2.confirmRows || []).map(function (r) { return [r.label, r.value]; });
+    var pick = function (re) { var r = allRows.filter(function (x) { return re.test(x[0]); })[0]; return r ? r[1] : ''; };
+    var cTo = pick(/^To$/), cBank = pick(/^Bank\/Wallet$/), cFee = pick(/^Fee$/) || 'Free';
+    var cAcct = pick(/number|TIN|ID|email|Account$|reference/i);
+    if (cTo) V2.confirmRows = rowsOf([['To', cTo], ['Account', [cAcct, cBank].filter(Boolean).join(' · ') || '—'], ['Fee', cFee]]);
+    else V2.confirmRows = rowsOf(allRows.slice(0, 3));
     // ---- back
     V2.back = function () {
       var p = s.prev, ret = (p === 'notifs' || p === 'buy' || p === 'board' || p === 'groups' || p === 'acct') ? p : null;
