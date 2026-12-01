@@ -27,6 +27,8 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 #frame{width:390px;height:844px;border-radius:40px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 @media (max-width:500px){
   body{background:#F3F6FA}
+  html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
+  #frame.kb{padding-bottom:0 !important}
   #app{display:block}
   #frame{border-radius:0;box-shadow:none;width:100vw;height:100vh;height:100dvh;box-sizing:border-box;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);background:#1F86C6}
   #frame>div{width:100% !important;height:100% !important}
@@ -1722,6 +1724,21 @@ class Component extends DCLogic {
 }
 
 ReactDOM.createRoot(document.getElementById('frame')).render(React.createElement(Component, {}));
+// Keep the app sized to the visible area, so bottom buttons sit right above the on-screen keyboard.
+(function () {
+  var vv = window.visualViewport, f = document.getElementById('frame');
+  if (!vv || !f) return;
+  function fit() {
+    if (window.innerWidth > 500) { f.style.height = ''; f.style.transform = ''; f.classList.remove('kb'); return; }
+    var kb = vv.height < window.innerHeight - 120;
+    f.classList.toggle('kb', kb);
+    f.style.height = vv.height + 'px';
+    f.style.transform = 'translateY(' + vv.offsetTop + 'px)';
+    if (window.scrollY) window.scrollTo(0, 0);
+  }
+  vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); window.addEventListener('orientationchange', fit);
+  fit();
+})();
 </script>
 </body>
 </html>
