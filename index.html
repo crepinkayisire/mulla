@@ -1050,6 +1050,15 @@ BUY_GROUPS.forEach(function (g, gi) {
 });
 var ACCOUNTS = ['current', 'savings', 'group', 'loan'];
 var CARD_BG = { current: '#DCEBFB', loan: '#CFE3F8', savings: '#C3DBF5', group: '#B7D3F1' };
+function txAt(daysAgo, h, m) { var d = new Date(); d.setHours(h, m, 0, 0); d.setDate(d.getDate() - daysAgo); return d.getTime(); }
+var MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function fmtWhen(ms) {
+  var d = new Date(ms), now = new Date();
+  if (d.getFullYear() !== now.getFullYear()) return MONTHS[d.getMonth()] + ' ' + pad2(d.getFullYear() % 100);
+  if (d.toDateString() === now.toDateString()) return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  return pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1);
+}
 var INIT = {
   activeCard: 'current', personalSaved: 85000, payMode: false,
   tab: 'home', overlay: null, prev: null,
@@ -1061,12 +1070,14 @@ var INIT = {
   confirmKind: null, doneKind: null, doneInfo: null,
   loanAmt: 50000, loanTerm: 1, copied: false, nextId: 100,
   txns: [
-    { id: 1, kind: 'in', title: 'From Eric Nshimiyimana', sub: 'Today, 09:14', amount: 35000 },
-    { id: 2, kind: 'out', title: 'To Grace Mukamana', sub: 'Yesterday, 18:40', amount: -12000 },
-    { id: 3, kind: 'save', title: 'Abaturanyi Savings', sub: 'Fri, 27 Nov', amount: -10000 },
-    { id: 4, kind: 'out', title: 'Electricity token', sub: 'Thu, 26 Nov', amount: -8000 },
-    { id: 5, kind: 'in', title: 'Salary', sub: 'Wed, 25 Nov', amount: 180000 },
-    { id: 6, kind: 'out', title: 'To Divine Uwase', sub: 'Mon, 23 Nov', amount: -5000 }
+    { id: 1, kind: 'in', title: 'From Eric Nshimiyimana', at: txAt(0, 9, 14), amount: 35000 },
+    { id: 2, kind: 'out', title: 'To Grace Mukamana', at: txAt(1, 18, 40), amount: -12000 },
+    { id: 3, kind: 'save', title: 'Abaturanyi Savings', at: txAt(4, 8, 5), amount: -10000 },
+    { id: 4, kind: 'out', title: 'Electricity', at: txAt(5, 19, 30), amount: -8000 },
+    { id: 5, kind: 'in', title: 'Salary', at: txAt(6, 7, 0), amount: 180000 },
+    { id: 6, kind: 'out', title: 'To Divine Uwase', at: txAt(8, 12, 20), amount: -5000 },
+    { id: 7, kind: 'in', title: 'From Jean Bosco Habimana', at: txAt(170, 16, 45), amount: 20000 },
+    { id: 8, kind: 'out', title: 'Mutuelle de Santé', at: txAt(400, 10, 0), amount: -3000 }
   ]
 };
 var FEE_RATE = 0.03;
@@ -1076,7 +1087,7 @@ class Component extends DCLogic {
   S() { return Object.assign({}, INIT, this.state || {}); }
 
   addTxn(s, kind, title, amount) {
-    var t = { id: s.nextId, kind: kind, title: title, sub: 'Just now', amount: amount };
+    var t = { id: s.nextId, kind: kind, title: title, at: Date.now(), amount: amount };
     return { txns: [t].concat(s.txns), nextId: s.nextId + 1 };
   }
 
@@ -1097,7 +1108,7 @@ class Component extends DCLogic {
       return list.map(function (t, i) {
         var isIn = t.kind === 'in' || (t.kind === 'loan' && t.amount > 0);
         return {
-          title: t.title, sub: t.sub,
+          title: t.title, sub: fmtWhen(t.at),
           amountText: (t.amount > 0 ? '+ ' : '− ') + fmt(t.amount),
           amountColor: t.amount > 0 ? '#0B6B3E' : '#B42318',
           isIn: t.kind === 'in', isOut: t.kind === 'out', isSave: t.kind === 'save', isLoan: t.kind === 'loan',
