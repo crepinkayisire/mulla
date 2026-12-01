@@ -25,6 +25,7 @@ input:focus{outline:2px solid #1670B0;outline-offset:-1px}
 </style>
 
 <style>
+@media (max-height:700px){.mulla-login-key{width:64px !important;height:64px !important;border-radius:21px !important}.mulla-login-grid{grid-template-columns:repeat(3,64px) !important}}
 html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 #app{display:flex;justify-content:center;align-items:center;min-height:100%}
 #frame{width:390px;height:844px;border-radius:40px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -1580,33 +1581,31 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 <!-- ============ ENTRY: SPLASH / SELECT ACCOUNT / PIN ============ -->
 <sc-if value="{{isSplash}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{skipSplash}}" aria-label="Open Mulla" style="position: absolute; inset: 0; z-index: 60; border: 0; padding: 0; cursor: pointer; background: linear-gradient(160deg, #3BB6F0 0%, #0B95DC 55%, {{brand}} 100%); color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; font-family: inherit;">
-  <img src="logos/mulla_icon.webp" alt="" style="width: 112px; height: 112px; border-radius: 30px; box-shadow: 0 16px 40px rgba(8, 40, 80, 0.35);">
-  <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; letter-spacing: -1px;">mulla</span>
-  <span style="font-size: 17px; color: rgba(255, 255, 255, 0.9);">Send, save and borrow together</span>
+  <img src="logos/mulla_icon.webp" alt="" style="width: 128px; height: 128px; border-radius: 34px; box-shadow: 0 16px 40px rgba(8, 40, 80, 0.35);">
 </button>
 </sc-if>
 <sc-if value="{{isSelect}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 60; background: #FFFFFF; display: flex; flex-direction: column; padding: 40px 20px 28px; gap: 22px; box-sizing: border-box;">
-  <img src="logos/mulla.webp" alt="Mulla" style="width: 56px; height: 56px; border-radius: 16px;">
-  <div style="display: flex; flex-direction: column; gap: 6px;">
+<div style="position: absolute; inset: 0; z-index: 60; background: linear-gradient(160deg, #3BB6F0 0%, #0B95DC 55%, {{brand}} 100%); color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 20px; gap: 24px; box-sizing: border-box; text-align: center;">
+  <img src="logos/mulla_icon.webp" alt="Mulla" style="width: 76px; height: 76px; border-radius: 22px; box-shadow: 0 10px 28px rgba(8, 40, 80, 0.3);">
+  <div style="display: flex; flex-direction: column; gap: 6px; align-items: center;">
     <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.5px;">Welcome back</span>
-    <span style="font-size: 17px; color: #6B7280;">Choose an account to continue</span>
+    <span style="font-size: 17px; color: rgba(255, 255, 255, 0.9);">Choose an account to continue</span>
   </div>
-  <div style="display: flex; flex-direction: column; gap: 12px;">
+  <div style="width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px; text-align: left;">
     <sc-for list="{{loginAccounts}}" as="a" hint-placeholder-count="2">
-      <button onClick="{{a.pick}}" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 20px; border: 1px solid #E5E7EB; background: #FFFFFF; cursor: pointer; color: #0F1B2D; font-family: inherit; box-shadow: 0 4px 14px rgba(15, 27, 45, 0.06);">
+      <button onClick="{{a.pick}}" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 20px; border: 0; background: #FFFFFF; cursor: pointer; color: #0F1B2D; font-family: inherit; box-shadow: 0 8px 22px rgba(8, 40, 80, 0.22);">
         <span style="width: 52px; height: 52px; border-radius: 26px; background: {{a.bg}}; color: {{a.fg}}; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{a.short}}</span>
         <span style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0;"><span style="font-weight: 700; font-size: 17px;">{{a.name}}</span><span style="font-size: 14px; color: #6B7280;">{{a.sub}}</span></span>
         <span style="color: #9AA6B5;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span>
       </button>
     </sc-for>
-    <button onClick="{{addLoginAccount}}" style="height: 56px; border-radius: 18px; border: 1.5px dashed #9AA6B5; background: transparent; color: {{btnBg}}; font-weight: 700; font-size: 16px; cursor: pointer;">+ Add another account</button>
-    <sc-if value="{{loginMsgShow}}" hint-placeholder-val="{{ false }}"><span style="text-align: center; font-size: 14px; color: #6B7280;">{{loginMsg}}</span></sc-if>
+    <button onClick="{{addLoginAccount}}" style="height: 56px; border-radius: 18px; border: 1.5px dashed rgba(255, 255, 255, 0.8); background: transparent; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer;">+ Add another account</button>
+    <sc-if value="{{loginMsgShow}}" hint-placeholder-val="{{ false }}"><span style="text-align: center; font-size: 14px; color: rgba(255, 255, 255, 0.92);">{{loginMsg}}</span></sc-if>
   </div>
 </div>
 </sc-if>
 <sc-if value="{{isLoginPin}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 60; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; padding: 36px 20px 24px; box-sizing: border-box;">
+<div style="position: absolute; inset: 0; z-index: 60; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 20px; box-sizing: border-box; text-align: center;">
   <span style="width: 72px; height: 72px; border-radius: 36px; background: {{loginUser.bg}}; color: {{loginUser.fg}}; font-weight: 800; font-size: 24px; display: flex; align-items: center; justify-content: center;">{{loginUser.short}}</span>
   <span style="margin-top: 14px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px;">Hi, {{loginUser.first}}</span>
   <span style="margin-top: 6px; font-size: 16px; color: {{loginPinHintColor}};">{{loginPinHint}}</span>
@@ -1615,17 +1614,16 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <span style="width: 18px; height: 18px; border-radius: 9px; box-sizing: border-box; border: 2px solid {{d.border}}; background: {{d.bg}};"></span>
     </sc-for>
   </div>
-  <span style="flex: 1;"></span>
-  <div style="width: 100%; max-width: 330px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;">
+  <div class="mulla-login-grid" style="margin-top: 36px; display: grid; grid-template-columns: repeat(3, 78px); gap: 16px 22px; justify-content: center;">
     <sc-for list="{{loginKeys}}" as="k" hint-placeholder-count="12">
-      <button onClick="{{k.press}}" aria-label="{{k.aria}}" style="height: 66px; border: 0; border-radius: 33px; background: {{k.bg}}; color: {{k.color}}; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+      <button class="mulla-login-key" onClick="{{k.press}}" aria-label="{{k.aria}}" style="width: 78px; height: 78px; border: 0; border-radius: 26px; background: {{k.bg}}; color: {{k.color}}; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
         <sc-if value="{{k.isNum}}">{{k.label}}</sc-if>
         <sc-if value="{{k.isFace}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"></path><path d="M9 9v1M15 9v1M12 9v4h-1M9 16a4 4 0 0 0 6 0"></path></svg></sc-if>
         <sc-if value="{{k.isDel}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z"></path><path d="m12 9 6 6M18 9l-6 6"></path></svg></sc-if>
       </button>
     </sc-for>
   </div>
-  <div style="display: flex; justify-content: space-between; width: 100%; max-width: 330px; margin-top: 14px;">
+  <div style="display: flex; justify-content: space-between; width: 278px; margin-top: 18px;">
     <button onClick="{{switchAccount}}" style="height: 44px; border: 0; background: transparent; color: {{btnBg}}; font-weight: 600; font-size: 15px; cursor: pointer;">Switch account</button>
     <button onClick="{{forgotPin}}" style="height: 44px; border: 0; background: transparent; color: {{btnBg}}; font-weight: 600; font-size: 15px; cursor: pointer;">Forgot PIN?</button>
   </div>
