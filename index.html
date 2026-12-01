@@ -41,7 +41,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
   html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
   #frame.kb{bottom:auto}
   #app{display:block}
-  #frame{border-radius:0;box-shadow:none;position:fixed;inset:0;width:auto;height:auto;box-sizing:border-box;padding-top:env(safe-area-inset-top);background:linear-gradient(to bottom,#1F86C6 0,#1F86C6 env(safe-area-inset-top),#FFFFFF env(safe-area-inset-top))}
+  #frame{border-radius:0;box-shadow:none;position:fixed;inset:0;width:auto;height:auto;box-sizing:border-box;padding-top:env(safe-area-inset-top);background:linear-gradient(to bottom,#4BB9FC 0,#4BB9FC env(safe-area-inset-top),#FFFFFF env(safe-area-inset-top))}
   #frame>div{width:100% !important;height:100% !important}
 }
 </style>
@@ -58,9 +58,8 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 
 <!-- HOME -->
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex-direction: column; min-height: 100%; background: linear-gradient(160deg, {{headTop}} 0%, {{brand}} 100%);">
-  <div style="position: sticky; top: 0; z-index: 0; overflow: hidden; padding: 20px 20px 52px; color: #FFFFFF; display: flex; flex-direction: column; gap: 24px;">
-    <svg width="390" height="520" viewBox="0 0 390 520" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2" aria-hidden="true" style="position: absolute; left: 0; top: 0; pointer-events: none;"><path d="M-20 70 C 80 20, 160 120, 260 60 S 400 40, 420 90"></path><path d="M-20 170 C 90 120, 170 220, 270 160 S 400 140, 420 190"></path><path d="M-20 250 C 100 210, 200 290, 300 240 S 400 230, 420 260"></path><path d="M-20 360 C 90 320, 190 400, 290 350 S 400 330, 420 380"></path><path d="M-20 460 C 100 420, 200 500, 300 450 S 400 440, 420 470"></path></svg>
+<div style="display: flex; flex-direction: column; min-height: 100%; background: #4BB9FC;">
+  <div style="position: sticky; top: 0; z-index: 0; overflow: hidden; padding: 20px 20px 52px; color: #FFFFFF; display: flex; flex-direction: column; gap: 24px; background: #4BB9FC url(home-bg.webp) center top / cover no-repeat; text-shadow: 0 1px 2px rgba(10, 40, 80, 0.18);">
     <div style="position: relative; display: flex; align-items: center; gap: 12px;">
       
       <button onClick="{{openSwitch}}" aria-haspopup="dialog" aria-label="Hi {{greetName}}. Switch account" style="border: 0; background: transparent; padding: 0; color: #FFFFFF; display: flex; align-items: center; gap: 4px; cursor: pointer; font-family: inherit; min-height: 44px;"><span style="font-weight: 600; font-size: 21px;">👋 Hi {{greetName}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><button onClick="{{openNotifs}}" aria-label="{{notifAria}}" style="position: relative; width: 40px; height: 40px; margin-left: 4px; border-radius: 13px; box-sizing: border-box; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path><path d="M8 9.5h8M8 12.5h5"></path></svg><sc-if value="{{hasUnread}}"><span style="position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; border-radius: 9px; background: #C62828; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{unreadCount}}</span></sc-if></button>
