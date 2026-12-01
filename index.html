@@ -3976,7 +3976,7 @@ class Component extends DCLogic {
     var cTo = pick(/^To$/), cBank = pick(/^Bank\/Wallet$/), cFee = pick(/^Fee$/) || 'Free';
     var cAcct = pick(/number|TIN|ID|email|Account$|reference/i);
     var cAmt4 = V2.confirmAmount || R.confirmAmount || '';
-    if (cTo) V2.confirmRows = rowsOf([['Amount', cAmt4], ['Name', cTo], ['Account number', cAcct || '—'], ['Bank/Wallet', cBank || 'Mulla'], ['Fee', cFee]]);
+    if (cTo) V2.confirmRows = rowsOf([['Amount', cAmt4], ['Fee', cFee], ['Destination', cBank || 'Mulla'], ['Account number', cAcct || '—'], ['Name', cTo]]);
     else V2.confirmRows = rowsOf([['Amount', cAmt4]].concat(allRows.slice(0, 3)));
     // ---- entry flow
     var stage = s.stage || 'splash';
