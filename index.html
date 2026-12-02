@@ -2354,8 +2354,26 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
         <span style="color: rgba(255, 255, 255, 0.85);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span>
       </button>
     </sc-for>
-    <button onClick="{{addLoginAccount}}" style="height: 52px; border: 0; border-radius: 18px; background: transparent; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer;">+ Add another account</button>
+    <button onClick="{{addLoginAccount}}" style="height: 52px; border: 0; border-radius: 18px; background: transparent; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer;">+ Add an account</button>
     <sc-if value="{{loginMsgShow}}" hint-placeholder-val="{{ false }}"><span style="text-align: center; font-size: 14px; color: rgba(255, 255, 255, 0.92);">{{loginMsg}}</span></sc-if>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isPickProfile}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 60; background: #FFFFFF; display: flex; flex-direction: column; padding: 16px 20px calc(24px + env(safe-area-inset-bottom)); box-sizing: border-box;">
+  <button onClick="{{pickBack}}" aria-label="Back" style="align-self: flex-start; width: 44px; height: 44px; margin-left: -8px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;">
+    <span style="width: 72px; height: 72px; background: linear-gradient(150deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.15) 55%, rgba(255, 255, 255, 0) 100%), {{loginUser.bg}}; border: 0; border-radius: 50%; aspect-ratio: 1 / 1; flex-shrink: 0; box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 3px 10px rgba(15, 27, 45, 0.10); box-sizing: border-box; color: {{loginUser.fg}}; font-weight: 800; font-size: 24px; display: flex; align-items: center; justify-content: center;">{{loginUser.short}}</span>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;"><span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 24px;">Welcome back, {{loginUser.first}}</span><span style="font-size: 16px; color: #6B7280;">This number already has Mulla. Choose a profile.</span></div>
+    <div style="width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 10px;">
+      <sc-for list="{{pickProfiles}}" as="a" hint-placeholder-count="2">
+        <button onClick="{{a.pick}}" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; border: 1px solid #E5E7EB; background: #FFFFFF; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+          <span style="width: 46px; height: 46px; background: linear-gradient(150deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.15) 55%, rgba(255, 255, 255, 0) 100%), {{a.bg}}; border: 0; border-radius: 50%; aspect-ratio: 1 / 1; flex-shrink: 0; box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 3px 10px rgba(15, 27, 45, 0.10); box-sizing: border-box; color: {{a.fg}}; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center;">{{a.short}}</span>
+          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><span style="font-weight: 700; font-size: 16px;">{{a.label}}</span><span style="font-size: 14px; color: #6B7280;">{{a.desc}}</span></span>
+          <span style="color: #9AA6B5;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span>
+        </button>
+      </sc-for>
+    </div>
   </div>
 </div>
 </sc-if>
@@ -3067,13 +3085,13 @@ var USSD = { mtn: { data: '*345#', voice: '*140#', sms: '*140#' }, airtel: { dat
 var MENU = { data: 'Internet bundles', voice: 'Voice packs', sms: 'SMS bundles' };
 var BTN_BLUE = '#0B95DC';
 var LOGIN_ACCOUNTS = [
-  { id: 'aline', name: 'Aline Ingabire', first: 'Aline', short: 'AI', sub: 'Business owner · Ingabire Boutique', bg: '#DCEBFB', fg: '#0F3F66',
+  { id: 'aline', phone: '0785123480', pin: '12345', name: 'Aline Ingabire', first: 'Aline', short: 'AI', sub: 'Business owner · Ingabire Boutique', bg: '#DCEBFB', fg: '#0F3F66',
     profiles: [{ id: 'personal', label: 'Personal account', desc: 'Personal banking', name: 'Aline Ingabire', sub: '4410 2286', short: 'AI', bg: '#DCEBFB', fg: '#0F3F66' },
                { id: 'business', label: 'Business account', desc: 'Ingabire Boutique · payments and approvals', name: 'Ingabire Boutique', sub: '4410 3375', short: 'IB', bg: '#FDF0C2', fg: '#5C4300' },
                ]},
-  { id: 'eric', name: 'Eric Mugabo', first: 'Eric', short: 'EM', sub: 'Cashier at Ingabire Boutique', bg: '#E8E0F5', fg: '#3E2A6B',
+  { id: 'eric', phone: '0788345521', pin: '24680', name: 'Eric Mugabo', first: 'Eric', short: 'EM', sub: 'Cashier at Ingabire Boutique', bg: '#E8E0F5', fg: '#3E2A6B',
     profiles: [{ id: 'bizEmployee', label: 'Business account · Employee', desc: 'Ingabire Boutique · payments need approval', name: 'Eric Mugabo, Cashier', sub: 'Needs approval to pay', short: 'EM', bg: '#E8E0F5', fg: '#3E2A6B' }] },
-  { id: 'valentine', name: 'Valentine Uwineza', first: 'Valentine', short: 'VU', sub: 'Mulla agent · AG00124', bg: '#E1EEFA', fg: '#0F4C81',
+  { id: 'valentine', phone: '0794561200', pin: '13579', name: 'Valentine Uwineza', first: 'Valentine', short: 'VU', sub: 'Mulla agent · AG00124', bg: '#E1EEFA', fg: '#0F4C81',
     profiles: [{ id: 'agent', label: 'Agent account', desc: 'Deposits, withdrawals and KYC', name: 'Valentine Uwineza', sub: 'AG00124', short: 'VU', bg: '#E1EEFA', fg: '#0F4C81' }] }
 ];
 
@@ -3237,7 +3255,7 @@ class Component extends DCLogic {
     if (typeof document === 'undefined') return;
     var st = (this.state || {}).stage || INIT.stage;
     var entry = st === 'splash' || st === 'select';
-    var top = entry ? '#3BB6F0' : st === 'pin' || st === 'signup' ? '#FFFFFF' : '#1F86C6';
+    var top = entry ? '#3BB6F0' : st === 'pin' || st === 'signup' || st === 'profile' ? '#FFFFFF' : '#1F86C6';
     var bottom = entry ? '#1670B0' : '#FFFFFF';
     var key = top + bottom; if (this._chrome === key) return; this._chrome = key;
     document.documentElement.style.background = bottom; document.body.style.background = bottom;
@@ -4322,10 +4340,12 @@ class Component extends DCLogic {
       if (k === 'del') { set({ loginPin: lp.slice(0, -1), loginErr: '' }); return; }
       if (k === 'face') { enter(); return; }
       var np = (lp + k).slice(0, 5);
-      if (np.length === 5) { set({ loginPin: np }); setTimeout(enter, 180); } else set({ loginPin: np, loginErr: '' });
+      if (np.length === 5) { if (lu.pin && np !== lu.pin) { set({ loginPin: '', loginErr: 'Wrong PIN. Try again.' }); return; } set({ loginPin: np }); setTimeout(enter, 180); } else set({ loginPin: np, loginErr: '' });
     }; };
     Object.assign(V2, {
-      isSplash: stage === 'splash', isSelect: stage === 'select', isLoginPin: stage === 'pin',
+      isSplash: stage === 'splash', isSelect: stage === 'select', isLoginPin: stage === 'pin', isPickProfile: stage === 'profile',
+      pickProfiles: (lu.profiles || [{ id: 'personal', label: 'Personal account', desc: 'Personal banking', short: lu.short, bg: lu.bg, fg: lu.fg }]).map(function (pf) { return Object.assign({}, pf, { pick: function () { set({ stage: 'pin', profileId: pf.id, loginPin: '', loginErr: '', agScr: null, agStack: [], agTab: 'home', gScr: null, gStack: [] }); } }); }),
+      pickBack: function () { set({ stage: 'select' }); },
       skipSplash: function () { set({ stage: 'select' }); },
       loginAccounts: ALL_ACCTS.map(function (a) { return Object.assign({}, a, { pick: function () { set({ stage: 'pin', loginId: a.id, loginPin: '', loginMsg: '', profileId: a.profiles && a.profiles[0] ? a.profiles[0].id : 'personal', overlay: null, agScr: null, agStack: [], agTab: 'home', gScr: null, gStack: [] }); } }); }),
       addLoginAccount: function () { set({ stage: 'signup', suStep: 1, suPhone: '', suCode: '', suFirst: '', suLast: '', suDob: '', suEmail: '', suNid: '', suIdDone: false, suSelfieDone: false, suPin1: '', suPin2: '', suPinErr: '' }); },
@@ -4436,7 +4456,7 @@ class Component extends DCLogic {
     var suCodeV = digitsOf(s.suCode, 6), nid = digitsOf(s.suNid, 16);
     var p1 = s.suPin1 || '', p2 = s.suPin2 || '', phase = p1.length < 5 ? 1 : 2, cur6 = phase === 1 ? p1 : p2;
     var first6 = (s.suFirst || '').trim(), last6 = (s.suLast || '').trim();
-    var TT = { 1: ['Create your account', 'Enter your phone number to get started.'], 2: ['Verify your number', 'Enter the 6-digit code we sent to +250 ' + fmt9(suPh) + '.'],
+    var TT = { 1: ['Log in or create an account', 'Enter your phone number. If it already has Mulla, we\'ll log you in.'], 2: ['Verify your number', 'Enter the 6-digit code we sent to +250 ' + fmt9(suPh) + '.'],
       3: ['About you', 'Use the name on your national ID.'], 4: ['Verify your identity', 'We check every account to keep Mulla safe.'],
       5: phase === 1 ? ['Create a PIN', 'Choose 5 digits you\'ll remember.'] : ['Confirm your PIN', 'Enter the same 5 digits again.'],
       6: ['You\'re all set, ' + (first6 || 'friend') + '!', 'Your Mulla account is ready to use.'] };
@@ -4466,7 +4486,7 @@ class Component extends DCLogic {
       suTitle: TT[st6][0], suSub: TT[st6][1],
       suIsPhone: st6 === 1, suIsCode: st6 === 2, suIsDetails: st6 === 3, suIsId: st6 === 4, suIsPin: st6 === 5, suIsDone: st6 === 6,
       suPhoneText: fmt9(suPh), onSuPhone: function (e) { var d = digitsOf(e.target.value, 10); if (d.charAt(0) === '0') d = d.slice(1); set({ suPhone: d.slice(0, 9) }); },
-      suCode: suCodeV, onSuCode: function (e) { var v = digitsOf(e.target.value, 6); set(v.length === 6 ? { suCode: v, suStep: 3 } : { suCode: v }); },
+      suCode: suCodeV, onSuCode: function (e) { var v = digitsOf(e.target.value, 6); if (v.length === 6) { var reg = ALL_ACCTS.filter(function (a) { return a.phone === '0' + suPh; })[0]; if (reg) { set({ suCode: v, stage: 'profile', loginId: reg.id, loginPin: '', loginErr: '', overlay: null }); return; } } set(v.length === 6 ? { suCode: v, suStep: 3 } : { suCode: v }); },
       suCodeBoxes: [0, 1, 2, 3, 4, 5].map(function (i) { return { ch: suCodeV.charAt(i), border: i === suCodeV.length ? '2px solid ' + BTN_BLUE : i < suCodeV.length ? '1.5px solid #0F1B2D' : '1.5px solid #C9D2DE' }; }),
       suResendLabel: s.suResent ? 'Code sent again' : 'Didn\'t get it? Resend code', suResend: function () { set({ suResent: true }); },
       suFirst: s.suFirst || '', suLast: s.suLast || '', suDob: s.suDob || '', suEmail: s.suEmail || '',
@@ -4485,9 +4505,11 @@ class Component extends DCLogic {
       suCta: st6 === 2 ? 'Verify' : st6 === 6 ? 'Go to my account' : 'Continue',
       suNext: function () {
         if (blocked6) return;
+        if (st6 === 2) { var reg = ALL_ACCTS.filter(function (a) { return a.phone === '0' + suPh; })[0];
+          if (reg) { set({ stage: 'profile', loginId: reg.id, loginPin: '', loginErr: '', overlay: null }); return; } }
         if (st6 < 5) { set({ suStep: st6 + 1 }); return; }
         if (st6 === 6) {
-          var acct = { id: 'u' + Date.now(), name: (first6 + ' ' + last6).trim(), first: first6, short: (first6.charAt(0) + last6.charAt(0)).toUpperCase(), sub: 'Personal · 0' + fmt9(suPh).replace(/^(\d{2}) /, '$1 '), bg: '#DCEBFB', fg: '#0F3F66' };
+          var acct = { id: 'u' + Date.now(), phone: '0' + suPh, pin: s.suPin1 || '', name: (first6 + ' ' + last6).trim(), first: first6, short: (first6.charAt(0) + last6.charAt(0)).toUpperCase(), sub: 'Personal · 0' + fmt9(suPh).replace(/^(\d{2}) /, '$1 '), bg: '#DCEBFB', fg: '#0F3F66' };
           set({ extraAccounts: (s.extraAccounts || []).concat([acct]), loginId: acct.id, stage: 'app', overlay: null, tab: 'home' });
         }
       },
