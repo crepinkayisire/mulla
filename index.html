@@ -2714,7 +2714,7 @@ DIRECTORY.forEach(function (e) {
 });
 function withInst(c) {
   var i = INST[c.inst] || INST.momo;
-  return Object.assign({}, c, { instName: i.name, instKind: i.kind, instMono: i.mono, instBg: i.bg, instFg: i.fg, instLogo: i.logo || '', hasInstLogo: !!i.logo, noInstLogo: !i.logo, instLine: c.phone + ' · ' + i.name, accountLine: i.name + ' · ' + i.kind });
+  return Object.assign({}, c, { instName: i.name, instKind: i.kind, instMono: i.mono, instBg: i.bg, instFg: i.fg, instLogo: i.logo || '', hasInstLogo: !!i.logo, noInstLogo: !i.logo, instLine: c.phone, accountLine: c.phone });
 }
 var FAVOURITES = ['c2', 'c1', 'c4', 'c5'];
 var MEMBERS = [
