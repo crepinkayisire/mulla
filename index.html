@@ -77,12 +77,6 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
             <div style="display: flex; align-items: center; gap: 4px;">
               <button onClick="{{c.details}}" aria-label="{{c.name}} details" style="position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border: 0; border-radius: 24px; background: transparent; cursor: pointer; padding: 0;"></button>
               <div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; pointer-events: none;">
-                <span style="width: 36px; height: 36px; border-radius: 12px; background: rgba(255, 255, 255, 0.22); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                  <sc-if value="{{c.isCurrent}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"></rect><path d="M3 10h18"></path><path d="M16 14.5h2"></path></svg></sc-if>
-                  <sc-if value="{{c.isLoan}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg></sc-if>
-                  <sc-if value="{{c.isSavings}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"></path><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg></sc-if>
-                  <sc-if value="{{c.isGroup}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.3c2.1.7 3.5 2.8 3.5 5.7"></path></svg></sc-if>
-                </span>
                 <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0;">
                   <span style="font-weight: 600; font-size: 17px;">{{c.name}}</span>
                   <sc-if value="{{c.acctLine}}"><span style="font-size: 13px; color: rgba(255, 255, 255, 0.88); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{c.acctLine}}</span></sc-if>
@@ -93,10 +87,12 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
                   <sc-if value="{{balShown}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if><sc-if value="{{balHidden}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2"></path><path d="M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7c1.9 0 3.6-.6 5-1.5"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></sc-if>
                 </button>
               </sc-if>
+              <sc-if value="{{c.badge}}"><span aria-label="{{c.badgeAria}}" style="pointer-events: none;"><span style="min-width: 24px; height: 24px; padding: 0 7px; box-sizing: border-box; border-radius: 12px; background: #D92D20; color: #FFFFFF; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;">{{c.badge}}</span></span></sc-if>
             </div>
             <div style="display: flex; flex-direction: column; gap: 2px; pointer-events: none;">
               <span style="font-size: 15px; color: rgba(255, 255, 255, 0.88);">{{c.label}}</span>
               <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.8px; line-height: 1.15;">{{c.big}}</span>
+              <sc-if value="{{c.sub}}"><span style="font-size: 14px; color: rgba(255, 255, 255, 0.88);">{{c.sub}}</span></sc-if>
             </div>
           </div>
         </sc-for>
@@ -560,7 +556,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     </div>
   </div>
   <div style="padding: 4px 20px 12px; display: flex; flex-direction: column; gap: 8px;">
-    <label for="ekash-number" style="font-size: 15px; font-weight: 700; color: #586474;">eKash account number</label>
+    <label for="ekash-number" style="display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: #586474;"><img src="logos/ekash.webp" alt="eKash" style="width: 40px; height: 40px; border-radius: 11px; object-fit: cover; border: 1px solid #E5E7EB; box-sizing: border-box;">eKash account number</label>
     <div style="display: flex; align-items: center; gap: 10px; height: 60px; border-radius: 16px; border: 2px solid {{brand}}; background: #FFFFFF; padding: 0 8px 0 16px;">
       <input id="ekash-number" type="text" inputmode="numeric" pattern="[0-9]*" autofocus="autofocus" enterkeyhint="go" value="{{ekDisplay}}" onInput="{{onEkInput}}" onKeyDown="{{onEkKey}}" placeholder="Phone or account number" autocomplete="off" style="flex: 1; min-width: 0; height: 52px; border: 0; outline: none; background: transparent; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: 0.5px; color: #0F1B2D; caret-color: {{brand}};">
       <sc-if value="{{ekHasText}}" hint-placeholder-val="{{ false }}">
@@ -707,10 +703,11 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
   </div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
     <sc-if value="{{acctShowNumber}}" hint-placeholder-val="{{ true }}">
-      <div style="flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 4px;">
-        <span style="font-size: 15px; color: #6B7280;">Account number</span>
+      <div style="flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 4px;">
+        <sc-if value="{{acctIsCurrent}}" hint-placeholder-val="{{ true }}"><span style="font-size: 15px; color: #6B7280;">Available balance</span><span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px; line-height: 1.2;">{{curBalText}}</span></sc-if>
+        <sc-if value="{{acctNotCurrent}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #6B7280;">Account number</span></sc-if>
         <div style="display: flex; align-items: center; gap: 6px;">
-          <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: 1px;">{{acctView.numberText}}</span>
+          <span style="font-family: 'Sora', sans-serif; font-weight: {{acctNumWeight}}; font-size: {{acctNumSize}}; letter-spacing: 1px; color: {{acctNumColor}};">{{acctView.numberText}}</span>
           <button onClick="{{copyAcct}}" aria-label="Copy account number" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: {{btnBg}}; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button>
         </div>
       </div>
@@ -729,10 +726,10 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     <sc-if value="{{acctIsHub}}" hint-placeholder-val="{{ false }}">
       <sc-for list="{{hubCards}}" as="hc" hint-placeholder-count="2">
         <button onClick="{{hc.open}}" style="flex-shrink: 0; width: 100%; min-height: 158px; box-sizing: border-box; text-align: left; border-radius: 24px; padding: 20px; border: {{hc.border}}; background: {{hc.bg}}; color: {{hc.fg}}; box-shadow: {{hc.shadow}}; display: flex; flex-direction: column; gap: 4px; cursor: pointer; font-family: inherit;">
-          <span style="display: flex; align-items: center; gap: 8px; width: 100%;"><span style="flex: 1; font-weight: 700; font-size: 17px;">{{hc.title}}</span><span style="opacity: 0.8;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span></span>
+          <span style="display: flex; align-items: center; gap: 8px; width: 100%;"><span style="flex: 1; font-weight: 700; font-size: 17px;">{{hc.title}}</span><sc-if value="{{hc.badge}}"><span style="min-width: 24px; height: 24px; padding: 0 7px; box-sizing: border-box; border-radius: 12px; background: #D92D20; color: #FFFFFF; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;">{{hc.badge}}</span></sc-if><span style="opacity: 0.8;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span></span>
           <span style="margin-top: 10px; font-size: 14px; color: {{hc.subFg}};">{{hc.label}}</span>
           <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -1px; line-height: 1.15;">{{hc.amount}}</span>
-          <span style="font-size: 14px; color: {{hc.subFg}};">{{hc.sub}}</span>
+          <sc-if value="{{hc.sub}}"><span style="font-size: 14px; color: {{hc.subFg}};">{{hc.sub}}</span></sc-if>
         </button>
       </sc-for>
     </sc-if>
@@ -1054,35 +1051,25 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
         <button onClick="{{bd.b2}}" disabled="{{bd.b2Off}}" style="height: 46px; border: 1.5px solid #C9D2DE; border-radius: 23px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer; opacity: {{bd.b2Op}};">{{bd.b2Label}}</button>
       </div>
     </div>
-    <sc-if value="{{bdShowReqs}}" hint-placeholder-val="{{ true }}">
-    <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 12px;">
-    <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Payment requests</span>
-    <sc-if value="{{bdHasReqs}}" hint-placeholder-val="{{ true }}">
-    <div style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 14px;">
-      <sc-for list="{{bdReqs}}" as="q" hint-placeholder-count="2">
-        <div style="display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: {{q.divider}};">
-          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><span style="font-weight: 600; font-size: 16px;">{{q.title}}</span><span style="font-size: 14px; color: {{q.dueColor}};">{{q.due}}</span></span>
-          <span style="font-weight: 700; font-size: 16px; white-space: nowrap;">{{q.amt}}</span>
-          <button onClick="{{q.pay}}" style="height: 38px; padding: 0 16px; border: 0; border-radius: 19px; background: {{btnBg}}; color: #FFFFFF; font-weight: 700; font-size: 14px; cursor: pointer;">Pay</button>
-        </div>
-      </sc-for>
+    <div role="tablist" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: #EEF2F7;">
+      <sc-for list="{{bdTabs}}" as="tb" hint-placeholder-count="2"><button role="tab" aria-selected="{{tb.sel}}" onClick="{{tb.pick}}" style="height: 42px; border: 0; border-radius: 11px; background: {{tb.bg}}; box-shadow: {{tb.shadow}}; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">{{tb.label}}<sc-if value="{{tb.badge}}"><span style="min-width: 24px; height: 24px; padding: 0 7px; box-sizing: border-box; border-radius: 12px; background: #D92D20; color: #FFFFFF; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;">{{tb.badge}}</span></sc-if></button></sc-for>
     </div>
-    </sc-if>
-    <sc-if value="{{bdNoReqs}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #6B7280;">No payment requests. You're up to date.</span></sc-if>
-    </div>
-    </sc-if>
-    <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Group details</span>
-    <div style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 18px;">
-      <sc-for list="{{bdDetails}}" as="r" hint-placeholder-count="5">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: {{r.divider}};">
-          <span style="font-size: 15px; color: #6B7280; white-space: nowrap;">{{r.label}}</span>
-          <span style="font-size: 15px; font-weight: 600; text-align: right; word-break: break-word;">{{r.value}}</span>
-        </div>
-      </sc-for>
-    </div>
-    <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Your payments</span>
-    <div style="display: flex; flex-direction: column;">
-      <sc-for list="{{bdHist}}" as="t" hint-placeholder-count="3">
+    <sc-if value="{{bdTabPay}}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{bdHasReqs}}" hint-placeholder-val="{{ true }}">
+      <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Payment requests</span>
+        <sc-for list="{{bdReqs}}" as="q" hint-placeholder-count="1">
+          <div style="flex-shrink: 0; border: 1px solid #E5E7EB; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 6px;">
+            <span style="font-size: 15px; font-weight: 600; color: {{q.titleColor}};">{{q.title}}</span>
+            <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.5px;">{{q.amt}}</span>
+            <button onClick="{{q.pay}}" style="margin-top: 6px; height: 48px; border: 0; border-radius: 16px; background: {{btnBg}}; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer; font-family: inherit;">Pay Now</button>
+          </div>
+        </sc-for>
+      </div>
+      </sc-if>
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Payment history</span>
+      <div style="flex-shrink: 0; display: flex; flex-direction: column;">
+        <sc-for list="{{bdHist}}" as="t" hint-placeholder-count="3">
         <button onClick="{{t.open}}" aria-label="{{t.aria}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{t.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 12px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;">
           <span style="width: 40px; height: 40px; border-radius: 12px; background: {{t.iconBg}}; color: {{t.iconColor}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
             <sc-if value="{{t.isIn}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17"></path><path d="M16 17H7V8"></path></svg></sc-if>
@@ -1097,8 +1084,39 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
           <span style="font-size: 14px; color: #586474; white-space: nowrap; text-align: right; align-self: flex-start; padding-top: 2px;">{{t.sub}}</span>
         </button>
       </sc-for>
-    </div>
-    <sc-if value="{{bdHistEmpty}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #6B7280;">No payments yet.</span></sc-if>
+      </div>
+      <sc-if value="{{bdHistEmpty}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #6B7280;">No payments yet.</span></sc-if>
+    </sc-if>
+    <sc-if value="{{bdTabDetails}}" hint-placeholder-val="{{ false }}">
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Account</span>
+      <div style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 18px;">
+        <sc-for list="{{bdAcctRows}}" as="r" hint-placeholder-count="3">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: {{r.divider}};">
+            <span style="font-size: 15px; color: #6B7280; white-space: nowrap;">{{r.label}}</span>
+            <span style="font-size: 15px; font-weight: 600; text-align: right; word-break: break-word;">{{r.value}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">{{bdRulesTitle}}</span>
+      <div style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 18px;">
+        <sc-for list="{{bdRuleRows}}" as="r" hint-placeholder-count="3">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: {{r.divider}};">
+            <span style="font-size: 15px; color: #6B7280; white-space: nowrap;">{{r.label}}</span>
+            <span style="font-size: 15px; font-weight: 600; text-align: right; word-break: break-word;">{{r.value}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">{{bdMembersTitle}}</span>
+      <div style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 14px;">
+        <sc-for list="{{bdMembers}}" as="m" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: {{m.divider}};">
+            <span style="width: 36px; height: 36px; border-radius: 18px; background: {{m.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: #0F1B2D; flex-shrink: 0;">{{m.short}}</span>
+            <span style="flex: 1; min-width: 0; font-size: 15px; font-weight: {{m.weight}};">{{m.name}}</span>
+            <span style="font-size: 14px; color: #6B7280;">{{m.role}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
   </div>
 </div>
 </sc-if>
@@ -1201,7 +1219,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 14px;">
         <sc-for list="{{reqChannels}}" as="ch" hint-placeholder-count="6">
           <button onClick="{{ch.go}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{ch.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 12px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;">
-            <span style="width: 42px; height: 42px; border-radius: 13px; background: {{ch.bg}}; color: {{ch.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0;">{{ch.mono}}</span>
+            <sc-if value="{{ch.hasLogo}}"><img src="{{ch.logo}}" alt="" style="width: 42px; height: 42px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid #E5E7EB; box-sizing: border-box;"></sc-if><sc-if value="{{ch.noLogo}}"><span style="width: 42px; height: 42px; border-radius: 13px; background: {{ch.bg}}; color: {{ch.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0;">{{ch.mono}}</span></sc-if>
             <span style="display: flex; flex-direction: column; gap: 2px; flex: 1;">
               <span style="font-weight: 600; font-size: 16px;">{{ch.name}}</span>
               <span style="font-size: 14px; color: #6B7280;">{{ch.sub}}</span>
@@ -1695,10 +1713,9 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Your groups</span>
     <div style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 14px;">
       <sc-for list="{{gSimpleLoan}}" as="g" hint-placeholder-count="3">
-        <button onClick="{{g.open}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{g.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 13px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;">
-          <span style="width: 40px; height: 40px; border-radius: 12px; background: {{g.bg}}; color: {{g.fg}}; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{g.mono}}</span>
-          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><span style="font-weight: 600; font-size: 16px; line-height: 1.3;">{{g.name}}</span><span style="font-size: 14px; color: {{g.subColor}};">{{g.sub}}</span></span>
-          <span style="font-weight: 700; font-size: 16px; white-space: nowrap;">{{g.amt}}</span>
+        <button onClick="{{g.open}}" aria-label="{{g.aria}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{g.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 14px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+          <span style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0;"><span style="font-weight: 600; font-size: 16px; line-height: 1.3;">{{g.name}}</span><span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 18px;">{{g.amt}}</span></span>
+          <sc-if value="{{g.badge}}"><span style="min-width: 24px; height: 24px; padding: 0 7px; box-sizing: border-box; border-radius: 12px; background: #D92D20; color: #FFFFFF; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;">{{g.badge}}</span></sc-if>
           <span style="color: #9AA6B5;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span>
         </button>
       </sc-for>
@@ -1757,10 +1774,9 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Your groups</span>
       <div style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 14px;">
       <sc-for list="{{gSimpleSave}}" as="g" hint-placeholder-count="3">
-        <button onClick="{{g.open}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{g.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 13px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;">
-          <span style="width: 40px; height: 40px; border-radius: 12px; background: {{g.bg}}; color: {{g.fg}}; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{g.mono}}</span>
-          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><span style="font-weight: 600; font-size: 16px; line-height: 1.3;">{{g.name}}</span><span style="font-size: 14px; color: {{g.subColor}};">{{g.sub}}</span></span>
-          <span style="font-weight: 700; font-size: 16px; white-space: nowrap;">{{g.amt}}</span>
+        <button onClick="{{g.open}}" aria-label="{{g.aria}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{g.divider}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 14px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+          <span style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0;"><span style="font-weight: 600; font-size: 16px; line-height: 1.3;">{{g.name}}</span><span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 18px;">{{g.amt}}</span></span>
+          <sc-if value="{{g.badge}}"><span style="min-width: 24px; height: 24px; padding: 0 7px; box-sizing: border-box; border-radius: 12px; background: #D92D20; color: #FFFFFF; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;">{{g.badge}}</span></sc-if>
           <span style="color: #9AA6B5;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span>
         </button>
       </sc-for>
@@ -2665,14 +2681,14 @@ var CONTACTS = [
   { id: 'c8', name: 'Aimable Niyonzima', short: 'AN', phone: '078 377 9105', bg: '#DCEBFB' }
 ];
 var INST = {
-  momo: { name: 'MTN MoMo', kind: 'Mobile wallet', mono: 'MoMo', bg: '#FDF0C2', fg: '#5C4300', logo: 'logos/mtn.webp' },
-  airtel: { name: 'Airtel Money', kind: 'Mobile wallet', mono: 'AM', bg: '#FBE3E3', fg: '#7A1616', logo: 'logos/airtel.webp' },
+  momo: { name: 'MTN MoMo', kind: 'Mobile wallet', mono: 'MoMo', bg: '#FDF0C2', fg: '#5C4300', logo: 'logos/momo.webp' },
+  airtel: { name: 'Airtel Money', kind: 'Mobile wallet', mono: 'AM', bg: '#FBE3E3', fg: '#7A1616', logo: 'logos/airtel_money.webp' },
   mulla: { name: 'Mulla', kind: 'Mulla wallet', mono: 'M', bg: '#1670B0', fg: '#FFFFFF', logo: 'logos/mulla.webp' },
-  bk: { name: 'Bank of Kigali', kind: 'Bank account', mono: 'BK', bg: '#DCEBFB', fg: '#0F3F66' },
-  equity: { name: 'Equity Bank', kind: 'Bank account', mono: 'EQ', bg: '#F5E6D8', fg: '#6B3410' },
-  im: { name: 'I&M Bank', kind: 'Bank account', mono: 'I&M', bg: '#E5E7EB', fg: '#1F2937' },
-  bpr: { name: 'BPR Bank', kind: 'Bank account', mono: 'BPR', bg: '#E8E0F5', fg: '#3E2A6B' },
-  eco: { name: 'Ecobank', kind: 'Bank account', mono: 'EB', bg: '#DDEEF7', fg: '#0D4A6B' }
+  bk: { name: 'Bank of Kigali', kind: 'Bank account', mono: 'BK', bg: '#DCEBFB', fg: '#0F3F66', logo: 'logos/bk.webp' },
+  equity: { name: 'Equity Bank', kind: 'Bank account', mono: 'EQ', bg: '#F5E6D8', fg: '#6B3410', logo: 'logos/equity.webp' },
+  im: { name: 'I&M Bank', kind: 'Bank account', mono: 'I&M', bg: '#E5E7EB', fg: '#1F2937', logo: 'logos/im.webp' },
+  bpr: { name: 'BPR Bank', kind: 'Bank account', mono: 'BPR', bg: '#E8E0F5', fg: '#3E2A6B', logo: 'logos/bpr.webp' },
+  eco: { name: 'Ecobank', kind: 'Bank account', mono: 'EB', bg: '#DDEEF7', fg: '#0D4A6B', logo: 'logos/ecobank.webp' }
 };
 var CONTACT_INST = { c1: 'momo', c2: 'airtel', c3: 'momo', c4: 'airtel', c5: 'momo', c6: 'mulla', c7: 'airtel', c8: 'bk' };
 CONTACTS.forEach(function (c) { c.inst = CONTACT_INST[c.id] || 'momo'; c.number = c.phone.replace(/\s/g, ''); });
@@ -2812,9 +2828,9 @@ var GROUP_MEMBERS = [
   { name: 'Yvonne Umutoni', short: 'YU', bg: '#FDF0C2', total: 27000, month: 10000 }
 ];
 var GROUP_REQS = [
-  { id: 'q1', gid: 'g1', title: 'Weekly contribution · week 49', amount: 10000, due: 'Fri, 5 Dec', late: false },
-  { id: 'q2', gid: 'g3', title: 'November contribution', amount: 50000, due: 'Sun, 30 Nov', late: true },
-  { id: 'q3', gid: 'g2', title: 'December contribution', amount: 20000, due: 'Wed, 31 Dec', late: false }
+  { id: 'q1', gid: 'g1', title: 'Weekly contribution', amount: 10000, due: 'Fri, 5 Dec', late: false },
+  { id: 'q2', gid: 'g3', title: 'Monthly contribution', amount: 50000, due: 'Sun, 30 Nov', late: true },
+  { id: 'q3', gid: 'g2', title: 'Monthly contribution', amount: 20000, due: 'Wed, 31 Dec', late: false }
 ];
 var GROUPS = [
   { id: 'g1', name: 'Abaturanyi Savings', mono: 'AS', bg: '#E8E0F5', fg: '#3E2A6B', cadence: '12 members · RWF 10,000 weekly', target: 40000, number: '44109035', members: GROUP_MEMBERS },
@@ -3499,7 +3515,7 @@ class Component extends DCLogic {
       try { if (navigator.share) { navigator.share({ title: title, text: t }).catch(function () {}); return; } } catch (e) {}
       copyText(t, copiedMsg, key);
     };
-    var MOMO = { name: 'MTN MoMo wallet', line: MY_EKASH + ' · MTN MoMo', mono: 'MoMo', bg: '#FDF0C2', fg: '#5C4300', inst: 'MTN MoMo', number: MY_EKASH, logo: 'logos/mtn.webp', noLogo: false };
+    var MOMO = { name: 'MTN MoMo wallet', line: MY_EKASH + ' · MTN MoMo', mono: 'MoMo', bg: '#FDF0C2', fg: '#5C4300', inst: 'MTN MoMo', number: MY_EKASH, logo: 'logos/momo.webp', noLogo: false };
     var acctParty = function (k) { var a = ACCTS[k]; return { name: a.name, line: fmtAcct(a.number) + ' · Mulla', mono: a.mono, bg: '#DCEBFB', fg: '#0F3F66', inst: 'Mulla', number: fmtAcct(a.number), logo: 'logos/mulla.webp', noLogo: false }; };
     var owed = loan ? loan.total - loan.paid : 0;
     var gState = s.groupsState || {};
@@ -3702,7 +3718,7 @@ class Component extends DCLogic {
     V2.isAcct = ov === 'acct';
     V2.acctView = { name: av.name, numberText: fmtAcct(av.number), qr: qr.d, qrBox: '0 0 ' + qr.n + ' ' + qr.n };
     var acctPairs = [['Account name', 'Aline Ingabire'], ['Account type', av.type], ['Account number', fmtAcct(av.number)], ['Currency', 'RWF']];
-    if (ak === 'loan') acctPairs = acctPairs.concat([['You owe', fmtH(owed)], ['Loan limit', fmt(s.limit)], ['Next payment', loan ? fmt(Math.min(loan.installment, owed)) + ' · ' + loan.due : 'None']]);
+    if (ak === 'loan') acctPairs = acctPairs.concat([['Loan balance', fmtH(owed)], ['Loan limit', fmt(s.limit)], ['Next payment', loan ? fmt(Math.min(loan.installment, owed)) + ' · ' + loan.due : 'None']]);
     else acctPairs = acctPairs.concat([['Balance', fmtH(bal(ak))], ['Daily limit', 'RWF 1,000,000']]);
     acctPairs = acctPairs.concat([['Status', 'Active'], ['Opened', 'Wed, 12 Mar 2025']]);
     V2.acctRows = rowsOf(acctPairs);
@@ -3826,12 +3842,12 @@ class Component extends DCLogic {
       reqTotalText: fmt(reqTotal),
       reqSummary: (items.length ? items.length + (items.length > 1 ? ' items' : ' item') : 'No items') + (reqNote ? ' · ' + reqNote : ''),
       reqChannels: [
-        { name: 'Mulla', sub: 'Request from a Mulla or eKash user', mono: 'M', bg: brand, fg: '#FFFFFF', go: function () { set({ overlay: 'sendPicker', reqMode: true, ekStr: '' }); } },
-        { name: 'WhatsApp', sub: 'Send to a chat or group', mono: 'WA', bg: '#E5E7EB', fg: '#1F2937', go: function () { ext('https://wa.me/?text=' + enc(reqMsg)); set(reqDoneState('WhatsApp', '')); } },
+        { name: 'Mulla', sub: 'Request from a Mulla or eKash user', logo: 'logos/mulla.webp', mono: 'M', bg: brand, fg: '#FFFFFF', go: function () { set({ overlay: 'sendPicker', reqMode: true, ekStr: '' }); } },
+        { name: 'WhatsApp', sub: 'Send to a chat or group', logo: 'logos/whatsapp.webp', mono: 'WA', bg: '#E5E7EB', fg: '#1F2937', go: function () { ext('https://wa.me/?text=' + enc(reqMsg)); set(reqDoneState('WhatsApp', '')); } },
         { name: 'SMS', sub: 'Send as a text message', mono: 'SMS', bg: '#DCEBFB', fg: '#0F3F66', go: function () { ext('sms:?&body=' + enc(reqMsg)); set(reqDoneState('SMS', '')); } },
         { name: 'Email', sub: 'Send to any email address', mono: '@', bg: '#E8E0F5', fg: '#3E2A6B', go: function () { ext('mailto:?subject=' + enc('Payment request from Aline Ingabire') + '&body=' + enc(reqMsg)); set(reqDoneState('Email', '')); } },
         { name: 'Link', sub: 'Copy a payment link', mono: 'LINK', bg: '#FDF0C2', fg: '#5C4300', go: function () { copyText(reqMsg, '', 'shareMsg'); set(reqDoneState('Link', '')); } }
-      ].map(function (c, i, a) { return Object.assign(c, { divider: i === a.length - 1 ? '0' : '1px solid #F0F1F3' }); }),
+      ].map(function (c, i, a) { return Object.assign(c, { hasLogo: !!c.logo, noLogo: !c.logo, divider: i === a.length - 1 ? '0' : '1px solid #F0F1F3' }); }),
       pickerTitle: s.reqMode ? 'Request from' : 'Send money',
       openSend: function () { set({ overlay: 'sendPicker', ekStr: '', reqMode: false, prev: null }); }
     });
@@ -4066,7 +4082,7 @@ class Component extends DCLogic {
       V2.loanSched = sched; V2.loanNoSched = !loan;
       V2.loanTiles = [{ label: 'Repaid', value: fmt(loan ? loan.paid : 0), bg: '#E1EEFA', color: '#0F4C81' }, { label: 'Due now', value: fmt(dueNow), bg: '#FDF0C2', color: '#5C4300' }, { label: 'Not yet due', value: fmt(notYet), bg: '#F3F4F6', color: '#1F2937' }];
       V2.acctRows = rowsOf([['Account name', 'Aline Ingabire'], ['Account number', fmtAcct(ACCTS.loan.number)], ['Lender', 'Mulla Loans'], ['Borrowed', fmt(loan ? loan.principal : 0)], ['Service fee', fmt(loan ? loan.total - loan.principal : 0)],
-        ['Total to repay', fmt(loan ? loan.total : 0)], ['You owe', fmt(owed)], ['Term', loan ? loan.term + (loan.term > 1 ? ' months' : ' month') : '—'], ['Loan limit', fmt(s.limit)], ['Status', loan ? 'Active' : 'No active loan']]);
+        ['Total to repay', fmt(loan ? loan.total : 0)], ['Loan balance', fmt(owed)], ['Term', loan ? loan.term + (loan.term > 1 ? ' months' : ' month') : '—'], ['Loan limit', fmt(s.limit)], ['Status', loan ? 'Active' : 'No active loan']]);
     }
     V2.openBorrow = function () { set({ overlay: 'loan', prev: null, loanMode: 'borrow', loanInput: '' }); };
     var qrM = QR.current;
@@ -4490,29 +4506,55 @@ class Component extends DCLogic {
     var simple = function (ctx) { return GLIST.map(function (g, i) {
       var n = reqsFor(g, ctx).length, owes = (g.debt || 0) > 0;
       return { name: g.name, mono: g.mono, bg: g.bg, fg: g.fg, divider: i === GLIST.length - 1 ? '0' : '1px solid #F0F1F3',
-        amt: fmt(ctx === 'loan' ? (g.debt || 0) : g.saved),
+        amt: fmt(ctx === 'loan' ? (g.debt || 0) : g.saved), badge: n ? String(n) : '', aria: g.name + ', ' + fmt(ctx === 'loan' ? (g.debt || 0) : g.saved) + (n ? ', ' + n + ' payment request' + (n > 1 ? 's' : '') : ''),
         sub: ctx === 'loan' ? (owes ? 'Repay by ' + (g.debtDue || 'end of month') : 'No loan') : (n ? n + ' payment request' + (n > 1 ? 's' : '') : 'Up to date'),
         subColor: (ctx === 'loan' ? owes : n) ? '#8A5A00' : '#6B7280',
-        open: function () { set({ overlay: 'board', prev: ctx === 'loan' ? 'loanG' : 'savG', boardFrom: ctx === 'loan' ? 'loanG' : 'savG', groupId: g.id, boardCtx: ctx }); } }; }); };
+        open: function () { set({ overlay: 'board', prev: ctx === 'loan' ? 'loanG' : 'savG', boardFrom: ctx === 'loan' ? 'loanG' : 'savG', groupId: g.id, boardCtx: ctx, boardTab: 'pay' }); } }; }); };
     V2.gSimpleSave = simple('save'); V2.gSimpleLoan = simple('loan');
-    V2.gLoanTotal = fmtH(gDebt); V2.gLoanSub = GLIST.filter(function (g) { return (g.debt || 0) > 0; }).length + ' of ' + GLIST.length + ' groups with a loan';
+    V2.gLoanTotal = fmtH(gDebt);
+    var nSaveReq = GLIST.reduce(function (n, g) { return n + reqsFor(g, 'save').length; }, 0), nLoanReq = GLIST.reduce(function (n, g) { return n + reqsFor(g, 'loan').length; }, 0); V2.gLoanSub = GLIST.filter(function (g) { return (g.debt || 0) > 0; }).length + ' of ' + GLIST.length + ' groups with a loan';
     var bReqs = reqsFor(cg7, bctx);
     V2.bdReqs = bReqs.map(function (q, i) { return { title: q.title, amt: fmt(q.amount), due: q.late ? 'Overdue · was due ' + q.due : 'Due ' + q.due, dueColor: q.late ? '#B42318' : '#6B7280', divider: i === bReqs.length - 1 ? '0' : '1px solid #F0F1F3',
       pay: function () { set({ overlay: 'move', prev: 'board', groupId: cg7.id, moveKind: q.kind, moveAcct: 'group', moveAmt: String(q.amount), pin: '', payReq: q.kind === 'topup' ? q.id : null }); } }; });
-    if (bctx === 'loan') bReqs = [];
-    V2.bdReqs = V2.bdReqs.slice(0, bReqs.length);
+
     V2.bdHasReqs = bReqs.length > 0; V2.bdNoReqs = bReqs.length === 0; V2.bdShowReqs = bctx === 'save';
+    var dueShort = function (d) { return String(d || '').replace(/^[A-Za-z]{3}, /, ''); };
+    V2.bdReqs = bReqs.map(function (q, i) { return { title: q.title + (q.late ? ' · Overdue since ' : ' · Due ') + dueShort(q.due), titleColor: q.late ? '#B42318' : '#3E4A5A', amt: fmt(q.amount),
+      pay: function () { set({ overlay: 'move', prev: 'board', groupId: cg7.id, moveKind: q.kind, moveAcct: 'group', moveAmt: String(q.amount), pin: '', payReq: q.kind === 'topup' ? q.id : null }); } }; });
+    var bTab = s.boardTab === 'details' ? 'details' : 'pay';
+    V2.bdTabPay = bTab === 'pay'; V2.bdTabDetails = bTab === 'details';
+    V2.bdTabs = [['pay', 'Payments', bReqs.length ? String(bReqs.length) : ''], ['details', 'Group details', '']].map(function (t) { var on = t[0] === bTab;
+      return { label: t[1], badge: t[2], sel: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 3px rgba(15, 27, 45, 0.12)' : 'none', pick: function () { set({ boardTab: t[0] }); } }; });
     var cad = String(cg7.cadence || '').split(' · '), memN = (cg7.members || []).length;
+    var cm = /^(RWF [\d,]+) (\w+)$/.exec(cad[1] || '');
+    V2.bdAcctRows = rowsOf([['Group name', cg7.name], ['Account number', fmtAcct(cg7.number || '')], ['Bank/Wallet', 'Mulla'], ['Your role', 'Member']]);
+    V2.bdRulesTitle = bctx === 'loan' ? 'Loan rules' : 'Contribution rules';
+    V2.bdRuleRows = rowsOf(bctx === 'loan' ? [['Borrow up to', fmt(cg7.cap || 0)], ['Repay within', '30 days'], ['Eligibility', 'Meet this month\'s contribution'], ['Contribution', cm ? cm[1] + ' ' + cm[2].toLowerCase() : (cad[1] || '—')]]
+      : [['Contribution', cm ? cm[1] : (cad[1] || '—')], ['Frequency', cm ? cm[2].charAt(0).toUpperCase() + cm[2].slice(1) : '—'], ['Monthly target', fmt(cg7.target || 0)], ['Withdrawals', 'Any time, from your own savings']]);
+    var mem = [{ name: 'Aline Ingabire (you)', short: 'AI', bg: '#E1EEFA', role: 'Member', weight: '700' }].concat((cg7.members || []).map(function (m, i) { return { name: m.name, short: m.short, bg: m.bg, role: i === 0 ? 'Admin' : 'Member', weight: '500' }; }));
+    V2.bdMembers = mem.map(function (m, i) { return Object.assign(m, { divider: i === mem.length - 1 ? '0' : '1px solid #F0F1F3' }); });
+    V2.bdMembersTitle = 'Members · ' + mem.length;
     var det = [['Group name', cg7.name], ['Account number', fmtAcct(cg7.number || '')], ['Members', cad[0] || (memN + ' members')], ['Contribution', cad[1] || '—'], ['Monthly target', fmt(cg7.target || 0)]];
     if (bctx === 'loan') det = det.concat([['You can borrow', fmt(cg7.cap || 0)], ['Repay within', '30 days']]);
     else det = det.concat([['Your contributions', fmt(cg7.saved || 0)]]);
     V2.bdDetails = rowsOf(det);
     var bH = histFor(cg7, bctx); V2.bdHist = mapTxn(bH); V2.bdHistEmpty = bH.length === 0;
-    V2.bd2 = bctx === 'loan' ? { label: 'You owe', amount: fmtH(cg7.debt || 0) } : { label: "You've contributed", amount: fmtH(cg7.saved) };
+    V2.bd2 = bctx === 'loan' ? { label: 'Loan balance', amount: fmtH(cg7.debt || 0) } : { label: "You've contributed", amount: fmtH(cg7.saved) };
     V2.bd = Object.assign({}, V2.bd, bctx === 'save' ? { b1: function () { set({ overlay: 'move', prev: 'board', groupId: cg7.id, moveKind: 'topup', moveAcct: 'group', moveAmt: '', pin: '', payReq: null }); } } : {});
-    if (V2.hubCards && V2.hubCards[1] && ak6 === 'savings') { var nReq = GLIST.reduce(function (n, g) { return n + reqsFor(g, 'save').length; }, 0);
+    if (V2.hubCards && ak6 === 'loan') V2.hubCards = [Object.assign({}, V2.hubCards[0], { label: 'Loan balance', amount: fmtH(owed), sub: fmt(s.limit) + ' available to borrow', badge: '' }),
+      Object.assign({}, V2.hubCards[1], { label: 'Loan balance', amount: fmtH(gDebt), sub: '', badge: nLoanReq ? String(nLoanReq) : '' })];
+    if (V2.hubCards && ak6 === 'savings') V2.hubCards = [Object.assign({}, V2.hubCards[0], { sub: '', badge: '' }), Object.assign({}, V2.hubCards[1], { label: 'Total contributed', sub: '', badge: nSaveReq ? String(nSaveReq) : '' })];
+    if (false) { var nReq = GLIST.reduce(function (n, g) { return n + reqsFor(g, 'save').length; }, 0);
       V2.hubCards = [V2.hubCards[0], Object.assign({}, V2.hubCards[1], { label: 'Total contributed', sub: GLIST.length + ' groups · ' + (nReq ? nReq + ' payment request' + (nReq > 1 ? 's' : '') : 'up to date') })]; }
-    if (V2.hubCards && V2.hubCards[1] && ak6 === 'loan') V2.hubCards = [V2.hubCards[0], Object.assign({}, V2.hubCards[1], { label: 'Borrowed across your groups', amount: fmtH(gDebt), sub: gDebt > 0 ? 'Repayment due ' + (nextGDue || 'soon') : 'No group loans right now' })];
+    if (false) V2.hubCards = [V2.hubCards[0], Object.assign({}, V2.hubCards[1], { label: 'Borrowed across your groups', amount: fmtH(gDebt), sub: gDebt > 0 ? 'Repayment due ' + (nextGDue || 'soon') : 'No group loans right now' })];
+    if (ov === 'loanP' && !loan) V2.acctRows = rowsOf([['Account name', 'Aline Ingabire'], ['Account number', fmtAcct(ACCTS.loan.number)], ['Lender', 'Mulla Loans'], ['Loan limit', fmt(s.limit)], ['Service fee', 'Flat 3% a month']]);
+    V2.cards = (V2.cards || []).map(function (c) {
+      if (c.isSavings) return Object.assign({}, c, { badge: nSaveReq ? String(nSaveReq) : '', badgeAria: nSaveReq + ' payment requests' });
+      if (c.isLoan) return Object.assign({}, c, { label: 'Loan balance', big: fmtH(oweTotal), sub: fmt(s.limit) + ' available to borrow', badge: nLoanReq ? String(nLoanReq) : '', badgeAria: nLoanReq + ' payment requests' });
+      return Object.assign({}, c, { badge: '', sub: '' });
+    });
+    V2.curBalText = fmtH(s.balance); V2.acctNotCurrent = !V2.acctIsCurrent;
+    V2.acctNumWeight = V2.acctIsCurrent ? '500' : '600'; V2.acctNumSize = V2.acctIsCurrent ? '17px' : '26px'; V2.acctNumColor = V2.acctIsCurrent ? '#586474' : '#0F1B2D';
     V2.cards = (V2.cards || []).map(function (c) {
       var k = c.isCurrent ? 'current' : c.isLoan ? 'loan' : c.isSavings ? 'savings' : 'group';
       return Object.assign({}, c, { acctLine: fmtAcct(ACCTS[k].number) });
