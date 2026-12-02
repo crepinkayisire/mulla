@@ -4726,7 +4726,7 @@ class Component extends DCLogic {
         amt: fmt(ctx === 'loan' ? (g.debt || 0) : g.saved), badge: n ? String(n) : '', aria: g.name + ', ' + fmt(ctx === 'loan' ? (g.debt || 0) : g.saved) + (n ? ', ' + n + ' payment request' + (n > 1 ? 's' : '') : ''),
         sub: ctx === 'loan' ? (owes ? 'Repay by ' + (g.debtDue || 'end of month') : 'No loan') : (n ? n + ' payment request' + (n > 1 ? 's' : '') : 'Up to date'),
         subColor: (ctx === 'loan' ? owes : n) ? '#8A5A00' : '#6B7280',
-        open: function () { set({ overlay: 'board', prev: ctx === 'loan' ? 'loanG' : 'savG', boardFrom: ctx === 'loan' ? 'loanG' : 'savG', groupId: g.id, boardCtx: ctx, boardTab: 'pay' }); } }; }); };
+        open: function () { set({ overlay: 'board', prev: ctx === 'loan' ? 'loanG' : 'savG', boardFrom: ctx === 'loan' ? 'loanG' : 'savG', groupId: g.id, boardCtx: ctx, boardTab: '' }); } }; }); };
     V2.gSimpleSave = simple('save'); V2.gSimpleLoan = simple('loan');
     V2.gLoanTotal = fmtH(gDebt);
     var nSaveReq = GLIST.reduce(function (n, g) { return n + reqsFor(g, 'save').length; }, 0), nLoanReq = GLIST.reduce(function (n, g) { return n + reqsFor(g, 'loan').length; }, 0); V2.gLoanSub = GLIST.filter(function (g) { return (g.debt || 0) > 0; }).length + ' of ' + GLIST.length + ' groups with a loan';
@@ -4924,11 +4924,11 @@ class Component extends DCLogic {
       // ---------- group page (board)
       var g = curGroup, ru = rules(g.id), gf = fin(g), admin = isAdmin(g.id), bctx8 = s.boardCtx === 'loan' ? 'loan' : 'save';
       var payN = bReqs.length, admN = adminPend(g.id);
-      var tabK = ['pay', 'details'].concat(admin ? ['reqs'] : []), bt = tabK.indexOf(s.boardTab) >= 0 ? s.boardTab : 'pay';
+      var tabK = (admin ? ['reqs'] : []).concat(['pay', 'details']), bt = tabK.indexOf(s.boardTab) >= 0 ? s.boardTab : tabK[0];
       V2.bdTabs = tabK.map(function (k) { var on = k === bt;
-        return { label: { pay: 'Payments', details: 'Group details', reqs: 'Loan requests' }[k], badge: k === 'pay' && payN ? String(payN) : k === 'reqs' && admN ? String(admN) : '', sel: on ? 'true' : 'false',
+        return { label: { pay: 'Payments', details: 'Details', reqs: 'Requests' }[k], badge: k === 'pay' && payN ? String(payN) : k === 'reqs' && admN ? String(admN) : '', sel: on ? 'true' : 'false',
           bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 3px rgba(15, 27, 45, 0.12)' : 'none', pick: function () { set({ boardTab: k }); } }; });
-      V2.bdTabsN = String(tabK.length); V2.bdTabsFont = tabK.length > 2 ? '13px' : '15px';
+      V2.bdTabsN = String(tabK.length); V2.bdTabsFont = tabK.length > 2 ? '14px' : '15px';
       V2.bdTabPay = bt === 'pay'; V2.bdTabDetails = bt === 'details'; V2.bdTabReqs = bt === 'reqs';
       V2.bdIsAdmin = admin; V2.bdIsLoan = bctx8 === 'loan';
       V2.bdAuto = autoLine(g.id + ':' + bctx8);
