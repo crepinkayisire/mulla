@@ -2340,22 +2340,22 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 </button>
 </sc-if>
 <sc-if value="{{isSelect}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 60; background: linear-gradient(160deg, #64CFF6 0%, #2BB0EE 55%, #19A6EA 100%); color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 20px; gap: 24px; box-sizing: border-box; text-align: center;">
-  <img src="logos/mulla_icon.webp" alt="Mulla" style="width: 76px; height: 76px; border-radius: 22px; box-shadow: 0 10px 28px rgba(8, 40, 80, 0.3);">
+<div style="position: absolute; inset: 0; z-index: 60; background: #FFFFFF; color: #0F1B2D; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 20px; gap: 24px; box-sizing: border-box; text-align: center;">
+  <img src="logos/mulla_icon.webp" alt="Mulla" style="width: 76px; height: 76px; border-radius: 22px; box-shadow: 0 10px 28px rgba(11, 149, 220, 0.25);">
   <div style="display: flex; flex-direction: column; gap: 6px; align-items: center;">
     <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.5px;">Welcome back</span>
-    <span style="font-size: 17px; color: rgba(255, 255, 255, 0.9);">Choose an account to continue</span>
+    <span style="font-size: 17px; color: #6B7280;">Choose an account to continue</span>
   </div>
   <div style="width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px; text-align: left;">
     <sc-for list="{{loginAccounts}}" as="a" hint-placeholder-count="2">
-      <button onClick="{{a.pick}}" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 22px; border: 0; background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 24px rgba(8, 40, 80, 0.18); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); cursor: pointer; color: #FFFFFF; font-family: inherit;">
-        <span style="width: 52px; height: 52px; border-radius: 50%; aspect-ratio: 1 / 1; background: linear-gradient(150deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.14) 60%, rgba(255, 255, 255, 0.08) 100%); border: 0; box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 4px 12px rgba(8, 40, 80, 0.16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-sizing: border-box; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{a.short}}</span>
-        <span style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0;"><span style="font-weight: 700; font-size: 17px;">{{a.name}}</span><span style="font-size: 14px; color: rgba(255, 255, 255, 0.88);">{{a.sub}}</span></span>
-        <span style="color: rgba(255, 255, 255, 0.85);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span>
+      <button onClick="{{a.pick}}" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 22px; border: 1px solid #E5E7EB; background: #FFFFFF; box-shadow: 0 4px 14px rgba(15, 27, 45, 0.05); cursor: pointer; color: #0F1B2D; font-family: inherit;">
+        <span style="width: 52px; height: 52px; background: linear-gradient(150deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.15) 55%, rgba(255, 255, 255, 0) 100%), {{a.bg}}; border: 0; border-radius: 50%; aspect-ratio: 1 / 1; flex-shrink: 0; box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 3px 10px rgba(15, 27, 45, 0.10); box-sizing: border-box; color: {{a.fg}}; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center;">{{a.short}}</span>
+        <span style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0;"><span style="font-weight: 700; font-size: 17px;">{{a.name}}</span><span style="font-size: 14px; color: #6B7280;">{{a.sub}}</span></span>
+        <span style="color: #9AA6B5;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span>
       </button>
     </sc-for>
-    <button onClick="{{addLoginAccount}}" style="height: 52px; border: 0; border-radius: 18px; background: transparent; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer;">+ Add an account</button>
-    <sc-if value="{{loginMsgShow}}" hint-placeholder-val="{{ false }}"><span style="text-align: center; font-size: 14px; color: rgba(255, 255, 255, 0.92);">{{loginMsg}}</span></sc-if>
+    <button onClick="{{addLoginAccount}}" style="height: 52px; border: 0; border-radius: 18px; background: transparent; color: #0B95DC; font-weight: 700; font-size: 16px; cursor: pointer;">+ Add an account</button>
+    <sc-if value="{{loginMsgShow}}" hint-placeholder-val="{{ false }}"><span style="text-align: center; font-size: 14px; color: #586474;">{{loginMsg}}</span></sc-if>
   </div>
 </div>
 </sc-if>
@@ -3255,8 +3255,8 @@ class Component extends DCLogic {
     if (typeof document === 'undefined') return;
     var st = (this.state || {}).stage || INIT.stage;
     var entry = st === 'splash' || st === 'select';
-    var top = entry ? '#5FCDF5' : st === 'pin' || st === 'signup' || st === 'profile' ? '#FFFFFF' : '#5FCDF5';
-    var bottom = entry ? '#19A6EA' : '#FFFFFF';
+    var top = st === 'select' ? '#FFFFFF' : entry ? '#5FCDF5' : st === 'pin' || st === 'signup' || st === 'profile' ? '#FFFFFF' : '#5FCDF5';
+    var bottom = st === 'select' ? '#FFFFFF' : entry ? '#19A6EA' : '#FFFFFF';
     var key = top + bottom; if (this._chrome === key) return; this._chrome = key;
     document.documentElement.style.background = bottom; document.body.style.background = bottom;
     var f = document.getElementById('frame');
