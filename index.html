@@ -2335,12 +2335,12 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 
 <!-- ============ ENTRY: SPLASH / SELECT ACCOUNT / PIN ============ -->
 <sc-if value="{{isSplash}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{skipSplash}}" aria-label="Open Mulla" style="position: absolute; inset: 0; z-index: 60; border: 0; padding: 0; cursor: pointer; background: linear-gradient(160deg, #3BB6F0 0%, #0B95DC 55%, {{brand}} 100%); color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; font-family: inherit;">
+<button onClick="{{skipSplash}}" aria-label="Open Mulla" style="position: absolute; inset: 0; z-index: 60; border: 0; padding: 0; cursor: pointer; background: #1AAEFC url('logos/bg_landing.webp') center / cover no-repeat; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; font-family: inherit;">
   <img src="logos/mulla_icon.webp" alt="" style="width: 128px; height: 128px; border-radius: 34px; box-shadow: 0 16px 40px rgba(8, 40, 80, 0.35);">
 </button>
 </sc-if>
 <sc-if value="{{isSelect}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 60; background: linear-gradient(160deg, #3BB6F0 0%, #0B95DC 55%, {{brand}} 100%); color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 20px; gap: 24px; box-sizing: border-box; text-align: center;">
+<div style="position: absolute; inset: 0; z-index: 60; background: #1AAEFC url('logos/bg_landing.webp') center / cover no-repeat; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 20px; gap: 24px; box-sizing: border-box; text-align: center;">
   <img src="logos/mulla_icon.webp" alt="Mulla" style="width: 76px; height: 76px; border-radius: 22px; box-shadow: 0 10px 28px rgba(8, 40, 80, 0.3);">
   <div style="display: flex; flex-direction: column; gap: 6px; align-items: center;">
     <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.5px;">Welcome back</span>
@@ -3255,8 +3255,8 @@ class Component extends DCLogic {
     if (typeof document === 'undefined') return;
     var st = (this.state || {}).stage || INIT.stage;
     var entry = st === 'splash' || st === 'select';
-    var top = entry ? '#3BB6F0' : st === 'pin' || st === 'signup' || st === 'profile' ? '#FFFFFF' : '#1F86C6';
-    var bottom = entry ? '#1670B0' : '#FFFFFF';
+    var top = entry ? '#17ADFD' : st === 'pin' || st === 'signup' || st === 'profile' ? '#FFFFFF' : '#1F86C6';
+    var bottom = entry ? '#3FC0F7' : '#FFFFFF';
     var key = top + bottom; if (this._chrome === key) return; this._chrome = key;
     document.documentElement.style.background = bottom; document.body.style.background = bottom;
     var f = document.getElementById('frame');
