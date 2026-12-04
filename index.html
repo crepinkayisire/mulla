@@ -1084,6 +1084,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     <button onClick="{{markAllRead}}" style="height: 44px; padding: 0 8px; border: 0; background: transparent; color: {{brand}}; font-weight: 600; font-size: 15px; cursor: pointer;">Mark all read</button>
   </div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <div class="mulla-scroll" style="flex-shrink: 0; display: flex; gap: 8px; overflow-x: auto; margin: 4px -20px 0; padding: 0 20px;"><sc-for list="{{notifCats}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-pressed="{{c.sel}}" style="flex-shrink: 0; height: 38px; padding: 0 14px; border-radius: 19px; border: {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; font-family: inherit;">{{c.label}}</button></sc-for></div>
     <div style="display: flex; flex-direction: column;">
       <sc-for list="{{notifs}}" as="n" hint-placeholder-count="5">
         <button onClick="{{n.open}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{n.divider}}; background: transparent; display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;">
@@ -2049,7 +2050,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 <div style="position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; background: #FFFFFF;">
 <div style="flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px; border-bottom: 1px solid #EEF1F4; background: #FFFFFF;"><button onClick="{{agBack}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button><span style="flex: 1; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 22px;">Messages</span></div>
 <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
-<div style="flex-shrink: 0; display: flex; flex-direction: column;"><sc-for list="{{agMsgs}}" as="n" hint-placeholder-count="4"><button onClick="{{n.open}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{n.divider}}; background: transparent; display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;"><span style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0;"><span style="font-weight: {{n.weight}}; font-size: 16px;">{{n.title}}</span><span style="font-size: 14px; line-height: 1.4; color: #6B7280;">{{n.body}}</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0;"><span style="font-size: 13px; color: #6B7280;">{{n.when}}</span><span style="width: 9px; height: 9px; border-radius: 5px; background: #0B95DC; opacity: {{n.dot}};"></span></span></button></sc-for></div>
+<div class="mulla-scroll" style="flex-shrink: 0; display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px;"><sc-for list="{{agMsgCats}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-pressed="{{c.sel}}" style="flex-shrink: 0; height: 38px; padding: 0 14px; border-radius: 19px; border: {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; font-family: inherit;">{{c.label}}</button></sc-for></div><div style="flex-shrink: 0; display: flex; flex-direction: column;"><sc-for list="{{agMsgs}}" as="n" hint-placeholder-count="4"><button onClick="{{n.open}}" style="width: 100%; text-align: left; border: 0; border-bottom: {{n.divider}}; background: transparent; display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; cursor: pointer; color: #0F1B2D; font-family: inherit;"><span style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0;"><span style="font-weight: {{n.weight}}; font-size: 16px;">{{n.title}}</span><span style="font-size: 14px; line-height: 1.4; color: #6B7280;">{{n.body}}</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0;"><span style="font-size: 13px; color: #6B7280;">{{n.when}}</span><span style="width: 9px; height: 9px; border-radius: 5px; background: #0B95DC; opacity: {{n.dot}};"></span></span></button></sc-for></div>
 </div>
 </div>
 </sc-if>
@@ -5212,11 +5213,11 @@ class Component extends DCLogic {
       var rm = s.notifRead || {}, mine = APS.filter(function (a) { return a.by === myName; }).sort(function (a, b) { return b.at - a.at; });
       var ST = { 'Pending Approval': ['Waiting for approval', '#FDF0C2', '#5C4300'], 'Approved': ['Approved', '#E1EEFA', '#0F4C81'], 'Completed': ['Paid', '#DCEBFB', '#0F3F66'], 'Rejected': ['Rejected', '#FDE7E5', '#8A1C12'], 'Failed': ['Payment failed', '#FDE7E5', '#8A1C12'], 'Cancelled': ['Cancelled', '#F3F4F6', '#4B5563'] };
       var items = mine.map(function (a) { var st = ST[a.status] || ST['Pending Approval'], id = 'apn_' + a.id + '_' + a.status, last = (a.log || []).slice(-1)[0], rd = !!rm[id];
-        return { _unread: !rd, title: st[0] + ': ' + fmt(a.amount), body: 'To ' + a.to + (a.purpose ? ' · ' + a.purpose : ''), when: fmtWhen(last ? last.at : a.at), iconBg: st[1], iconFg: st[2], weight: rd ? '500' : '700', dot: rd ? '0' : '1',
+        return { cat: 'requests', _unread: !rd, title: st[0] + ': ' + fmt(a.amount), body: 'To ' + a.to + (a.purpose ? ' · ' + a.purpose : ''), when: fmtWhen(last ? last.at : a.at), iconBg: st[1], iconFg: st[2], weight: rd ? '500' : '700', dot: rd ? '0' : '1',
           iIn: false, iReq: true, iGroup: false, iReport: false, iLoan: false, divider: '1px solid #F0F1F3',
           open: function () { var m = Object.assign({}, rm); m[id] = true; set({ notifRead: m, overlay: 'apDetail', apId: a.id, prev: 'notifs' }); } }; });
       var inProg = mine.filter(function (a) { return a.status === 'Pending Approval' || a.status === 'Approved'; }).length;
-      var head = { title: 'My payment requests', body: inProg ? inProg + ' waiting for approval · see all your requests' : 'See all the payments you sent for approval', when: '', iconBg: '#E1EEFA', iconFg: '#0F4C81', weight: '700', dot: '0',
+      var head = { cat: 'requests', title: 'My payment requests', body: inProg ? inProg + ' waiting for approval · see all your requests' : 'See all the payments you sent for approval', when: '', iconBg: '#E1EEFA', iconFg: '#0F4C81', weight: '700', dot: '0',
         iIn: false, iReq: false, iGroup: false, iReport: true, iLoan: false, divider: '1px solid #F0F1F3', open: function () { set({ overlay: 'approvals', prev: 'notifs', apTab: 'pending' }); } };
       V2.notifs = [head].concat(items).concat(V2.notifs || []);
       var un = (parseInt(V2.unreadCount, 10) || 0) + items.filter(function (x) { return x._unread; }).length; V2.unreadCount = String(un); V2.hasUnread = un > 0;
@@ -5570,19 +5571,23 @@ class Component extends DCLogic {
       V2.agName = agName; V2.agQrPath = AG_QR.d; V2.agQrBox = '0 0 ' + AG_QR.n + ' ' + AG_QR.n;
       // messages
       var AGM = [
-        { id: 'am1', title: 'KYC verified: Mutoni Alice', body: 'Her account is fully verified. You earned RWF 500.', at: txAt(0, 10, 5), go: function () { push('apps', { agAppF: 'Verified' }); } },
-        { id: 'am2', title: 'Commission paid: RWF 41,200', body: 'Last week\'s commission is in your current account.', at: txAt(3, 8, 0), go: function () { push('comm', { agCmP: 'month' }); } },
-        { id: 'am3', title: 'KYC needs action: Ingabire Grace', body: 'The ID photo is blurry. Retake it and resubmit.', at: txAt(4, 14, 0), go: function () { push('apps', { agAppF: 'Action required' }); } },
-        { id: 'am4', title: 'Reconciliation reminder', body: 'Count your cash and reconcile before closing today.', at: txAt(1, 18, 30), go: function () { push('recon', { agRecAmt: '' }); } }
+        { id: 'am1', cat: 'kyc', title: 'KYC verified: Mutoni Alice', body: 'Her account is fully verified. You earned RWF 500.', at: txAt(0, 10, 5), go: function () { push('apps', { agAppF: 'Verified' }); } },
+        { id: 'am2', cat: 'earn', title: 'Commission paid: RWF 41,200', body: 'Last week\'s commission is in your current account.', at: txAt(3, 8, 0), go: function () { push('comm', { agCmP: 'month' }); } },
+        { id: 'am3', cat: 'kyc', title: 'KYC needs action: Ingabire Grace', body: 'The ID photo is blurry. Retake it and resubmit.', at: txAt(4, 14, 0), go: function () { push('apps', { agAppF: 'Action required' }); } },
+        { id: 'am4', cat: 'float', title: 'Reconciliation reminder', body: 'Count your cash and reconcile before closing today.', at: txAt(1, 18, 30), go: function () { push('recon', { agRecAmt: '' }); } }
       ];
-      if (V2.agLow) AGM.unshift({ id: 'am0', title: 'Low float', body: V2.agLowText, at: Date.now(), go: function () { push('float'); } });
+      if (V2.agLow) AGM.unshift({ id: 'am0', cat: 'float', title: 'Low float', body: V2.agLowText, at: Date.now(), go: function () { push('float'); } });
       var rd = s.agMsgRead || {}, unreadN = AGM.filter(function (m) { return !rd[m.id]; }).length;
       V2.agUnread = unreadN ? String(unreadN) : '';
       var unL = AGM.filter(function (m) { return !rd[m.id]; });
       V2.agNbShow = unreadN > 0; V2.agNbTitle = unreadN === 1 ? '1 new message' : unreadN + ' new messages';
       V2.agNbSub = unL.length ? unL[0].title + (unL.length > 1 ? ' and ' + (unL.length - 1) + ' more' : '') : '';
-      V2.agOpenMsgs = function () { push('msgs'); }; V2.agAcctAria = 'My account';
-      V2.agMsgs = AGM.map(function (m, i) { var r = !!rd[m.id]; return { title: m.title, body: m.body, when: fmtWhen(m.at), weight: r ? '500' : '700', dot: r ? '0' : '1', divider: i === AGM.length - 1 ? '0' : '1px solid #F0F1F3',
+      V2.agOpenMsgs = function () { push('msgs', { agMsgCat: 'all' }); }; V2.agAcctAria = 'My account';
+      var amCur = s.agMsgCat || 'all', AMC = [['kyc', 'KYC'], ['earn', 'Earnings'], ['float', 'Float']].filter(function (c) { return AGM.some(function (m) { return m.cat === c[0]; }); });
+      V2.agMsgCats = [['all', 'All']].concat(AMC).map(function (c) { var on = c[0] === amCur, un = AGM.filter(function (m) { return (c[0] === 'all' || m.cat === c[0]) && !rd[m.id]; }).length;
+        return { label: c[1] + (un ? ' · ' + un : ''), sel: on ? 'true' : 'false', border: on ? '0' : '1.5px solid #C9D2DE', bg: on ? '#0B95DC' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0F1B2D', pick: function () { set({ agMsgCat: c[0] }); } }; });
+      var AGMV = AGM.filter(function (m) { return amCur === 'all' || m.cat === amCur; });
+      V2.agMsgs = AGMV.map(function (m, i) { var r = !!rd[m.id]; return { title: m.title, body: m.body, when: fmtWhen(m.at), weight: r ? '500' : '700', dot: r ? '0' : '1', divider: i === AGMV.length - 1 ? '0' : '1px solid #F0F1F3',
         open: function () { var o = Object.assign({}, rd); o[m.id] = true; set({ agMsgRead: o }); m.go(); } }; });
       // my account
       V2.agOpenAcct = function () { push('acct', { agQrMode: 'mine', agScan: false, agAcctScan: false, agCopyMsg: '' }); };
@@ -5686,6 +5691,18 @@ class Component extends DCLogic {
       if (ov === 'board' && s.prev === 'acct') { set({ overlay: 'acct', prev: null }); return; }
       b6();
     };
+    (function () {
+      var CATS = [['money', 'Money'], ['requests', 'Requests'], ['groups', 'Groups'], ['loans', 'Loans'], ['reports', 'Reports']];
+      var catOf = function (n) { return n.cat || (n.iIn ? 'money' : n.iReq ? 'requests' : n.iGroup ? 'groups' : n.iLoan ? 'loans' : 'reports'); };
+      var all = (V2.notifs || []).map(function (n) { return Object.assign({}, n, { cat: catOf(n) }); });
+      var cur = s.notifCat || 'all', present = CATS.filter(function (c) { return all.some(function (n) { return n.cat === c[0]; }); });
+      if (cur !== 'all' && !present.some(function (c) { return c[0] === cur; })) cur = 'all';
+      V2.notifCats = [['all', 'All']].concat(present).map(function (c) { var on = c[0] === cur, un = all.filter(function (n) { return (c[0] === 'all' || n.cat === c[0]) && n.dot === '1'; }).length;
+        return { label: c[1] + (un ? ' · ' + un : ''), sel: on ? 'true' : 'false', border: on ? '0' : '1.5px solid #C9D2DE', bg: on ? '#0B95DC' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0F1B2D', pick: function () { set({ notifCat: c[0] }); } }; });
+      var shown = all.filter(function (n) { return cur === 'all' || n.cat === cur; });
+      V2.notifs = shown.map(function (n, i) { return Object.assign(n, { divider: i === shown.length - 1 ? '0' : '1px solid #F0F1F3' }); });
+      V2.openNotifs = (function (o) { return function () { set({ notifCat: 'all' }); o(); }; })(V2.openNotifs);
+    })();
     (function (b0) { V2.back = function () { if (ov === 'approvals' && s.prev === 'notifs') { set({ overlay: 'notifs', prev: null }); return; } b0(); }; })(V2.back);
     return Object.assign(R, V2);
   }
