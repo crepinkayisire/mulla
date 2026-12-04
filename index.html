@@ -5632,6 +5632,8 @@ class Component extends DCLogic {
         pop();
       };
     })();
+    ['profileRows', 'agAcctRows'].forEach(function (k) { var l = (V2[k] || []).filter(function (r) { return r.label !== 'Messages'; });
+      V2[k] = l.map(function (r, i) { return Object.assign({}, r, { divider: i === l.length - 1 ? '0' : '1px solid #F0F1F3' }); }); });
     // shareable receipt
     var rcPayload = { t: V2.doneTitle || R.doneTitle || 'Payment receipt', a: rc.amount || '', s: /approval/i.test(V2.doneTitle || '') ? 'Pending Approval' : 'Completed',
       r: recPairs.map(function (r) { return [String(r[0]), String(r[1])]; }), i: (rc.items || []).map(function (it) { return [it.desc || 'Item', it.amt ? fmt(parseInt(it.amt, 10)) : '']; }), f: rc.ref || '' };
