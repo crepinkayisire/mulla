@@ -2410,12 +2410,12 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 </sc-if>
 <sc-if value="{{isSelect}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 60; background: #FFFFFF; color: #0F1B2D; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 20px; gap: 24px; box-sizing: border-box; text-align: center;">
-  <img src="logos/mulla_icon.webp" alt="Mulla" style="width: 76px; height: 76px; border-radius: 22px; box-shadow: 0 10px 28px rgba(11, 149, 220, 0.25);">
-  <div style="display: flex; flex-direction: column; gap: 6px; align-items: center;">
+  <img class="wl-logo" src="logos/mulla_icon.webp" alt="Mulla" style="width: 76px; height: 76px; border-radius: 22px; box-shadow: 0 10px 28px rgba(11, 149, 220, 0.25);">
+  <div class="wl-in" style="display: flex; flex-direction: column; gap: 6px; align-items: center;">
     <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.5px;">Welcome back</span>
     <span style="font-size: 17px; color: #6B7280;">Choose an account to continue</span>
   </div>
-  <div style="width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px; text-align: left;">
+  <div class="wl-in" style="width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px; text-align: left;">
     <sc-for list="{{loginAccounts}}" as="a" hint-placeholder-count="2">
       <button onClick="{{a.pick}}" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 22px; border: 1px solid #E5E7EB; background: #FFFFFF; box-shadow: 0 4px 14px rgba(15, 27, 45, 0.05); cursor: pointer; color: #0F1B2D; font-family: inherit;">
         <span style="width: 52px; height: 52px; background: linear-gradient(150deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.15) 55%, rgba(255, 255, 255, 0) 100%), {{a.bg}}; border: 0; border-radius: 50%; aspect-ratio: 1 / 1; flex-shrink: 0; box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 3px 10px rgba(15, 27, 45, 0.10); box-sizing: border-box; color: {{a.fg}}; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center;">{{a.short}}</span>
@@ -3298,7 +3298,7 @@ class Component extends DCLogic {
   componentDidMount() {
     var self = this;
     this.syncChrome();
-    this._splashTimer = setTimeout(function () { var st = Object.assign({}, INIT, self.state || {}); if (st.stage === 'splash') self.setState({ stage: 'select' }); }, 2800);
+    this._splashTimer = setTimeout(function () { var st = Object.assign({}, INIT, self.state || {}); if (st.stage === 'splash') self.splashToSelect(); }, 2800);
   }
   componentWillUnmount() { clearTimeout(this._splashTimer); this.stopCam(); }
   componentDidUpdate() { this.syncCam(); this.syncChrome(); this.syncReceipt(); }
@@ -3320,6 +3320,29 @@ class Component extends DCLogic {
     var c = drawReceipt(R.payload, R.link); var a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'mulla-receipt.png'; document.body.appendChild(a); a.click(); a.remove();
     var done = function () { self.setState({ shareMsg: 'Receipt image saved and link copied' }); };
     try { navigator.clipboard.writeText(R.link).then(done, done); } catch (e) { done(); }
+  }
+  splashToSelect() {
+    var self = this;
+    if ((this.state || {}).stage === 'select' || this._toSelect) return; this._toSelect = true;
+    var reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var icon = typeof document !== 'undefined' && document.querySelector('.sp-icon');
+    if (!icon || reduce || !icon.animate) { this.setState({ stage: 'select' }); this._toSelect = false; return; }
+    var r0 = icon.getBoundingClientRect();
+    // keep the wordmark on screen for a moment while it fades away
+    var ghosts = Array.prototype.slice.call(document.querySelectorAll('.sp-word, .sp-by')).map(function (el) {
+      var r = el.getBoundingClientRect(), g = el.cloneNode(true);
+      g.className = ''; g.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;z-index:200;pointer-events:none;margin:0;';
+      document.body.appendChild(g); return g; });
+    this.setState({ stage: 'select' }, function () {
+      self._toSelect = false;
+      var logo = document.querySelector('.wl-logo'); if (!logo) { ghosts.forEach(function (g) { g.remove(); }); return; }
+      var r1 = logo.getBoundingClientRect(), sc = r0.width / r1.width;
+      var dx = (r0.left + r0.width / 2) - (r1.left + r1.width / 2), dy = (r0.top + r0.height / 2) - (r1.top + r1.height / 2);
+      logo.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')' }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.3,.75,.2,1)' });
+      ghosts.forEach(function (g, i) { var an = g.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(18px)' }], { duration: 320, easing: 'ease-in', delay: i * 40, fill: 'forwards' }); an.onfinish = function () { g.remove(); }; });
+      Array.prototype.slice.call(document.querySelectorAll('.wl-in')).forEach(function (el, i) {
+        el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.3,.7,.2,1)', delay: 260 + i * 90, fill: 'backwards' }); });
+    });
   }
   syncChrome() {
     if (typeof document === 'undefined') return;
@@ -4417,7 +4440,7 @@ class Component extends DCLogic {
       isSplash: stage === 'splash', isSelect: stage === 'select', isLoginPin: stage === 'pin', isPickProfile: stage === 'profile',
       pickProfiles: (lu.profiles || [{ id: 'personal', label: 'Personal account', desc: 'Personal banking', short: lu.short, bg: lu.bg, fg: lu.fg }]).map(function (pf) { return Object.assign({}, pf, { pick: function () { set({ stage: 'pin', profileId: pf.id, loginPin: '', loginErr: '', agScr: null, agStack: [], agTab: 'home', gScr: null, gStack: [] }); } }); }),
       pickBack: function () { set({ stage: 'select' }); },
-      skipSplash: function () { set({ stage: 'select' }); },
+      skipSplash: function () { self.splashToSelect(); },
       loginAccounts: ALL_ACCTS.map(function (a) { return Object.assign({}, a, { pick: function () { set({ stage: 'pin', loginId: a.id, loginPin: '', loginMsg: '', profileId: a.profiles && a.profiles[0] ? a.profiles[0].id : 'personal', overlay: null, agScr: null, agStack: [], agTab: 'home', gScr: null, gStack: [] }); } }); }),
       addLoginAccount: function () { set({ stage: 'signup', suStep: 1, suPhone: '', suCode: '', suFirst: '', suLast: '', suDob: '', suEmail: '', suNid: '', suIdDone: false, suSelfieDone: false, suPin1: '', suPin2: '', suPinErr: '' }); },
       loginMsg: s.loginMsg || '', loginMsgShow: !!s.loginMsg,
