@@ -5174,7 +5174,7 @@ class Component extends DCLogic {
                          : (owesG ? 'Repay by ' + String(gg.debtDue || 'end of month').replace(/^[A-Za-z]{3}, /, '') : 'Borrow up to ' + fmt(lim)),
             subColor: late ? '#B42318' : '#586474',
             open: function () { set({ overlay: 'board', prev: 'acct', boardFrom: 'acct', groupId: gg.id, boardCtx: hubSave ? 'save' : 'loan', boardTab: '' }); },
-            a1Label: hubSave ? (next ? 'Pay ' + fmt(next.amount) : 'Top up') : 'Repay', a1: hubSave ? mv('topup', next ? next.amount : '') : (owesG ? mv('grepay', gg.debt) : function () {}),
+            a1Label: hubSave ? (next ? 'Save ' + fmt(next.amount) : 'Save') : 'Repay', a1: hubSave ? mv('topup', next ? next.amount : '') : (owesG ? mv('grepay', gg.debt) : function () {}),
             a1Off: !hubSave && !owesG, a1Op: !hubSave && !owesG ? '0.45' : '1',
             a2Label: hubSave ? 'Withdraw' : 'Borrow', a2: hubSave ? mv('gwithdraw') : function () { gPush('new', { nrGid: gg.id, nrAmt: '', nrMonths: gru.periods[0], nrFreq: gru.freqs[0], nrPurpose: '' }); },
             a2Off: hubSave && !(gg.saved > 0), a2Op: hubSave && !(gg.saved > 0) ? '0.45' : '1' };
