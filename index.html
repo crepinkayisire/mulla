@@ -680,6 +680,21 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <span style="font-size: 14px; color: {{sendHintColor}};">{{sendHint}}</span>
     </div>
 
+    <sc-if value="{{showSendCats}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Category</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;"><sc-for list="{{sendCats}}" as="c" hint-placeholder-count="8"><button onClick="{{c.pick}}" aria-pressed="{{c.sel}}" style="height: 40px; padding: 0 12px; border-radius: 20px; border: {{c.border}}; background: {{c.bg}}; color: #0F1B2D; font-weight: 600; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-family: inherit;"><span style="font-size: 17px;">{{c.e}}</span>{{c.n}}</button></sc-for>
+        <button onClick="{{catNewToggle}}" aria-expanded="{{catNewAria}}" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1.5px dashed #9AA6B5; background: #FFFFFF; color: #0B95DC; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit;">+ New</button></div>
+      <sc-if value="{{catNewOpen}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; background: #F3F8FD; border: 1px solid #BFDDF6;">
+          <span style="font-size: 14px; font-weight: 700; color: #586474;">Pick an emoji</span>
+          <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px;"><sc-for list="{{catEmojis}}" as="m" hint-placeholder-count="16"><button onClick="{{m.pick}}" aria-label="{{m.e}}" aria-pressed="{{m.sel}}" style="height: 38px; border-radius: 12px; border: {{m.border}}; background: #FFFFFF; font-size: 20px; cursor: pointer; padding: 0;">{{m.e}}</button></sc-for></div>
+          <input type="text" value="{{catName}}" onInput="{{onCatName}}" placeholder="Category name, e.g. Coffee" aria-label="New category name" style="height: 50px; border-radius: 14px; border: 1.5px solid #C9D2DE; background: #FFFFFF; padding: 0 14px; font-size: 16px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%;">
+          <button onClick="{{catSave}}" disabled="{{catSaveOff}}" style="height: 46px; border: 0; border-radius: 14px; background: #0B95DC; color: #FFFFFF; font-weight: 700; font-size: 15px; cursor: pointer; opacity: {{catSaveOp}};">Save category</button>
+        </div>
+      </sc-if>
+    </div>
+    </sc-if>
     <div style="display: flex; flex-direction: column; gap: 10px;">
       <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Notes <span style="text-transform: none; font-weight: 500; letter-spacing: 0;">(optional)</span></span>
       <sc-for list="{{sendItemsView}}" as="it" hint-placeholder-count="0">
@@ -1524,29 +1539,35 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
   </div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
     <span style="font-size: 15px; color: #6B7280;">{{anRange}}</span>
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
-      <div style="border-radius: 16px; padding: 14px; background: #E1EEFA; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 14px; color: #0F4C81;">Money in</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; color: #0F4C81;">{{anIn}}</span></div>
-      <div style="border-radius: 16px; padding: 14px; background: #FDE7E5; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 14px; color: #8A1C12;">Money out</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; color: #8A1C12;">{{anOut}}</span></div>
-    </div>
-    <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Targets this month</span>
-    <sc-if value="{{anEditOff}}" hint-placeholder-val="{{ true }}"><div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 20px; border: 1px solid #E5E7EB;">
-        <span style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px;"><span style="font-weight: 700; font-size: 16px;">{{anSpendT.title}}</span><span style="font-size: 14px; color: #6B7280;">{{anSpendT.of}}</span></span>
-        <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.5px;">{{anSpendT.amount}}</span>
-        <div role="progressbar" aria-label="{{anSpendT.aria}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{anSpendT.pctNum}}" style="position: relative; height: 10px; border-radius: 5px; background: #EEF2F7; overflow: hidden;"><div style="height: 10px; border-radius: 5px; background: {{anSpendT.bar}}; width: {{anSpendT.pct}};"></div><div title="Where you should be today" style="position: absolute; top: 0; bottom: 0; left: {{anSpendT.pace}}; width: 2px; background: #0F1B2D; opacity: 0.35;"></div></div>
-        <span style="font-size: 14px; font-weight: 600; color: {{anSpendT.noteColor}};">{{anSpendT.note}}</span>
-      </div><div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 20px; border: 1px solid #E5E7EB;">
-        <span style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px;"><span style="font-weight: 700; font-size: 16px;">{{anSaveT.title}}</span><span style="font-size: 14px; color: #6B7280;">{{anSaveT.of}}</span></span>
-        <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.5px;">{{anSaveT.amount}}</span>
-        <div role="progressbar" aria-label="{{anSaveT.aria}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{anSaveT.pctNum}}" style="position: relative; height: 10px; border-radius: 5px; background: #EEF2F7; overflow: hidden;"><div style="height: 10px; border-radius: 5px; background: {{anSaveT.bar}}; width: {{anSaveT.pct}};"></div><div title="Where you should be today" style="position: absolute; top: 0; bottom: 0; left: {{anSaveT.pace}}; width: 2px; background: #0F1B2D; opacity: 0.35;"></div></div>
-        <span style="font-size: 14px; font-weight: 600; color: {{anSaveT.noteColor}};">{{anSaveT.note}}</span>
+    <div style="flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 16px 14px; border-radius: 22px; border: 1px solid #E5E7EB;">
+      <span style="align-self: stretch; display: flex; justify-content: space-between; align-items: baseline;"><span style="font-weight: 700; font-size: 16px;">Savings this month</span><button onClick="{{anEdit}}" style="height: 32px; border: 0; background: transparent; color: #0B95DC; font-weight: 700; font-size: 14px; cursor: pointer; padding: 0;">Edit target</button></span>
+      <div style="position: relative; width: 240px; height: 136px;">
+        <svg width="240" height="136" viewBox="0 0 240 136" role="img" aria-label="{{anGauge.aria}}"><path d="M 24 120 A 96 96 0 0 1 216 120" fill="none" stroke="#EEF2F7" stroke-width="18" stroke-linecap="round"></path>
+          <path d="M 24 120 A 96 96 0 0 1 216 120" fill="none" stroke="#0B95DC" stroke-width="18" stroke-linecap="round" stroke-dasharray="{{anGauge.dash}}" opacity="{{anGauge.op}}"></path>
+          <line x1="{{anGauge.px1}}" y1="{{anGauge.py1}}" x2="{{anGauge.px2}}" y2="{{anGauge.py2}}" stroke="#0F1B2D" stroke-width="2" stroke-opacity="0.35"></line></svg>
+        <div style="position: absolute; left: 0; right: 0; bottom: 6px; display: flex; flex-direction: column; align-items: center; gap: 2px;"><span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.5px;">{{anGauge.amount}}</span><span style="font-size: 13px; color: #6B7280;">of {{anGauge.target}} · {{anGauge.pctText}}</span></div>
       </div>
-      <button onClick="{{anEdit}}" style="flex-shrink: 0; align-self: flex-start; height: 40px; padding: 0 4px; border: 0; background: transparent; color: #0B95DC; font-weight: 700; font-size: 15px; cursor: pointer;">Edit targets</button>
-    </sc-if>
+      <span style="font-size: 14px; font-weight: 600; color: {{anGauge.noteColor}}; text-align: center;">{{anGauge.note}}</span>
+    </div>
     <sc-if value="{{anEditOn}}" hint-placeholder-val="{{ false }}">
       <label style="font-size: 14px; font-weight: 700; color: #586474;">Monthly spending target</label><div style="flex-shrink: 0; display: flex; align-items: center; gap: 10px; height: 72px; border-radius: 18px; border: 2px solid #0B95DC; background: #FFFFFF; padding: 0 18px;"><span style="font-size: 20px; font-weight: 600; color: #586474;">RWF</span><input type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" value="{{anSpendIn}}" onInput="{{onAnSpendIn}}" placeholder="0" aria-label="Monthly spending target in RWF" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; text-align: right; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 32px; color: #0F1B2D;"></div>
       <label style="font-size: 14px; font-weight: 700; color: #586474;">Monthly savings target</label><div style="flex-shrink: 0; display: flex; align-items: center; gap: 10px; height: 72px; border-radius: 18px; border: 2px solid #0B95DC; background: #FFFFFF; padding: 0 18px;"><span style="font-size: 20px; font-weight: 600; color: #586474;">RWF</span><input type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" value="{{anSaveIn}}" onInput="{{onAnSaveIn}}" placeholder="0" aria-label="Monthly savings target in RWF" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; text-align: right; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 32px; color: #0F1B2D;"></div>
       <div style="flex-shrink: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;"><button onClick="{{anCancel}}" style="height: 50px; border: 1.5px solid #C9D2DE; border-radius: 16px; background: #FFFFFF; color: #0F1B2D; font-weight: 700; font-size: 16px; cursor: pointer;">Cancel</button><button onClick="{{anSaveTargets}}" disabled="{{anSaveOff}}" style="height: 50px; border: 0; border-radius: 16px; background: #0B95DC; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer; opacity: {{anSaveOp}};">Save targets</button></div>
     </sc-if>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+      <div style="border-radius: 16px; padding: 14px; background: #E1EEFA; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 14px; color: #0F4C81;">Money in</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; color: #0F4C81;">{{anIn}}</span></div>
+      <div style="border-radius: 16px; padding: 14px; background: #FDE7E5; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 14px; color: #8A1C12;">Money out</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; color: #8A1C12;">{{anOut}}</span></div>
+    </div>
+    <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Spending target</span>
+    <sc-if value="{{anEditOff}}" hint-placeholder-val="{{ true }}"><div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 20px; border: 1px solid #E5E7EB;">
+        <span style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px;"><span style="font-weight: 700; font-size: 16px;">{{anSpendT.title}}</span><span style="font-size: 14px; color: #6B7280;">{{anSpendT.of}}</span></span>
+        <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.5px;">{{anSpendT.amount}}</span>
+        <div role="progressbar" aria-label="{{anSpendT.aria}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{anSpendT.pctNum}}" style="position: relative; height: 10px; border-radius: 5px; background: #EEF2F7; overflow: hidden;"><div style="height: 10px; border-radius: 5px; background: {{anSpendT.bar}}; width: {{anSpendT.pct}};"></div><div title="Where you should be today" style="position: absolute; top: 0; bottom: 0; left: {{anSpendT.pace}}; width: 2px; background: #0F1B2D; opacity: 0.35;"></div></div>
+        <span style="font-size: 14px; font-weight: 600; color: {{anSpendT.noteColor}};">{{anSpendT.note}}</span>
+      </div>
+      
+    </sc-if>
+    
     <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">What you spend on</span>
     <span style="font-size: 14px; color: #6B7280; margin-top: -8px;">{{anSpendSub}}</span>
     <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 4px;">
@@ -1563,19 +1584,13 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <span style="font-weight: 700; font-size: 17px;">Where your money came from</span>
       <sc-for list="{{anSrc}}" as="c" hint-placeholder-count="3">
         <div style="display: flex; flex-direction: column; gap: 6px;">
-          <div style="display: flex; justify-content: space-between; font-size: 15px;"><span>{{c.name}}</span><span style="font-weight: 600;">{{c.amount}}</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px;"><span style="display: flex; flex-direction: column; gap: 1px;"><span style="font-weight: 600;">{{c.name}}</span><sc-if value="{{c.sub}}"><span style="font-size: 13px; color: #6B7280;">{{c.sub}}</span></sc-if></span><span style="font-weight: 700;">{{c.amount}}</span></div>
           <div style="height: 10px; border-radius: 5px; background: #EEF2F7; overflow: hidden;"><div style="height: 10px; border-radius: 5px; background: #0B95DC; width: {{c.pct}};"></div></div>
         </div>
       </sc-for>
       <sc-if value="{{anNoIn}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #6B7280;">No money in during this period.</span></sc-if>
     </div>
-    <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 20px; border: 1px solid #E5E7EB;">
-      <span style="font-weight: 700; font-size: 17px;">Top people you paid</span>
-      <sc-for list="{{anPeople}}" as="c" hint-placeholder-count="3">
-        <div style="display: flex; justify-content: space-between; font-size: 15px; padding: 6px 0; border-bottom: {{c.divider}};"><span>{{c.name}}</span><span style="font-weight: 600;">{{c.amount}}</span></div>
-      </sc-for>
-      <sc-if value="{{anNoPeople}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #6B7280;">You didn't send money to anyone in this period.</span></sc-if>
-    </div>
+    
   </div>
 </div>
 </sc-if>
@@ -3115,6 +3130,14 @@ function ordinal(n) { var s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + 
 function shortDate(ms) { var d = new Date(ms); return DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS_SHORT[d.getMonth()]; }
 var MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+var EXP_CATS = [
+  { id: 'groceries', e: '🛒', n: 'Groceries' }, { id: 'food', e: '🍽️', n: 'Food & drinks' }, { id: 'bills', e: '💡', n: 'Bills' }, { id: 'transport', e: '🚌', n: 'Transport' },
+  { id: 'airtime', e: '📱', n: 'Airtime & data' }, { id: 'rent', e: '🏠', n: 'Rent' }, { id: 'school', e: '🎓', n: 'Education' }, { id: 'health', e: '🏥', n: 'Health' },
+  { id: 'family', e: '👪', n: 'Family' }, { id: 'gifts', e: '🎁', n: 'Gifts' }, { id: 'shopping', e: '🛍️', n: 'Shopping' }, { id: 'cash', e: '💵', n: 'Cash' }, { id: 'other', e: '📦', n: 'Other' }
+];
+var CAT_EMOJIS = ['☕', '🍔', '⛽', '🚕', '💊', '💇', '🎮', '🎬', '⚽', '🐶', '👶', '🧾', '🔧', '✈️', '📚', '💻'];
+var SEED_CAT = { 2: 'food', 4: 'bills', 6: 'gifts', 8: 'health', 12: 'airtime', 13: 'rent', 14: 'bills', 16: 'bills', 18: 'transport', 20: 'groceries', 22: 'airtime', 23: 'food', 24: 'transport', 27: 'school', 28: 'bills', 30: 'family' };
+var SEED_REQ_NOTE = { 11: 'Rent share', 15: 'Lunch on Friday', 25: 'Concert tickets' };
 var GROUP_REQS = [
   { id: 'q1', gid: 'g1', title: 'Weekly contribution', amount: 10000, due: 'Fri, 5 Dec', late: false },
   { id: 'q2', gid: 'g3', title: 'Monthly contribution', amount: 50000, due: 'Sun, 30 Nov', late: true },
@@ -3416,8 +3439,8 @@ class Component extends DCLogic {
   S() { return Object.assign({}, INIT, this.state || {}); }
 
   addTxn(s, kind, title, amount) {
-    var t = { id: s.nextId, kind: kind, title: title, at: Date.now(), amount: amount, note: s.pendingNote || '', items: s.pendingItems || null };
-    return { txns: [t].concat(s.txns), nextId: s.nextId + 1 };
+    var t = { id: s.nextId, kind: kind, title: title, at: Date.now(), amount: amount, note: s.pendingNote || '', items: s.pendingItems || null, cat: kind === 'out' && s.sendCat ? s.sendCat : null };
+    return { txns: [t].concat(s.txns), nextId: s.nextId + 1, sendCat: null };
   }
 
   renderVals() {
@@ -5296,6 +5319,52 @@ class Component extends DCLogic {
           aria: r[0] + ', ' + fmt(g.sum) + ', ' + pc + ' percent of spending', pick: function () { set({ anOpenCat: op ? null : r[0] }); } }; });
       V2.anNoSpend = list.length === 0;
       V2.openAnalytics = (function (o) { return function () { set({ anEdit: false, anOpenCat: null }); o(); }; })(V2.openAnalytics);
+    })();
+    // ---------- expense categories (send screen) + analytics by category
+    (function () {
+      var ALLC = EXP_CATS.concat(s.customCats || []), cById = function (id) { return ALLC.filter(function (c) { return c.id === id; })[0]; };
+      V2.showSendCats = !s.reqMode;
+      V2.sendCats = ALLC.map(function (c) { var on = s.sendCat === c.id; return { e: c.e, n: c.n, sel: on ? 'true' : 'false', border: on ? '2px solid #0B95DC' : '1.5px solid #C9D2DE', bg: on ? '#E1EEFA' : '#FFFFFF', pick: function () { set({ sendCat: on ? null : c.id }); } }; });
+      var cn = !!s.catNewOpen; V2.catNewOpen = cn; V2.catNewAria = cn ? 'true' : 'false';
+      V2.catNewToggle = function () { set({ catNewOpen: !cn, catEmoji: s.catEmoji || CAT_EMOJIS[0], catName: '' }); };
+      var ce = s.catEmoji || CAT_EMOJIS[0];
+      V2.catEmojis = CAT_EMOJIS.map(function (m) { var on = m === ce; return { e: m, sel: on ? 'true' : 'false', border: on ? '2px solid #0B95DC' : '1px solid #E5E7EB', pick: function () { set({ catEmoji: m }); } }; });
+      V2.catName = s.catName || ''; V2.onCatName = function (e) { set({ catName: e.target.value.slice(0, 24) }); };
+      var cnm = (s.catName || '').trim(), dup = ALLC.some(function (c) { return c.n.toLowerCase() === cnm.toLowerCase(); });
+      V2.catSaveOff = cnm.length < 2 || dup; V2.catSaveOp = V2.catSaveOff ? '0.45' : '1';
+      V2.catSave = function () { if (cnm.length < 2 || dup) return; var nc = { id: 'u' + Date.now(), e: ce, n: cnm }; set({ customCats: (s.customCats || []).concat([nc]), sendCat: nc.id, catNewOpen: false, catName: '' }); };
+      V2.openSend = (function (o) { return function () { set({ sendCat: null, catNewOpen: false }); o(); }; })(V2.openSend);
+      // analytics
+      var autoCat = function (t) { var x = t.title || '';
+        if (/Airtime|Internet|bundle|data/i.test(x)) return 'airtime'; if (/Electric|Water|WASAC|REG|EUCL|Canal|DStv|GOtv|Netflix|subscription|Showmax|Spotify/i.test(x)) return 'bills';
+        if (/Mutuelle|Pharma|Hospital|Clinic/i.test(x)) return 'health'; if (/Supermarket|Fresh|Market|Groceries|Simba/i.test(x)) return 'groceries'; if (/Restaurant|Food|Cafe|Lunch/i.test(x)) return 'food';
+        if (/Fuel|Merez|Bus|Transport|Moto|Yego|Move/i.test(x)) return 'transport'; if (/School|fees|Education/i.test(x)) return 'school'; if (/^Withdraw/i.test(x)) return 'cash'; return 'other'; };
+      var isSpend = function (t) { return t.amount < 0 && t.kind !== 'save' && t.kind !== 'loan' && !/Savings account|agent float/i.test(t.title || ''); };
+      var g = {}, tot = 0;
+      fTx.forEach(function (t) { if (!isSpend(t)) return; var id = t.cat || SEED_CAT[t.id] || autoCat(t), r = g[id] || (g[id] = { n: 0, sum: 0, top: null }); r.n++; r.sum -= t.amount; tot -= t.amount; if (!r.top || -t.amount > -r.top.amount) r.top = t; });
+      var list = Object.keys(g).map(function (k) { return [k, g[k]]; }).sort(function (a, b) { return b[1].sum - a[1].sum; }), maxv = list.length ? list[0][1].sum : 1, openC = s.anOpenCat;
+      V2.anSpend = list.map(function (r) { var c = cById(r[0]) || { e: '📦', n: 'Other' }, x = r[1], pc = tot ? Math.round(x.sum / tot * 100) : 0, op = openC === r[0];
+        return { name: c.e + '  ' + c.n, amount: fmt(x.sum), pctText: pc + '%', pct: Math.max(2, Math.round(x.sum / maxv * 100)) + '%', open: op ? 'true' : 'false', rowBg: op ? '#F3F8FD' : 'transparent',
+          detail: op ? x.n + (x.n > 1 ? ' payments' : ' payment') + ' · biggest: ' + (x.top.title || '').replace(/^To /, '') + ' ' + fmt(-x.top.amount) : '',
+          aria: c.n + ', ' + fmt(x.sum) + ', ' + pc + ' percent of spending', pick: function () { set({ anOpenCat: op ? null : r[0] }); } }; });
+      V2.anNoSpend = list.length === 0;
+      V2.anSpendSub = tot ? fmt(tot) + ' spent · ' + (RANGE_LABELS[range] || '').toLowerCase() : '';
+      // where money came from: the note on a paid request, otherwise who sent it
+      var src = {};
+      fTx.forEach(function (t) { if (t.amount <= 0 || t.kind === 'loan' || /^From Savings account|agent float/i.test(t.title || '')) return;
+        var note = t.reqNote || SEED_REQ_NOTE[t.id], who = (t.title || '').replace(/^From /, '');
+        var key = note ? 'n:' + note : 'w:' + who, r = src[key] || (src[key] = { name: note ? '📝 ' + note : who, sub: note ? 'Request paid by ' + who : '', sum: 0, n: 0 }); r.sum += t.amount; r.n++; });
+      var sl = Object.keys(src).map(function (k) { return src[k]; }).sort(function (a, b) { return b.sum - a.sum; }), smax = sl.length ? sl[0].sum : 1;
+      V2.anSrc = sl.map(function (r) { return { name: r.name, sub: r.sub || (r.n > 1 ? r.n + ' payments' : ''), amount: fmt(r.sum), pct: Math.round(r.sum / smax * 100) + '%' }; }); V2.anNoIn = sl.length === 0;
+      // savings gauge
+      var now = new Date(), mStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime(), dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), pace = now.getDate() / dim;
+      var saved = s.txns.filter(function (t) { return t.at >= mStart && t.kind === 'save' && t.amount < 0; }).reduce(function (a, t) { return a - t.amount; }, 0), tg = s.saveTarget || 60000;
+      var p = Math.min(1, saved / tg), L = Math.PI * 96, ang = Math.PI * (1 - pace), cx = 120, cy = 120;
+      var done = saved >= tg, behind = saved < tg * pace * 0.9, mName = MONTH_FULL[now.getMonth()];
+      V2.anGauge = { amount: fmt(saved), target: fmt(tg), pctText: Math.round(saved / tg * 100) + '%', dash: (L * p).toFixed(1) + ' ' + (L + 10).toFixed(1), op: p > 0 ? '1' : '0',
+        px1: (cx + 84 * Math.cos(ang)).toFixed(1), py1: (cy - 84 * Math.sin(ang)).toFixed(1), px2: (cx + 108 * Math.cos(ang)).toFixed(1), py2: (cy - 108 * Math.sin(ang)).toFixed(1),
+        aria: 'Saved ' + fmt(saved) + ' of ' + fmt(tg) + ' target, ' + Math.round(saved / tg * 100) + ' percent',
+        note: done ? 'Target reached for ' + mName : behind ? fmt(tg - saved) + ' to go · a little behind for this point in ' + mName : fmt(tg - saved) + ' to go · on track', noteColor: done ? '#0F4C81' : behind ? '#8A5A00' : '#0F4C81' };
     })();
     // ================= AGENT ACCOUNT =================
     var isAg = s.profileId === 'agent';
