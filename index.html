@@ -734,6 +734,24 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
           <sc-if value="{{hc.sub}}"><span style="font-size: 14px; color: {{hc.subFg}};">{{hc.sub}}</span></sc-if>
         </button>
       </sc-for>
+      <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Your groups</span>
+        <sc-for list="{{hubGroups}}" as="g" hint-placeholder-count="3">
+          <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 16px; border-radius: 18px; border: 1px solid #BFDDF6; background: #F3F8FD;">
+            <button onClick="{{g.open}}" aria-label="Open {{g.name}}" style="width: 100%; text-align: left; border: 0; padding: 0; background: transparent; display: flex; align-items: center; gap: 12px; cursor: pointer; color: #0F1B2D; font-family: inherit;">
+              <span style="position: relative; width: 42px; height: 42px; border-radius: 13px; background: #E1EEFA; color: #0F4C81; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{g.mono}}<sc-if value="{{g.badge}}"><span style="position: absolute; top: -6px; right: -7px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #D92D20; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{g.badge}}</span></sc-if></span>
+              <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><span style="font-weight: 700; font-size: 16px;">{{g.name}}</span><span style="font-size: 14px; color: {{g.subColor}};">{{g.sub}}</span></span>
+              <span style="color: #9AA6B5;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span>
+            </button>
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px;"><span style="font-size: 14px; color: #586474;">{{g.amtLabel}}</span><span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 22px; white-space: nowrap;">{{g.amt}}</span></div>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+              <button onClick="{{g.a1}}" disabled="{{g.a1Off}}" style="height: 42px; border: 0; border-radius: 21px; background: #0B95DC; color: #FFFFFF; font-weight: 700; font-size: 15px; cursor: pointer; opacity: {{g.a1Op}}; font-family: inherit;">{{g.a1Label}}</button>
+              <button onClick="{{g.a2}}" disabled="{{g.a2Off}}" style="height: 42px; border: 1.5px solid #C9D2DE; border-radius: 21px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer; opacity: {{g.a2Op}}; font-family: inherit;">{{g.a2Label}}</button>
+            </div>
+          </div>
+        </sc-for>
+        <sc-if value="{{hubIsSave}}" hint-placeholder-val="{{ false }}"><button onClick="{{openGroupNew}}" style="flex-shrink: 0; height: 52px; border-radius: 16px; border: 1.5px dashed #9AA6B5; background: transparent; color: #0B95DC; font-weight: 700; font-size: 16px; cursor: pointer;">+ Create a group</button></sc-if>
+      </div>
     </sc-if>
     <sc-if value="{{acctIsCurrent}}" hint-placeholder-val="{{ true }}">
       <div style="flex-shrink: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
@@ -5135,6 +5153,28 @@ class Component extends DCLogic {
         var un8 = (parseInt(V2.unreadCount, 10) || 0) + adN.length + (s.gNotifs || []).filter(function (n) { return !rm8[n.id]; }).length; V2.unreadCount = String(un8); V2.hasUnread = un8 > 0;
       }
       V2.markAllRead = (function (orig) { return function () { var m = Object.assign({}, s.notifRead || {}); (s.gNotifs || []).forEach(function (n) { m[n.id] = true; }); set({ notifRead: m }); if (orig) orig(); }; })(V2.markAllRead);
+      // ---------- Loans / Savings page: personal card, then the groups as message cards with actions
+      if (ak6 === 'loan' || ak6 === 'savings') {
+        var hubSave = ak6 === 'savings';
+        V2.hubIsSave = hubSave;
+        V2.hubCards = (V2.hubCards || []).slice(0, 1);
+        V2.hubGroups = GLIST.map(function (gg) {
+          var pr = reqsFor(gg, hubSave ? 'save' : 'loan'), owesG = (gg.debt || 0) > 0, n = pr.length + adminPend(gg.id);
+          var mv = function (kind, amt) { return function () { set({ overlay: 'move', prev: 'acct', groupId: gg.id, moveKind: kind, moveAcct: 'group', moveAmt: amt ? String(amt) : '', pin: '' }); }; };
+          var gru = rules(gg.id), lim = limitOf(gg.id, { name: 'Aline Ingabire', savings: gg.saved || 0, months: G_MY_MONTHS[gg.id] || 1, out: gg.debt || 0 });
+          var next = pr[0], late = next && next.late;
+          return { name: gg.name, mono: gg.mono, badge: n ? String(n) : '',
+            amtLabel: hubSave ? 'Your savings' : 'Loan balance', amt: fmt(hubSave ? gg.saved : (gg.debt || 0)),
+            sub: hubSave ? (next ? next.title + (late ? ' · overdue' : ' · due ' + String(next.due).replace(/^[A-Za-z]{3}, /, '')) : 'Up to date')
+                         : (owesG ? 'Repay by ' + String(gg.debtDue || 'end of month').replace(/^[A-Za-z]{3}, /, '') : 'Borrow up to ' + fmt(lim)),
+            subColor: late ? '#B42318' : '#586474',
+            open: function () { set({ overlay: 'board', prev: 'acct', boardFrom: 'acct', groupId: gg.id, boardCtx: hubSave ? 'save' : 'loan', boardTab: '' }); },
+            a1Label: hubSave ? (next ? 'Pay ' + fmt(next.amount) : 'Top up') : 'Repay', a1: hubSave ? mv('topup', next ? next.amount : '') : (owesG ? mv('grepay', gg.debt) : function () {}),
+            a1Off: !hubSave && !owesG, a1Op: !hubSave && !owesG ? '0.45' : '1',
+            a2Label: hubSave ? 'Withdraw' : 'Borrow', a2: hubSave ? mv('gwithdraw') : function () { gPush('new', { nrGid: gg.id, nrAmt: '', nrMonths: gru.periods[0], nrFreq: gru.freqs[0], nrPurpose: '' }); },
+            a2Off: hubSave && !(gg.saved > 0), a2Op: hubSave && !(gg.saved > 0) ? '0.45' : '1' };
+        });
+      }
       // the txn sheet can sit on top of the group page
       if (ov === 'txn' && s.prev === 'board') V2.isBoard = true;
       var b8 = V2.back;
