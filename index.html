@@ -2445,12 +2445,9 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 
 <!-- ============ ENTRY: SPLASH / SELECT ACCOUNT / PIN ============ -->
 <sc-if value="{{isSplash}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{skipSplash}}" aria-label="Open Mulla" style="position: absolute; inset: 0; z-index: 60; border: 0; padding: 0; cursor: pointer; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; font-family: inherit;">
-  <img class="sp-icon" src="logos/mulla_icon.webp" alt="" style="width: 112px; height: 112px; border-radius: 30px; box-shadow: 0 14px 36px rgba(11, 149, 220, 0.28);">
-  <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px;">
-    <img class="sp-word" src="logos/wordmark_mulla.png" alt="mulla" style="width: 196px; height: auto; display: block;">
-    <img class="sp-by" src="logos/wordmark_kayko.png" alt="by kayko" style="width: 95px; height: auto; display: block; margin-right: 2px;">
-  </span>
+<button onClick="{{skipSplash}}" aria-label="Open Mulla" style="position: absolute; inset: 0; z-index: 60; border: 0; padding: 0; cursor: pointer; background: #FFFFFF; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 18px; font-family: inherit;">
+  <img class="sp-icon" src="logos/kayko_symbol.svg" alt="" style="width: 58px; height: auto; display: block;">
+  <span class="sp-word" role="img" aria-label="kayko" style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 64px; letter-spacing: -1px; color: #36414F; line-height: 1; padding-bottom: 6px;">kayko</span>
 </button>
 </sc-if>
 <sc-if value="{{isSelect}}" hint-placeholder-val="{{ false }}">
@@ -3352,7 +3349,7 @@ class Component extends DCLogic {
   componentDidMount() {
     var self = this;
     this.syncChrome();
-    this._splashTimer = setTimeout(function () { var st = Object.assign({}, INIT, self.state || {}); if (st.stage === 'splash') self.splashToSelect(); }, 2800);
+    this._splashTimer = setTimeout(function () { var st = Object.assign({}, INIT, self.state || {}); if (st.stage === 'splash') self.splashToSelect(); }, 2400);
   }
   componentWillUnmount() { clearTimeout(this._splashTimer); this.stopCam(); }
   componentDidUpdate() { this.syncCam(); this.syncChrome(); this.syncReceipt(); }
@@ -3382,17 +3379,20 @@ class Component extends DCLogic {
     var icon = typeof document !== 'undefined' && document.querySelector('.sp-icon');
     if (!icon || reduce || !icon.animate) { this.setState({ stage: 'select' }); this._toSelect = false; return; }
     var r0 = icon.getBoundingClientRect();
+    var iconGhost = icon.cloneNode(true); iconGhost.className = ''; iconGhost.style.cssText = 'position:fixed;left:' + r0.left + 'px;top:' + r0.top + 'px;width:' + r0.width + 'px;height:' + r0.height + 'px;z-index:200;pointer-events:none;margin:0;'; document.body.appendChild(iconGhost);
     // keep the wordmark on screen for a moment while it fades away
     var ghosts = Array.prototype.slice.call(document.querySelectorAll('.sp-word, .sp-by')).map(function (el) {
       var r = el.getBoundingClientRect(), g = el.cloneNode(true);
-      g.className = ''; g.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;z-index:200;pointer-events:none;margin:0;';
+      g.className = ''; g.style.cssText = el.style.cssText + ';position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;z-index:200;pointer-events:none;margin:0;';
       document.body.appendChild(g); return g; });
     this.setState({ stage: 'select' }, function () {
       self._toSelect = false;
-      var logo = document.querySelector('.wl-logo'); if (!logo) { ghosts.forEach(function (g) { g.remove(); }); return; }
+      var logo = document.querySelector('.wl-logo'); if (!logo) { ghosts.forEach(function (g) { g.remove(); }); iconGhost.remove(); return; }
       var r1 = logo.getBoundingClientRect(), sc = r0.width / r1.width;
       var dx = (r0.left + r0.width / 2) - (r1.left + r1.width / 2), dy = (r0.top + r0.height / 2) - (r1.top + r1.height / 2);
-      logo.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')' }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.3,.75,.2,1)' });
+      logo.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')', opacity: 0 }, { opacity: 0, offset: 0.35 }, { transform: 'none', opacity: 1 }], { duration: 700, easing: 'cubic-bezier(.3,.75,.2,1)' });
+      if (iconGhost) { var gx = (r1.left + r1.width / 2) - (r0.left + r0.width / 2), gy = (r1.top + r1.height / 2) - (r0.top + r0.height / 2), gs = r1.width / r0.width;
+        var ga = iconGhost.animate([{ transform: 'none', opacity: 1 }, { opacity: 1, offset: 0.35 }, { transform: 'translate(' + gx + 'px,' + gy + 'px) scale(' + gs + ')', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.3,.75,.2,1)', fill: 'forwards' }); ga.onfinish = function () { iconGhost.remove(); }; }
       ghosts.forEach(function (g, i) { var an = g.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(18px)' }], { duration: 320, easing: 'ease-in', delay: i * 40, fill: 'forwards' }); an.onfinish = function () { g.remove(); }; });
       Array.prototype.slice.call(document.querySelectorAll('.wl-in')).forEach(function (el, i) {
         el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.3,.7,.2,1)', delay: 260 + i * 90, fill: 'backwards' }); });
