@@ -290,6 +290,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     <button onClick="{{openStmt}}" style="height: 50px; padding: 0 6px; white-space: nowrap; border: 0; border-radius: 16px; background: {{btnBg}}; color: #FFFFFF; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">Download statement</button>
     <button onClick="{{openAnalytics}}" style="height: 50px; padding: 0 6px; white-space: nowrap; border: 1.5px solid #C9D2DE; border-radius: 16px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">View analytics</button>
   </div>
+  <button onClick="{{openCash}}" style="flex-shrink: 0; height: 50px; border: 1.5px dashed #9AA6B5; border-radius: 16px; background: #FFFFFF; color: #0B95DC; font-weight: 700; font-size: 15px; cursor: pointer; font-family: inherit;">+ Record a cash payment</button>
   <sc-if value="{{actEmpty}}" hint-placeholder-val="{{ false }}"><span style="text-align: center; padding: 20px 0; font-size: 16px; color: #6B7280;">No transactions in this period.</span></sc-if>
   <div style="background: #FFFFFF; border: 1px solid #E0E6EE; border-radius: 20px; padding: 4px 16px;">
     <sc-for list="{{allTxns}}" as="t" hint-placeholder-count="6">
@@ -1570,6 +1571,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     
     <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">What you spend on</span>
     <span style="font-size: 14px; color: #6B7280; margin-top: -8px;">{{anSpendSub}}</span>
+    <button onClick="{{openCash}}" style="flex-shrink: 0; height: 50px; border: 1.5px dashed #9AA6B5; border-radius: 16px; background: #FFFFFF; color: #0B95DC; font-weight: 700; font-size: 15px; cursor: pointer; font-family: inherit;">+ Record a cash expense</button>
     <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 4px;">
       <sc-for list="{{anSpend}}" as="c" hint-placeholder-count="5">
         <button onClick="{{c.pick}}" aria-expanded="{{c.open}}" aria-label="{{c.aria}}" style="width: 100%; text-align: left; border: 0; border-radius: 12px; background: {{c.rowBg}}; padding: 8px 8px; margin: 0 -8px; box-sizing: content-box; display: flex; flex-direction: column; gap: 6px; cursor: pointer; color: #0F1B2D; font-family: inherit;">
@@ -1970,6 +1972,16 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 <!-- ============ GROUP + LOAN SCREENS ============ -->
 <sc-if value="{{gLayer}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 30;">
+<sc-if value="{{gsCash}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; background: #FFFFFF;">
+<div style="flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px; border-bottom: 1px solid #EEF1F4; background: #FFFFFF;"><button onClick="{{gBack}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button><span style="flex: 1; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 22px;">{{cashTitle}}</span></div>
+<div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+<div role="tablist" style="flex-shrink: 0; display: grid; grid-template-columns: repeat({{cashKindsN}}, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: #EEF2F7;"><sc-for list="{{cashKinds}}" as="tb" hint-placeholder-count="3"><button role="tab" aria-selected="{{tb.sel}}" onClick="{{tb.pick}}" style="height: 40px; border: 0; border-radius: 11px; background: {{tb.bg}}; box-shadow: {{tb.shadow}}; color: #0F1B2D; font-weight: 600; font-size: 14px; cursor: pointer; font-family: inherit;">{{tb.label}}</button></sc-for></div><label style="font-size: 14px; font-weight: 700; color: #586474;">Amount in cash</label><div style="flex-shrink: 0; display: flex; align-items: center; gap: 10px; height: 72px; border-radius: 18px; border: 2px solid #0B95DC; background: #FFFFFF; padding: 0 18px;"><span style="font-size: 20px; font-weight: 600; color: #586474;">RWF</span><input type="text" inputmode="numeric" pattern="[0-9]*" autofocus="autofocus" enterkeyhint="done" value="{{cashAmt}}" onInput="{{onCashAmt}}" placeholder="0" aria-label="Amount in RWF" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; text-align: right; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 32px; color: #0F1B2D;"></div><sc-if value="{{cashIsOut}}" hint-placeholder-val="{{ true }}"><label style="font-size: 14px; font-weight: 700; color: #586474;">Category</label><div style="flex-shrink: 0; display: flex; flex-wrap: wrap; gap: 8px;"><sc-for list="{{cashCats}}" as="c" hint-placeholder-count="8"><button onClick="{{c.pick}}" aria-pressed="{{c.sel}}" style="height: 40px; padding: 0 12px; border-radius: 20px; border: {{c.border}}; background: {{c.bg}}; color: #0F1B2D; font-weight: 600; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-family: inherit;"><span style="font-size: 17px;">{{c.e}}</span>{{c.n}}</button></sc-for></div><label for="cash-who" style="font-size: 14px; font-weight: 700; color: #586474;">Paid to (optional)</label><input id="cash-who" type="text" value="{{cashWho}}" onInput="{{onCashWho}}" placeholder="e.g. Moto taxi, Kimironko market" style="width: 100%; height: 54px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; flex-shrink: 0;"></sc-if><sc-if value="{{cashIsIn}}" hint-placeholder-val="{{ false }}"><label for="cash-from" style="font-size: 14px; font-weight: 700; color: #586474;">Received from</label><input id="cash-from" type="text" value="{{cashWho}}" onInput="{{onCashWho}}" placeholder="e.g. Diane, or Market sales" style="width: 100%; height: 54px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; flex-shrink: 0;"></sc-if><label for="cash-note" style="font-size: 14px; font-weight: 700; color: #586474;">Note (optional)</label><input id="cash-note" type="text" value="{{cashNote}}" onInput="{{onCashNote}}" placeholder="What it was for" style="width: 100%; height: 54px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; flex-shrink: 0;"><label style="font-size: 14px; font-weight: 700; color: #586474;">When</label><div class="mulla-scroll" style="flex-shrink: 0; display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px;"><sc-for list="{{cashDays}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-pressed="{{c.sel}}" style="flex-shrink: 0; height: 38px; padding: 0 14px; border-radius: 19px; border: {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; font-family: inherit;">{{c.label}}</button></sc-for></div><sc-if value="{{cashPickDate}}" hint-placeholder-val="{{ false }}"><input type="date" value="{{cashDate}}" onInput="{{onCashDate}}" max="{{cashMax}}" aria-label="Date of the cash payment" style="width: 100%; height: 54px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; flex-shrink: 0;"></sc-if><span style="font-size: 13px; line-height: 1.5; color: #6B7280;">Cash records help your analytics and targets. They don't change your Mulla balance.</span>
+</div>
+<div style="flex-shrink: 0; padding: 12px 20px calc(16px + var(--sab)); border-top: 1px solid #EEF1F4; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px;"><button onClick="{{cashSave}}" disabled="{{cashOff}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: #0B95DC; color: #FFFFFF; font-weight: 700; font-size: 17px; cursor: pointer; font-family: inherit; opacity: {{cashOp}};">{{cashCta}}</button></div>
+</div>
+</sc-if>
+
 <sc-if value="{{gsAuto}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; background: #FFFFFF;">
 <div style="flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px; border-bottom: 1px solid #EEF1F4; background: #FFFFFF;"><button onClick="{{gBack}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button><span style="flex: 1; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 22px;">{{apScreenTitle}}</span></div>
@@ -3010,6 +3022,7 @@ function txDetails(t) {
   else rows = [['Type', 'Payment'], ['From', 'Current account'], ['Paid to', name]];
   if (t.from) rows = rows.map(function (r) { return r[0] === 'From' && r[1] === 'Current account' ? ['From', t.from] : r; });
   if (t.toAccount) rows.push(['Account', t.toAccount]);
+  if (t.cash) rows = rows.map(function (r) { return r[0] === 'From' && r[1] === 'Current account' ? ['Paid with', 'Cash'] : r[0] === 'To' && r[1] === 'Current account' ? ['Received as', 'Cash'] : r; }).concat([['Recorded', 'By you · not from your Mulla balance']]);
   if (t.note) rows.push(['Note', t.note]);
   if (t.items && t.items.length) t.items.forEach(function (it) { rows.push([it.desc || 'Item', it.amt ? fmt(parseInt(it.amt, 10)) : '']); });
   rows = rows.concat([['Date', fmtFull(t.at)], ['Fee', 'Free'], ['Reference', txRef(t)]]);
@@ -3210,7 +3223,7 @@ var MULLA_LOGO = (typeof Image !== 'undefined') ? (function () { var i = new Ima
 function b64urlEncode(obj) { var s = btoa(unescape(encodeURIComponent(JSON.stringify(obj)))); return s.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function b64urlDecode(str) { try { var s = str.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; } }
 var RC_LBL = ['Date', 'From', 'To', 'Bank/Wallet', 'Account number', 'Fee', 'Reference', 'Type', 'Paid to', 'Note', 'Service fee', 'Total to repay', 'Payments', 'First payment', 'Destination', 'Name', 'Amount', 'Account'];
-function rcEsc(v) { return String(v).replace(/~/g, '-').replace(/_/g, '\u0001').replace(/ /g, '_').replace(/[^A-Za-z0-9\-._!$&'()*+,;=:@/?\u0001]/g, function (c) { return encodeURIComponent(c); }).replace(/\u0001/g, '%5F'); }
+function rcEsc(v) { return String(v).replace(/~/g, '-').replace(/_/g, '\u0001').replace(/ /g, '_').replace(/[^A-Za-z0-9\-._!$&'()*+,;=:@/?\u0001]/gu, function (c) { return encodeURIComponent(c); }).replace(/\u0001/g, '%5F'); }
 function rcUnesc(v) { return decodeURIComponent(v.replace(/_/g, ' ')); }
 function rcPack(p) {
   var amt = /^RWF ([\d,]+)$/.exec(p.a || ''), out = [p.t || '', amt ? amt[1].replace(/,/g, '') : (p.a || ''), p.s === 'Completed' ? '' : (p.s || ''), p.f || ''];
@@ -5352,7 +5365,7 @@ class Component extends DCLogic {
       // where money came from: the note on a paid request, otherwise who sent it
       var src = {};
       fTx.forEach(function (t) { if (t.amount <= 0 || t.kind === 'loan' || /^From Savings account|agent float/i.test(t.title || '')) return;
-        var note = t.reqNote || SEED_REQ_NOTE[t.id], who = (t.title || '').replace(/^From /, '');
+        var note = t.reqNote || SEED_REQ_NOTE[t.id], who = (t.title || '').replace(/^💵 /, '').replace(/^From /, '');
         var key = note ? 'n:' + note : 'w:' + who, r = src[key] || (src[key] = { name: note ? '📝 ' + note : who, sub: note ? 'Request paid by ' + who : '', sum: 0, n: 0 }); r.sum += t.amount; r.n++; });
       var sl = Object.keys(src).map(function (k) { return src[k]; }).sort(function (a, b) { return b.sum - a.sum; }), smax = sl.length ? sl[0].sum : 1;
       V2.anSrc = sl.map(function (r) { return { name: r.name, sub: r.sub || (r.n > 1 ? r.n + ' payments' : ''), amount: fmt(r.sum), pct: Math.round(r.sum / smax * 100) + '%' }; }); V2.anNoIn = sl.length === 0;
@@ -5365,6 +5378,35 @@ class Component extends DCLogic {
         px1: (cx + 84 * Math.cos(ang)).toFixed(1), py1: (cy - 84 * Math.sin(ang)).toFixed(1), px2: (cx + 108 * Math.cos(ang)).toFixed(1), py2: (cy - 108 * Math.sin(ang)).toFixed(1),
         aria: 'Saved ' + fmt(saved) + ' of ' + fmt(tg) + ' target, ' + Math.round(saved / tg * 100) + ' percent',
         note: done ? 'Target reached for ' + mName : behind ? fmt(tg - saved) + ' to go · a little behind for this point in ' + mName : fmt(tg - saved) + ' to go · on track', noteColor: done ? '#0F4C81' : behind ? '#8A5A00' : '#0F4C81' };
+    })();
+    // ---------- self-recorded cash payments and income
+    (function () {
+      var ALLC = EXP_CATS.concat(s.customCats || []);
+      var kind = s.cashKind === 'in' ? 'in' : 'out', amtD = String(s.cashAmt || '').replace(/\D/g, '').slice(0, 8), amt = parseInt(amtD || '0', 10), cat = s.cashCat || null;
+      var pad = function (n) { return (n < 10 ? '0' : '') + n; }, iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+      var today = new Date(), yest = new Date(); yest.setDate(today.getDate() - 1);
+      var day = s.cashDay || 'today';
+      V2.gsCash = s.gScr === 'cash';
+      V2.openCash = function () { set({ gStack: (s.gStack || []).concat([s.gScr || null]), gScr: 'cash', cashKind: 'out', cashAmt: '', cashCat: null, cashWho: '', cashNote: '', cashDay: 'today', cashDate: iso(today) }); };
+      V2.cashTitle = 'Record cash';
+      V2.cashKinds = [['out', 'Spent'], ['in', 'Received']].map(function (t) { var on = t[0] === kind; return { label: t[1], sel: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 3px rgba(15, 27, 45, 0.12)' : 'none', pick: function () { set({ cashKind: t[0] }); } }; });
+      V2.cashKindsN = '2'; V2.cashIsOut = kind === 'out'; V2.cashIsIn = kind === 'in';
+      V2.cashAmt = amt ? amt.toLocaleString('en-US') : ''; V2.onCashAmt = function (e) { set({ cashAmt: e.target.value.replace(/\D/g, '').slice(0, 8) }); };
+      V2.cashCats = ALLC.map(function (c) { var on = cat === c.id; return { e: c.e, n: c.n, sel: on ? 'true' : 'false', border: on ? '2px solid #0B95DC' : '1.5px solid #C9D2DE', bg: on ? '#E1EEFA' : '#FFFFFF', pick: function () { set({ cashCat: on ? null : c.id }); } }; });
+      V2.cashWho = s.cashWho || ''; V2.onCashWho = function (e) { set({ cashWho: e.target.value.slice(0, 40) }); };
+      V2.cashNote = s.cashNote || ''; V2.onCashNote = function (e) { set({ cashNote: e.target.value.slice(0, 60) }); };
+      V2.cashDays = [['today', 'Today'], ['yesterday', 'Yesterday'], ['earlier', 'Earlier']].map(function (c) { var on = c[0] === day; return { label: c[1], sel: on ? 'true' : 'false', border: on ? '0' : '1.5px solid #C9D2DE', bg: on ? '#0B95DC' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0F1B2D', pick: function () { set({ cashDay: c[0] }); } }; });
+      V2.cashPickDate = day === 'earlier'; V2.cashDate = s.cashDate || iso(yest); V2.cashMax = iso(today); V2.onCashDate = function (e) { set({ cashDate: e.target.value }); };
+      var who = (s.cashWho || '').trim(), ok = amt >= 50 && (kind === 'in' || !!cat);
+      V2.cashOff = !ok; V2.cashOp = ok ? '1' : '0.45';
+      V2.cashCta = amt ? (kind === 'out' ? 'Record ' + fmt(amt) + ' spent' : 'Record ' + fmt(amt) + ' received') : 'Record';
+      V2.cashSave = function () { if (!ok) return;
+        var when = day === 'today' ? new Date() : day === 'yesterday' ? (function () { var d = new Date(); d.setDate(d.getDate() - 1); return d; })() : (function () { var p = String(s.cashDate || iso(yest)).split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]), n = new Date(); d.setHours(n.getHours(), n.getMinutes(), 0, 0); return d; })();
+        var c = ALLC.filter(function (x) { return x.id === cat; })[0];
+        var title = '💵 ' + (kind === 'out' ? (who || (c ? c.n : 'Cash payment')) : 'From ' + (who || 'cash'));
+        var t = { id: s.nextId, kind: kind, title: title, at: when.getTime(), amount: kind === 'out' ? -amt : amt, note: (s.cashNote || '').trim(), items: null, cat: kind === 'out' ? cat : null, cash: true };
+        var st = (s.gStack || []).slice(), p0 = st.length ? st.pop() : null;
+        set({ txns: [t].concat(s.txns).sort(function (a, b) { return b.at - a.at; }), nextId: s.nextId + 1, gStack: st, gScr: p0, cashMsg: 'Recorded ' + fmt(amt) + (kind === 'out' ? ' cash spent' : ' cash received') }); };
     })();
     // ================= AGENT ACCOUNT =================
     var isAg = s.profileId === 'agent';
