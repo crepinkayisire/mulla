@@ -32,6 +32,7 @@ input:focus{outline:2px solid #1670B0;outline-offset:-1px}
 .mulla-scroll::-webkit-scrollbar{display:none}
 .mulla-pulse{animation:mullaPulse 1.6s ease-in-out infinite}@keyframes mullaPulse{0%,100%{box-shadow:0 0 0 0 rgba(11,149,220,.35)}50%{box-shadow:0 0 0 18px rgba(11,149,220,0)}}
 .sp-icon{animation:spIcon .7s cubic-bezier(.2,.8,.25,1.25) both}@keyframes spIcon{0%{opacity:0;transform:scale(.55) rotate(-8deg)}100%{opacity:1;transform:none}}.sp-word{animation:spWipe .85s cubic-bezier(.3,.7,.2,1) .45s both}@keyframes spWipe{0%{clip-path:inset(0 100% 0 0);-webkit-clip-path:inset(0 100% 0 0);transform:translateX(-6px)}100%{clip-path:inset(0 0 0 0);-webkit-clip-path:inset(0 0 0 0);transform:none}}.sp-by{animation:spUp .6s ease-out 1.2s both}@keyframes spUp{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.sp-icon,.sp-word,.sp-by{animation:none}}
+button:focus:not(:focus-visible){outline:none}
 </style>
 
 <style>
@@ -642,6 +643,9 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
     <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 22px;">Send money</span>
   </div>
+  <div style="flex-shrink: 0; padding: 12px 20px 4px;"><div role="tablist" aria-label="Send or request" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: #EEF2F7;">
+      <sc-for list="{{formModes}}" as="tb" hint-placeholder-count="2"><button role="tab" aria-selected="{{tb.sel}}" onClick="{{tb.pick}}" style="height: 42px; border: 0; border-radius: 11px; background: {{tb.bg}}; box-shadow: {{tb.shadow}}; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer; white-space: nowrap;">{{tb.label}}</button></sc-for>
+    </div></div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 20px; display: flex; flex-direction: column; gap: 22px;">
 
     <div style="display: flex; flex-direction: column; gap: 10px;">
@@ -1131,6 +1135,9 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
     <span style="flex: 1; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 22px;">Request money</span>
   </div>
+  <div style="flex-shrink: 0; padding: 12px 20px 4px;"><div role="tablist" aria-label="Send or request" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: #EEF2F7;">
+      <sc-for list="{{formModes}}" as="tb" hint-placeholder-count="2"><button role="tab" aria-selected="{{tb.sel}}" onClick="{{tb.pick}}" style="height: 42px; border: 0; border-radius: 11px; background: {{tb.bg}}; box-shadow: {{tb.shadow}}; color: #0F1B2D; font-weight: 600; font-size: 15px; cursor: pointer; white-space: nowrap;">{{tb.label}}</button></sc-for>
+    </div></div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
     <sc-if value="{{reqHasTo}}" hint-placeholder-val="{{ false }}">
       <div style="flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1.5px solid {{btnBg}}; background: #F3F8FD;">
@@ -5407,6 +5414,17 @@ class Component extends DCLogic {
         var t = { id: s.nextId, kind: kind, title: title, at: when.getTime(), amount: kind === 'out' ? -amt : amt, note: (s.cashNote || '').trim(), items: null, cat: kind === 'out' ? cat : null, cash: true };
         var st = (s.gStack || []).slice(), p0 = st.length ? st.pop() : null;
         set({ txns: [t].concat(s.txns).sort(function (a, b) { return b.at - a.at; }), nextId: s.nextId + 1, gStack: st, gScr: p0, cashMsg: 'Recorded ' + fmt(amt) + (kind === 'out' ? ' cash spent' : ' cash received') }); };
+    })();
+    // send <-> request for the same person, keeping the amount
+    (function () {
+      var all = CONTACTS.concat(DIRECTORY), toSend = ov === 'sendForm';
+      var person = toSend ? all.filter(function (c) { return c.id === s.sendTo; })[0] : all.filter(function (c) { return c.id === s.reqTo; })[0];
+      var amt = String((toSend ? s.amountStr : s.reqAmt) || '').replace(/\D/g, '');
+      V2.formModes = [['send', 'Send'], ['request', 'Request']].map(function (m) { var on = (m[0] === 'send') === toSend;
+        return { label: m[1], sel: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 3px rgba(15, 27, 45, 0.12)' : 'none',
+          pick: function () { if (on) return;
+            if (m[0] === 'request') set(person ? { overlay: 'request', reqMode: true, reqTo: person.id, reqAmt: amt, reqItems: [], reqNext: 1 } : { overlay: 'sendPicker', reqMode: true, ekStr: '' });
+            else set(person ? { overlay: 'sendForm', reqMode: false, sendTo: person.id, recipientPicked: true, toText: person.name, amountStr: amt, sendItems: [], sendItemNext: 1, payMode: false, buyMode: false } : { overlay: 'sendPicker', reqMode: false, ekStr: '' }); } }; });
     })();
     // ================= AGENT ACCOUNT =================
     var isAg = s.profileId === 'agent';
