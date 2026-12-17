@@ -2239,7 +2239,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       <span style="width: 48px; height: 48px; border-radius: 24px; background: linear-gradient(150deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.15) 55%, rgba(255, 255, 255, 0) 100%), #DCEBFB; border: 0; border-radius: 50%; aspect-ratio: 1 / 1; flex-shrink: 0; box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -2px 4px rgba(15, 27, 45, 0.06), 0 3px 10px rgba(15, 27, 45, 0.10); backdrop-filter: blur(10px) saturate(150%); -webkit-backdrop-filter: blur(10px) saturate(150%); box-sizing: border-box; color: #0F3F66; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center;">{{switchPerson.short}}</span>
       <span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 19px;">{{switchPerson.name}}</span><span style="font-size: 14px; color: #6B7280;">{{switchPerson.sub}}</span></span>
     </div>
-    <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Switch profile</span>
+    <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Your accounts</span>
     <div style="display: flex; flex-direction: column; gap: 10px;">
       <sc-for list="{{switchProfiles}}" as="a" hint-placeholder-count="2">
         <button onClick="{{a.pick}}" aria-current="{{a.current}}" style="width: 100%; text-align: left; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; cursor: pointer; color: #0F1B2D; font-family: inherit; padding: 12px 14px; border-radius: 18px; border: {{a.border}}; background: {{a.bg2}};">
@@ -5537,7 +5537,7 @@ class Component extends DCLogic {
       var openApps = agTx.filter(function (t) { return t.type === 'kyc' && (t.status === 'Pending' || t.status === 'Action required'); }).length;
       var MORE = [['wallet', 'Float management', 'Float, cash, reconciliation', '', V2.agOpenFloat], ['coins', 'Commissions & earnings', '', V2.agTodayComm + ' today', V2.agOpenComm],
         ['list', 'KYC applications', 'Track submitted applications', '', V2.agOpenApps], ['user', 'Agent profile', AG_ID + ' · Kimironko Market', '', function () { push('profile'); }],
-        ['switch', 'Switch account', 'Log in to another account', '', V2.openSwitch], ['help', 'Help and support', 'Agent line 4040 · 24/7', '', function () { set({ agMsg: 'Calling the agent line is not available in the prototype.' }); }]];
+        ['switch', 'Switch account', 'Personal, business or agent', '', V2.openSwitch], ['help', 'Help and support', 'Agent line 4040 · 24/7', '', function () { set({ agMsg: 'Calling the agent line is not available in the prototype.' }); }]];
       var menuRows = function (arr, badges) { return arr.map(function (r, i) { var o = { label: r[1], sub: r[2], value: r[3], go: r[4], badge: (badges || {})[r[1]] || '', divider: i === arr.length - 1 ? '0' : '1px solid #F0F1F3' };
         ['dep', 'wd', 'kyc', 'wallet', 'coins', 'list', 'user', 'switch', 'help', 'plus', 'balance', 'alert', 'search', 'idf'].forEach(function (k) { o['i_' + k] = k === r[0]; }); return o; }); };
       V2.agMoreRows = menuRows(MORE, { 'KYC applications': openApps ? String(openApps) : '' });
@@ -6163,6 +6163,22 @@ class Component extends DCLogic {
       V2.accTop = headTop; V2.accBase = brand;
       // automatic savings: always on while editing; the toggle and frequency are gone
       if (s.gScr === 'auto') { V2.apOn = true; }
+    })();
+
+    // ================= v25: Valentine's agent account in the switcher =================
+    (function () {
+      var lid = s.loginId || 'aline'; if (lid !== 'aline' && lid !== 'valentine') return;
+      var byId = function (id) { return LOGIN_ACCOUNTS.filter(function (a) { return a.id === id; })[0]; };
+      var A = byId('aline'), VL = byId('valentine');
+      var go = function (who, pid) { set({ loginId: who, profileId: pid, stage: 'app', overlay: null, tab: 'home', cardIdx: 0, agScr: null, agStack: [], agTab: 'home', agTxId: null, gScr: null, gStack: [], acctKey: null }); };
+      var mk = function (who, pf) { var on = lid === who && (s.profileId || (who === 'valentine' ? 'agent' : 'personal')) === pf.id;
+        return Object.assign({}, pf, { isCurrent: on, current: on ? 'true' : 'false', border: on ? '2px solid ' + BTN_BLUE : '1px solid #E5E7EB', bg2: on ? '#F3F8FD' : '#FFFFFF',
+          pick: function () { if (on) { set({ overlay: null }); return; } go(who, pf.id); } }); };
+      var list = A.profiles.map(function (pf) { return mk('aline', pf); });
+      var customs = (s.customAccts || {}).aline || [];
+      list = list.concat(customs.map(function (c) { return mk('aline', { id: c.id, label: c.name, desc: (c.type === 'business' ? 'Business' : 'Personal') + ' · ' + c.cur + ' · ' + (c.alias ? '@' + c.alias : c.number), short: c.cur, bg: c.type === 'business' ? '#E8E0F5' : '#DCEBFB', fg: '#0F1B2D' }); }));
+      list.push(mk('valentine', Object.assign({}, VL.profiles[0], { label: 'Agent account', desc: 'Valentine Uwineza · AG00124' })));
+      V2.switchProfiles = list;
     })();
     return Object.assign(R, V2);
   }
