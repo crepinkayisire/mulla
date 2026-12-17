@@ -72,7 +72,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       
       <span style="align-self: flex-start; display: flex; align-items: center; gap: 10px;"><span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 15px; box-sizing: border-box; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(8, 40, 80, 0.15); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="logos/mulla_mark.png" alt="" style="width: 26px; height: 26px; display: block;"></span><img src="logos/wordmark_mulla.png" alt="Mulla" style="height: 30px; width: auto; display: block; filter: brightness(0) invert(1);"></span>
       <span style="flex: 1;"></span>
-      <button onClick="{{openNotifs}}" aria-label="{{bellAria}}" style="position: relative; width: 44px; height: 44px; border-radius: 15px; box-sizing: border-box; background: transparent; border: 0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; margin-right: 6px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><sc-if value="{{nbShow}}"><span style="position: absolute; top: 2px; right: 2px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #D92D20; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF;">{{nbCount}}</span></sc-if></button>
+      <button onClick="{{openNotifs}}" aria-label="{{bellAria}}" style="position: relative; width: auto; min-width: 44px; padding: 0 4px; gap: 4px; height: 44px; border-radius: 15px; box-sizing: border-box; background: transparent; border: 0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; margin-right: 6px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><sc-if value="{{nbShow}}"><span style="min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: #D92D20; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{nbCount}}</span></sc-if></button>
       <button onClick="{{openProfile}}" aria-label="{{acctBtnAria}}" style="position: relative; width: 44px; height: 44px; border-radius: 15px; box-sizing: border-box; background: transparent; border: 0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg></button>
     </div>
     <div style="position: relative; margin: 0 -20px; display: flex; flex-direction: column; gap: 12px;">
@@ -945,7 +945,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
         <input id="move-amount" type="text" inputmode="numeric" pattern="[0-9]*" autofocus="autofocus" value="{{moveAmountText}}" onInput="{{onMoveAmount}}" placeholder="0" autocomplete="off" style="flex: 1; min-width: 0; height: 56px; border: 0; outline: none; background: transparent; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 28px; color: #0F1B2D; text-align: right;">
       </div>
       <span style="font-size: 14px; color: {{moveHintColor}};">{{moveHint}}</span>
-    </div></sc-if>
+    </div></sc-if><sc-if value="{{tpRowsOn}}" hint-placeholder-val="{{ false }}"><div style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 2px 18px;"><sc-for list="{{tpRows}}" as="r" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 13px 0; border-bottom: {{r.divider}};"><span style="font-size: 15px; color: #6B7280; white-space: nowrap;">{{r.label}}</span><span style="font-size: 15px; font-weight: 600; text-align: right; word-break: break-word;">{{r.value}}</span></div></sc-for></div></sc-if>
   </div>
   <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 10px;">
     <button onClick="{{moveContinue}}" disabled="{{moveBlocked}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{btnBg}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer; opacity: {{moveOpacity}};">Continue</button>
@@ -2066,7 +2066,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       
       <span style="align-self: flex-start; display: flex; align-items: center; gap: 10px;"><span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 15px; box-sizing: border-box; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(8, 40, 80, 0.15); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="logos/mulla_mark.png" alt="" style="width: 26px; height: 26px; display: block;"></span><img src="logos/wordmark_mulla.png" alt="Mulla" style="height: 30px; width: auto; display: block; filter: brightness(0) invert(1);"></span>
       <span style="flex: 1;"></span>
-      <button onClick="{{agOpenMsgs}}" aria-label="{{agBellAria}}" style="position: relative; width: 44px; height: 44px; border-radius: 15px; box-sizing: border-box; background: transparent; border: 0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; margin-right: 6px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><sc-if value="{{agNbShow}}"><span style="position: absolute; top: 2px; right: 2px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #D92D20; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF;">{{agNbCount}}</span></sc-if></button>
+      <button onClick="{{agOpenMsgs}}" aria-label="{{agBellAria}}" style="position: relative; width: auto; min-width: 44px; padding: 0 4px; gap: 4px; height: 44px; border-radius: 15px; box-sizing: border-box; background: transparent; border: 0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; margin-right: 6px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><sc-if value="{{agNbShow}}"><span style="min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: #D92D20; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{agNbCount}}</span></sc-if></button>
       <button onClick="{{agOpenAcct}}" aria-label="{{agAcctAria}}" style="position: relative; width: 44px; height: 44px; border-radius: 15px; box-sizing: border-box; background: transparent; border: 0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg></button>
     </div>
     <div style="position: relative; margin: 0 -20px; display: flex; flex-direction: column; gap: 12px;">
@@ -2231,7 +2231,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 <div style="position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; background: #FFFFFF;">
 <div style="flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 16px 12px 8px; border-bottom: 1px solid #EEF1F4; background: #FFFFFF;"><button onClick="{{agBack}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button><span style="flex: 1; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 22px;">{{agFmTitle}}</span></div>
 <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
-<sc-if value="{{agFmForm}}" hint-placeholder-val="{{ true }}"><label style="font-size: 14px; font-weight: 700; color: #586474;">Amount</label><div style="flex-shrink: 0; display: flex; align-items: center; gap: 10px; height: 72px; border-radius: 18px; border: 2px solid #0B95DC; background: #FFFFFF; padding: 0 18px;"><span style="font-size: 20px; font-weight: 600; color: #586474;">RWF</span><input type="text" inputmode="numeric" pattern="[0-9]*" autofocus="autofocus" enterkeyhint="done" value="{{agFmAmt}}" onInput="{{onAgFmAmt}}" placeholder="0" aria-label="Amount in RWF" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; text-align: right; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 32px; color: #0F1B2D;"></div><span style="font-size: 14px; color: {{agFmHintColor}};">{{agFmHint}}</span><label style="font-size: 14px; font-weight: 700; color: #586474;">{{agFmAcctLabel}}</label><div style="flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid #E5E7EB;"><img src="logos/mulla.webp" alt="" style="width: 42px; height: 42px; border-radius: 12px;"><span style="display: flex; flex-direction: column; gap: 2px; flex: 1;"><span style="font-weight: 700; font-size: 16px;">Current account</span><span style="font-size: 14px; color: #6B7280;">4410 2286 · {{agPersonalBal}}</span></span></div><label style="font-size: 14px; font-weight: 700; color: #586474;">Your agent PIN</label><div style="flex-shrink: 0; position: relative; display: flex; gap: 10px; justify-content: center;"><sc-for list="{{agPinBoxes}}" as="b" hint-placeholder-count="5"><span style="width: 54px; height: 62px; border-radius: 14px; border: {{b.border}}; background: #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #0F1B2D;">{{b.star}}</span></sc-for><input type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="5" value="{{agPin}}" onInput="{{onAgPin}}" aria-label="Your 5-digit agent PIN" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; font-size: 16px; color: transparent; background: transparent; caret-color: transparent;"></div></sc-if><sc-if value="{{agFmDone}}" hint-placeholder-val="{{ false }}"><div style="flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 12px; text-align: center;"><span style="width: 76px; height: 76px; border-radius: 50%; background: {{agOkBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"></path></svg></span><span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 22px;">{{agFmDoneTitle}}</span><span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 34px; letter-spacing: -1px;">{{agFmAmtText}}</span><span style="font-size: 15px; line-height: 1.5; color: #586474; max-width: 300px;">{{agFmDoneText}}</span></div></sc-if>
+<sc-if value="{{agFmForm}}" hint-placeholder-val="{{ true }}"><label style="font-size: 14px; font-weight: 700; color: #586474;">Amount</label><div style="flex-shrink: 0; display: flex; align-items: center; gap: 10px; height: 72px; border-radius: 18px; border: 2px solid #0B95DC; background: #FFFFFF; padding: 0 18px;"><span style="font-size: 20px; font-weight: 600; color: #586474;">RWF</span><input type="text" inputmode="numeric" pattern="[0-9]*" autofocus="autofocus" enterkeyhint="done" value="{{agFmAmt}}" onInput="{{onAgFmAmt}}" placeholder="0" aria-label="Amount in RWF" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; text-align: right; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 32px; color: #0F1B2D;"></div><span style="font-size: 14px; color: {{agFmHintColor}};">{{agFmHint}}</span><sc-if value="{{afSrcOn}}" hint-placeholder-val="{{ false }}"><label style="font-size: 14px; font-weight: 700; color: #586474;">Buy float from</label><div role="tablist" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: #EEF2F7;"><sc-for list="{{afSrcs}}" as="g" hint-placeholder-count="2"><button role="tab" aria-selected="{{g.sel}}" onClick="{{g.pick}}" style="height: 40px; border: 0; border-radius: 11px; background: {{g.bg}}; box-shadow: {{g.sh}}; color: #0F1B2D; font-weight: {{g.w}}; font-size: 15px; cursor: pointer; font-family: inherit;">{{g.label}}</button></sc-for></div><sc-if value="{{afMobile}}"><div style="flex-shrink: 0; display: flex; align-items: center; gap: 10px; height: 60px; border-radius: 16px; border: 1.5px solid {{afBorder}}; background: #FFFFFF; padding: 0 14px; box-sizing: border-box;"><sc-if value="{{afLogoOn}}"><img src="{{afLogo}}" alt="" style="width: 34px; height: 34px; border-radius: 10px; object-fit: cover; flex-shrink: 0;"></sc-if><input type="tel" inputmode="numeric" autocomplete="off" value="{{afNum}}" onInput="{{onAfNum}}" placeholder="MTN or Airtel number" aria-label="MTN or Airtel number" style="flex: 1; min-width: 0; height: 52px; border: 0; outline: none; background: transparent; font-size: 18px; font-weight: 600; color: #0F1B2D; font-family: inherit;"></div><span style="font-size: 14px; color: {{afHintColor}};">{{afHint}}</span></sc-if></sc-if><sc-if value="{{afMulla}}" hint-placeholder-val="{{ true }}"><label style="font-size: 14px; font-weight: 700; color: #586474;">{{agFmAcctLabel}}</label><div style="flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid #E5E7EB;"><img src="logos/mulla.webp" alt="" style="width: 42px; height: 42px; border-radius: 12px;"><span style="display: flex; flex-direction: column; gap: 2px; flex: 1;"><span style="font-weight: 700; font-size: 16px;">Current account</span><span style="font-size: 14px; color: #6B7280;">4410 2286 · {{agPersonalBal}}</span></span></div><label style="font-size: 14px; font-weight: 700; color: #586474;">Your agent PIN</label><div style="flex-shrink: 0; position: relative; display: flex; gap: 10px; justify-content: center;"><sc-for list="{{agPinBoxes}}" as="b" hint-placeholder-count="5"><span style="width: 54px; height: 62px; border-radius: 14px; border: {{b.border}}; background: #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #0F1B2D;">{{b.star}}</span></sc-for><input type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="5" value="{{agPin}}" onInput="{{onAgPin}}" aria-label="Your 5-digit agent PIN" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; font-size: 16px; color: transparent; background: transparent; caret-color: transparent;"></div></sc-if></sc-if><sc-if value="{{agFmDone}}" hint-placeholder-val="{{ false }}"><div style="flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 12px; text-align: center;"><span style="width: 76px; height: 76px; border-radius: 50%; background: {{agOkBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"></path></svg></span><span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 22px;">{{agFmDoneTitle}}</span><span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 34px; letter-spacing: -1px;">{{agFmAmtText}}</span><span style="font-size: 15px; line-height: 1.5; color: #586474; max-width: 300px;">{{agFmDoneText}}</span></div></sc-if>
 </div>
 <div style="flex-shrink: 0; padding: 12px 20px calc(16px + var(--sab)); border-top: 1px solid #EEF1F4; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px;"><sc-if value="{{agFmForm}}" hint-placeholder-val="{{ true }}"><button onClick="{{agFmGo}}" disabled="{{agFmOff}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: #0B95DC; color: #FFFFFF; font-weight: 700; font-size: 17px; cursor: pointer; font-family: inherit; opacity: {{agFmOp}};">{{agFmCta}}</button></sc-if><sc-if value="{{agFmDone}}" hint-placeholder-val="{{ false }}"><button onClick="{{agBack}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: #0B95DC; color: #FFFFFF; font-weight: 700; font-size: 17px; cursor: pointer; font-family: inherit;">Done</button></sc-if></div>
 </div>
@@ -2287,6 +2287,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 </div>
 </sc-if>
 
+<sc-if value="{{ppOn}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 95; background: rgba(0, 0, 0, 0.55); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px;"><div role="alertdialog" aria-label="{{ppTitle}} approval" style="width: 100%; max-width: 320px; background: #FFFFFF; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);"><div style="display: flex; align-items: center; gap: 10px; padding: 14px 18px; background: {{ppBand}}; color: {{ppBandFg}};"><img src="{{ppLogo}}" alt="" style="width: 30px; height: 30px; border-radius: 8px; object-fit: cover;"><span style="font-weight: 700; font-size: 16px;">{{ppTitle}}</span></div><div style="padding: 16px 18px 10px; font-size: 15px; line-height: 1.5; color: #1F2937;">{{ppText}}</div><div style="padding: 0 18px 16px;"><input type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="5" value="{{ppPin}}" onInput="{{onPpPin}}" placeholder="Enter PIN" aria-label="{{ppTitle}} PIN" style="width: 100%; box-sizing: border-box; height: 48px; border: 0; border-bottom: 2px solid #0F1B2D; font-size: 22px; letter-spacing: 6px; outline: none; font-family: inherit; background: transparent;"></div><div style="display: flex; border-top: 1px solid #E5E7EB;"><button onClick="{{ppCancel}}" style="flex: 1; height: 52px; border: 0; border-right: 1px solid #E5E7EB; background: #FFFFFF; color: #586474; font-weight: 700; font-size: 16px; cursor: pointer; font-family: inherit;">Cancel</button><button onClick="{{ppSend}}" disabled="{{ppOff}}" style="flex: 1; height: 52px; border: 0; background: #FFFFFF; color: #0F1B2D; font-weight: 800; font-size: 16px; cursor: pointer; font-family: inherit; opacity: {{ppOp}};">Send</button></div></div><span style="font-size: 13px; color: rgba(255, 255, 255, 0.85); text-align: center; max-width: 300px;">Prototype: this is the approval prompt {{ppTitle}} shows on your phone. Any PIN works here.</span></div></sc-if>
 <sc-if value="{{isSwitch}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column; justify-content: flex-end;">
   <button onClick="{{closeSwitch}}" aria-label="Close" class="mulla-scrim" style="position: absolute; inset: 0; border: 0; background: rgba(10, 30, 50, 0.45); cursor: pointer;"></button>
@@ -3546,14 +3547,14 @@ class Component extends DCLogic {
       return list.map(function (t, i) {
         var isIn = t.kind === 'in' || (t.kind === 'loan' && t.amount > 0);
         return {
-          title: t.title, sub: fmtWhen(t.at),
+          title: t.title, sub: t.status === 'Pending' ? 'Waiting for approval' : t.status === 'Failed' ? 'Failed · ' + fmtWhen(t.at) : fmtWhen(t.at),
           aria: t.title + ', ' + (t.amount > 0 ? 'plus ' : 'minus ') + fmt(t.amount) + ', ' + fmtWhen(t.at) + '. View details',
           open: function () { set({ overlay: 'txn', txnId: t.id, prev: ov, receiptCopied: false, reported: false }); },
           amountText: (t.amount > 0 ? '+ ' : '− ') + fmt(t.amount),
-          amountColor: t.amount > 0 ? '#1460A8' : '#B42318',
+          amountColor: t.status === 'Pending' || t.status === 'Failed' ? '#8A94A3' : t.amount > 0 ? '#1460A8' : '#B42318',
           isIn: t.kind === 'in', isOut: t.kind === 'out', isSave: t.kind === 'save', isLoan: t.kind === 'loan',
-          iconBg: t.kind === 'in' ? '#E1EEFA' : t.kind === 'save' ? '#E6EEFB' : t.kind === 'loan' ? '#FCEFD9' : '#FDE7E5',
-          iconColor: t.kind === 'in' ? '#0F4C81' : t.kind === 'save' ? '#23508A' : t.kind === 'loan' ? '#7A4A06' : '#B42318',
+          iconBg: t.status === 'Pending' ? '#FFF6E0' : t.kind === 'in' ? '#E1EEFA' : t.kind === 'save' ? '#E6EEFB' : t.kind === 'loan' ? '#FCEFD9' : '#FDE7E5',
+          iconColor: t.status === 'Pending' ? '#8A5A00' : t.kind === 'in' ? '#0F4C81' : t.kind === 'save' ? '#23508A' : t.kind === 'loan' ? '#7A4A06' : '#B42318',
           divider: i === list.length - 1 ? '0' : '1px solid #EBF0F5'
         };
       });
@@ -4810,7 +4811,7 @@ class Component extends DCLogic {
     });
     // transaction sheet status + approval trail
     var ctx6 = s.txns.filter(function (t) { return t.id === s.txnId; })[0];
-    var STC = { 'Pending Approval': ['#FDF0C2', '#5C4300'], 'Approved': ['#E1EEFA', '#0F4C81'], 'Completed': ['#DCEBFB', '#0F3F66'], 'Rejected': ['#FDE7E5', '#8A1C12'], 'Failed': ['#FDE7E5', '#8A1C12'], 'Cancelled': ['#F3F4F6', '#4B5563'] };
+    var STC = { 'Pending': ['#FFF6E0', '#8A5A00'], 'Pending Approval': ['#FDF0C2', '#5C4300'], 'Approved': ['#E1EEFA', '#0F4C81'], 'Completed': ['#DCEBFB', '#0F3F66'], 'Rejected': ['#FDE7E5', '#8A1C12'], 'Failed': ['#FDE7E5', '#8A1C12'], 'Cancelled': ['#F3F4F6', '#4B5563'] };
     var stOf = function (st) { var c = STC[st] || STC.Completed; return { status: st, stBg: c[0], stFg: c[1] }; };
     if (ctx6 && R.tx) {
       var trs6 = (R.tx.rows || []).map(function (r) { return [r.label, r.value]; });
@@ -6388,9 +6389,82 @@ class Component extends DCLogic {
 
     // ================= v35: Recent shows the top 5 =================
     (function () {
-      var r = (V2.recentTxns || []).slice(0, 5);
+      var r = (V2.recentTxns || []).slice(0, 20);
       V2.recentTxns = r.map(function (t, i) { return Object.assign({}, t, { divider: i === r.length - 1 ? '0' : (t.divider && t.divider !== '0' ? t.divider : '1px solid #EBF0F5') }); });
-      V2.agRecent = (V2.agRecent || []).slice(0, 5);
+    })();
+
+    // ================= v37: top-up fee, pending + phone approval, agent float from mobile money, recent contacts =================
+    (function () {
+      var NETS = { momo: { title: 'MTN MoMo', band: '#FFCB05', fg: '#0F1B2D' }, airtel: { title: 'Airtel Money', band: '#E40000', fg: '#FFFFFF' } };
+      var netOf = function (raw) { var d = String(raw || '').replace(/\D/g, ''); if (/^2507/.test(d)) d = '0' + d.slice(3);
+        if (!/^07\d{8}$/.test(d)) return { ok: false, d: d, bad: d.length >= 10 ? 'Enter a 10-digit MTN or Airtel number' : '' };
+        var n = /^07[89]/.test(d) ? 'momo' : /^07[23]/.test(d) ? 'airtel' : null;
+        return n ? { ok: true, d: d, net: n, num: agPhone(d), logo: INST[n].logo, name: INST[n].name } : { ok: false, d: d, bad: 'This isn\'t an MTN or Airtel number' }; };
+      // ---- top up current account: details under the amount, then pending + approval on the phone
+      if (V2.mvSrcOn) {
+        var src = topSrcOf(), amt = parseInt(String(s.moveAmt || '').replace(/\D/g, ''), 10) || 0, fee = Math.round(amt * 0.03);
+        V2.tpRowsOn = !!src.ok && amt > 0;
+        V2.tpRows = rowsOf([['Fee (3%)', fmt(fee)], ['You pay', fmt(amt + fee)], ['You receive', fmt(amt)], ['From', src.ok ? src.name + ' · ' + src.number : '—']]);
+        if (src.ok && amt > 0 && !V2.moveBlocked) {
+          V2.moveCta = 'Continue';
+          V2.moveContinue = function () {
+            var id = s.nextId, t = { id: id, kind: 'in', title: 'Top up from ' + src.name, at: Date.now(), amount: amt, status: 'Pending', fee: fee, srcLine: src.number + ' · ' + src.name };
+            set({ txns: [t].concat(s.txns), nextId: id + 1, overlay: null, prev: null, tab: 'home', gScr: null, gStack: [], phonePop: null, ppPin: '' });
+            if (src.phone) {
+              setTimeout(function () { self.setState({ phonePop: { kind: 'topup', net: src.key, amt: amt, fee: fee, num: src.number, txnId: id }, ppPin: '' }); }, 1100);
+            } else {
+              setTimeout(function () { var c = self.S(); self.setState({ txns: c.txns.map(function (x) { return x.id === id ? Object.assign({}, x, { status: 'Completed' }) : x; }), balance: c.balance + amt }); }, 4000);
+            }
+          };
+        }
+      }
+      // ---- agent: buy float from Mulla or mobile money
+      var fmTop = (s.agFmK || 'top') === 'top' && !!V2.agScrFm;
+      var via = s.afVia || 'mulla', mob = fmTop && via === 'mobile';
+      V2.afSrcOn = fmTop; V2.afMobile = mob; V2.afMulla = !mob;
+      V2.afSrcs = [['mulla', 'Mulla account'], ['mobile', 'MoMo or Airtel']].map(function (g) { var on = g[0] === via;
+        return { label: g[1], sel: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', sh: on ? '0 1px 3px rgba(15, 27, 45, 0.12)' : 'none', w: on ? '700' : '600', pick: function () { set({ afVia: g[0], agPin: '' }); } }; });
+      var oTop = V2.agFloatTop; V2.agFloatTop = function () { set({ afVia: 'mulla', afNum: '' }); if (oTop) oTop(); };
+      V2.agCards = (V2.agCards || []).map(function (c) { return Object.assign({}, c, { topUp: V2.agFloatTop }); });
+      if (mob) {
+        var fl = s.agFloat != null ? s.agFloat : 1250000, fa = parseInt((s.agFmAmt || '').replace(/\D/g, '') || '0', 10), nn = netOf(s.afNum);
+        V2.afNum = s.afNum || ''; V2.onAfNum = function (e) { set({ afNum: e.target.value.replace(/[^\d +]/g, '').slice(0, 16) }); };
+        V2.afLogoOn = nn.ok; V2.afLogo = nn.ok ? nn.logo : '';
+        V2.afBorder = nn.bad ? '#B42318' : nn.ok ? '#0B95DC' : '#C9D2DE';
+        V2.afHint = nn.bad || (nn.ok ? nn.name + ' number · you\'ll approve on your phone' : 'We\'ll send an approval prompt to this phone'); V2.afHintColor = nn.bad ? '#B42318' : nn.ok ? '#0F4C81' : '#586474';
+        var low = fa > 0 && fa < 1000;
+        V2.agFmHint = low ? 'The minimum is RWF 1,000.' : 'Float after purchase: ' + fmt(fl + fa); V2.agFmHintColor = low ? '#B42318' : '#586474';
+        var ok = fa >= 1000 && nn.ok;
+        V2.agFmOff = !ok; V2.agFmOp = ok ? '1' : '0.45'; V2.agFmCta = fa ? 'Buy ' + fmt(fa) : 'Buy float';
+        V2.agFmGo = function () { if (!ok) return; set({ phonePop: { kind: 'float', net: nn.net, amt: fa, fee: 0, num: nn.num }, ppPin: '' }); };
+      }
+      // ---- the phone approval popup
+      var pp = s.phonePop, N = pp ? NETS[pp.net] || NETS.momo : null;
+      V2.ppOn = !!pp;
+      if (pp) {
+        var pinv = String(s.ppPin || '').replace(/\D/g, '').slice(0, 5);
+        V2.ppTitle = N.title; V2.ppBand = N.band; V2.ppBandFg = N.fg; V2.ppLogo = INST[pp.net].logo;
+        V2.ppText = pp.kind === 'float'
+          ? 'Pay ' + fmt(pp.amt) + ' to MULLA AGENT FLOAT (' + (V2.agId || 'AG00124') + ') from ' + pp.num + '? Enter your PIN to confirm.'
+          : 'Pay ' + fmt(pp.amt + pp.fee) + ' to MULLA RWANDA from ' + pp.num + '? Top up ' + fmt(pp.amt) + ' + fee ' + fmt(pp.fee) + '. Enter your PIN to confirm.';
+        V2.ppPin = pinv; V2.onPpPin = function (e) { set({ ppPin: e.target.value.replace(/\D/g, '').slice(0, 5) }); };
+        V2.ppOff = pinv.length < 4; V2.ppOp = pinv.length < 4 ? '0.4' : '1';
+        V2.ppSend = function () { if (pinv.length < 4) return;
+          if (pp.kind === 'topup') set({ txns: s.txns.map(function (x) { return x.id === pp.txnId ? Object.assign({}, x, { status: 'Completed' }) : x; }), balance: s.balance + pp.amt, phonePop: null, ppPin: '' });
+          else { var fl2 = s.agFloat != null ? s.agFloat : 1250000; set({ agFloat: fl2 + pp.amt, agMoves: [{ id: 'mv' + Date.now(), k: 'top', amount: pp.amt, at: Date.now() }].concat(s.agMoves || AG_MOVES_SEED), agFmDone: true, agPin: '', phonePop: null, ppPin: '' }); } };
+        V2.ppCancel = function () {
+          if (pp.kind === 'topup') set({ txns: s.txns.map(function (x) { return x.id === pp.txnId ? Object.assign({}, x, { status: 'Failed' }) : x; }), phonePop: null, ppPin: '' });
+          else set({ phonePop: null, ppPin: '' }); };
+      }
+      // ---- Send: 5 most recent people you sent money to
+      var seen = {}, rc = [];
+      s.txns.slice().sort(function (a, b) { return b.at - a.at; }).forEach(function (t) {
+        if (rc.length >= 5 || t.kind !== 'out' || !/^To /.test(t.title)) return;
+        var nm = t.title.slice(3), c = CONTACTS.filter(function (x) { return x.name === nm; })[0];
+        if (c && !seen[c.id]) { seen[c.id] = 1; rc.push(c); } });
+      FAVOURITES.forEach(function (id) { if (rc.length < 5 && !seen[id]) { var c = CONTACTS.filter(function (x) { return x.id === id; })[0]; if (c) { seen[id] = 1; rc.push(c); } } });
+      CONTACTS.forEach(function (c) { if (rc.length < 5 && !seen[c.id]) { seen[c.id] = 1; rc.push(c); } });
+      V2.favs = rc.map(function (c, i) { return Object.assign(withInst(c), { divider: i === rc.length - 1 ? '0' : '1px solid #F0F1F3', pick: function () { set(toForm(c)); } }); });
     })();
     return Object.assign(R, V2);
   }
