@@ -272,26 +272,15 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
 <div style="padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 16px;">
   <div style="position: relative; display: flex; align-items: center; gap: 4px; margin-left: -12px;">
     <button onClick="{{goHome}}" aria-label="Back to home" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F1B2D; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
-    <h1 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.5px;">Activity</h1><button onClick="{{openStmt}}" aria-label="Download statement" style="width: 40px; height: 40px; margin-left: 6px; border: 1px solid #C9D2DE; border-radius: 20px; background: #FFFFFF; color: #0B95DC; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="m7 10 5 5 5-5"></path><path d="M5 20h14"></path></svg></button><span style="flex: 1;"></span>
+    <h1 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.5px;">Activity</h1><span style="flex: 1;"></span><button onClick="{{openStmt}}" aria-label="Download statement" style="width: 40px; height: 40px; margin-right: 0; border: 1px solid #C9D2DE; border-radius: 20px; background: #FFFFFF; color: #0B95DC; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="m7 10 5 5 5-5"></path><path d="M5 20h14"></path></svg></button>
     
-    <button onClick="{{toggleRange}}" aria-haspopup="listbox" aria-expanded="{{rangeOpenAria}}" style="height: 40px; padding: 0 12px; border: 1px solid #C9D2DE; border-radius: 20px; background: #FFFFFF; color: #0F1B2D; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; cursor: pointer;">{{rangeLabel}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
-    <sc-if value="{{rangeOpen}}" hint-placeholder-val="{{ false }}">
-      <div role="listbox" aria-label="Time range" style="position: absolute; right: 0; top: 48px; z-index: 5; width: 180px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; box-shadow: 0 12px 30px rgba(15, 27, 45, 0.16); padding: 6px;">
-        <sc-for list="{{rangeOptions}}" as="o" hint-placeholder-count="5">
-          <button role="option" aria-selected="{{o.selected}}" onClick="{{o.pick}}" style="width: 100%; text-align: left; height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: {{o.bg}}; color: {{o.color}}; font-weight: 600; font-size: 15px; cursor: pointer;">{{o.label}}</button>
-        </sc-for>
-      </div>
-    </sc-if>
+    
+    
   </div>
-  <div role="tablist" aria-label="Activity view" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: #EEF2F7;"><sc-for list="{{actSegs}}" as="g" hint-placeholder-count="2"><button role="tab" aria-selected="{{g.sel}}" onClick="{{g.pick}}" style="height: 40px; border: 0; border-radius: 11px; background: {{g.bg}}; box-shadow: {{g.sh}}; color: #0F1B2D; font-weight: {{g.w}}; font-size: 15px; cursor: pointer; font-family: inherit;">{{g.label}}</button></sc-for></div>
-  <sc-if value="{{rangeCustom}}" hint-placeholder-val="{{ false }}">
-      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
-        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #6B7280;">From<input type="date" value="{{customFrom}}" onInput="{{onCustomFrom}}" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%; font-size: 16px; padding: 0 10px;"></label>
-        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #6B7280;">To<input type="date" value="{{customTo}}" onInput="{{onCustomTo}}" style="height: 52px; border-radius: 14px; border: 1px solid #C9D2DE; background: #FFFFFF; padding: 0 16px; font-size: 17px; color: #0F1B2D; font-family: inherit; box-sizing: border-box; width: 100%; font-size: 16px; padding: 0 10px;"></label>
-      </div>
-  </sc-if>
-  <sc-if value="{{actSegAx}}" hint-placeholder-val="{{ false }}"><button onClick="{{openAnalytics}}" aria-label="Spending summary. See full report" style="flex-shrink: 0; width: 100%; text-align: left; border-radius: 22px; border: 1px solid #E0E6EE; background: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 12px; cursor: pointer; color: #0F1B2D; font-family: inherit;"><span style="display: flex; align-items: baseline; justify-content: space-between; width: 100%;"><span style="font-weight: 700; font-size: 16px;">{{axSumTitle}}</span><span style="font-size: 14px; color: #6B7280;">{{axSumRange}}</span></span><span style="display: flex; align-items: flex-end; gap: 14px; width: 100%;"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 14px; color: #6B7280;">Spent</span><span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.6px;">{{axSumOut}}</span><span style="font-size: 14px; color: #586474;">Money in {{axSumIn}}</span></span></span><span style="display: flex; align-items: center; gap: 4px; color: #0B95DC; font-weight: 700; font-size: 15px;">See full report<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span></button></sc-if>
-  <sc-if value="{{actSegList}}" hint-placeholder-val="{{ true }}">
+  
+  
+  <sc-if value="{{actSumOn}}" hint-placeholder-val="{{ true }}"><button onClick="{{openAnalytics}}" aria-label="Spending summary. See full report" style="flex-shrink: 0; width: 100%; text-align: left; border-radius: 22px; border: 1px solid #E0E6EE; background: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 12px; cursor: pointer; color: #0F1B2D; font-family: inherit;"><span style="display: flex; align-items: baseline; justify-content: space-between; width: 100%;"><span style="font-weight: 700; font-size: 16px;">{{axSumTitle}}</span><span style="font-size: 14px; color: #6B7280;">{{axSumRange}}</span></span><span style="display: flex; align-items: center; gap: 14px; width: 100%;"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 14px; color: #6B7280;">Spent</span><span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.6px;">{{axSumOut}}</span><span style="font-size: 14px; color: #586474;">Money in {{axSumIn}}</span></span><span role="img" aria-label="{{axSumPieAria}}" style="position: relative; width: 92px; height: 92px; border-radius: 50%; flex-shrink: 0; background: conic-gradient({{axSumPie}});"><span style="position: absolute; inset: 22px; border-radius: 50%; background: #FFFFFF;"></span></span></span><span style="display: flex; flex-wrap: wrap; gap: 6px 14px; width: 100%;"><sc-for list="{{axSumLeg}}" as="l" hint-placeholder-count="3"><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #586474;"><span style="width: 9px; height: 9px; border-radius: 3px; background: {{l.c}};"></span>{{l.n}} <b style="color: #0F1B2D; font-weight: 600;">{{l.amt}}</b></span></sc-for></span><span style="display: flex; align-items: center; gap: 4px; color: #0B95DC; font-weight: 700; font-size: 15px;">See full report<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span></button></sc-if>
+  <sc-if value="{{actListOn}}" hint-placeholder-val="{{ true }}">
   <sc-if value="{{actEmpty}}" hint-placeholder-val="{{ false }}"><span style="text-align: center; padding: 20px 0; font-size: 16px; color: #6B7280;">No transactions in this period.</span></sc-if>
   <div style="background: #FFFFFF; border: 1px solid #E0E6EE; border-radius: 20px; padding: 4px 16px;">
     <sc-for list="{{allTxns}}" as="t" hint-placeholder-count="6">
@@ -6111,6 +6100,8 @@ class Component extends DCLogic {
       V2.axSumTitle = 'Spending summary'; V2.axSumRange = MON_FULL[M] + ' so far'; V2.axSumOut = fmt(S.tOut); V2.axSumIn = fmt(S.tIn);
       var sMax = Math.max.apply(null, S.buckets.map(function (b) { return b.out; }).concat([1]));
       V2.axSumBars = S.buckets.map(function (b, i) { return { h: Math.max(4, Math.round(b.out / sMax * 56)) + 'px', c: b.out === sMax ? '#0B95DC' : '#BFDDF6' }; });
+      V2.axSumPie = pieOf(top7(S.cats), S.tOut || 1); V2.axSumPieAria = 'Spending by category: ' + top7(S.cats).map(function (c) { return catMeta(c.k).n + ' ' + Math.round(c.sum / (S.tOut || 1) * 100) + '%'; }).join(', ');
+      V2.axSumLeg = top7(S.cats).slice(0, 3).map(function (c, i) { return { c: PAL[i], n: catMeta(c.k).n, sum: c.sum }; });
       var tc = S.cats[0]; V2.axSumTop = tc ? 'Most on ' + catMeta(tc.k).e + ' ' + catMeta(tc.k).n + ' · ' + fmt(tc.sum) : '';
       // ---------- sign-up step 1 + about you
       var st = s.suStep || 1, via = s.suVia === 'email' ? 'email' : 'phone';
@@ -6257,6 +6248,29 @@ class Component extends DCLogic {
       V2.actSegs = [['list', 'Activity'], ['ax', 'Analytics']].map(function (g) { var on = g[0] === seg;
         return { label: g[1], sel: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', sh: on ? '0 1px 3px rgba(15, 27, 45, 0.12)' : 'none', w: on ? '700' : '600', pick: function () { set({ actSeg: g[0], rangeOpen: false }); } }; });
       if (seg === 'ax') V2.actEmpty = false;
+    })();
+
+    // ================= v29: activity = all transactions + summary; balance after on payment details =================
+    (function () {
+      V2.actSumOn = true; V2.actListOn = true;
+      var all = s.txns.slice().sort(function (a, b) { return b.at - a.at; });
+      V2.allTxns = mapTxn(all); V2.actEmpty = all.length === 0;
+      var K = function (n) { n = Math.round(n || 0); if (n >= 1e6) return 'RWF ' + (Math.round(n / 1e5) / 10) + 'M'; if (n >= 1000) return 'RWF ' + (Math.round(n / 100) / 10) + 'k'; return 'RWF ' + n; };
+      V2.axSumLeg = (V2.axSumLeg || []).map(function (l) { return Object.assign(l, { amt: K(l.sum) }); });
+      // balance after on the payment details sheet
+      var cur = s.txns.filter(function (t) { return t.id === s.txnId; })[0];
+      if (cur && V2.tx && V2.tx.rows) {
+        var bad = /Pending|Rejected|Failed|Cancelled/;
+        var counts = function (t) { return !bad.test(t.status || ''); };
+        if (counts(cur)) {
+          var later = s.txns.filter(function (t) { return t !== cur && counts(t) && (t.at > cur.at || (t.at === cur.at && s.txns.indexOf(t) < s.txns.indexOf(cur))); });
+          var bal = s.balance - later.reduce(function (a, t) { return a + t.amount; }, 0);
+          var rows = V2.tx.rows.map(function (r) { return [r.label, r.value]; });
+          var ri = rows.map(function (r) { return r[0]; }).indexOf('Reference'); if (ri < 0) ri = rows.length;
+          rows.splice(ri, 0, ['Balance after', fmt(bal)]);
+          V2.tx = Object.assign({}, V2.tx, { rows: rowsOf(rows) });
+        }
+      }
     })();
     return Object.assign(R, V2);
   }
