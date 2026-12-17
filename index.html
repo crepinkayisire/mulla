@@ -913,6 +913,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     <span style="flex: 1; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 22px;">{{moveTitle}}</span>
   </div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <sc-if value="{{mvSrcOn}}" hint-placeholder-val="{{ false }}"><div role="radiogroup" aria-label="Top up from" style="display: flex; flex-direction: column; gap: 8px;"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Top up from</span><sc-for list="{{mvSrcs}}" as="m" hint-placeholder-count="3"><button role="radio" aria-checked="{{m.sel}}" onClick="{{m.pick}}" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: {{m.border}}; background: {{m.bg}}; cursor: pointer; color: #0F1B2D; font-family: inherit;"><img src="{{m.logo}}" alt="" style="width: 42px; height: 42px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid #E5E7EB; box-sizing: border-box;"><span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><span style="font-weight: 600; font-size: 16px;">{{m.name}}</span><span style="font-size: 14px; color: #586474;">{{m.line}}</span></span><span style="width: 24px; height: 24px; border-radius: 12px; box-sizing: border-box; border: {{m.dot}}; background: {{m.dotBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><sc-if value="{{m.isSel}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"></path></svg></sc-if></span></button></sc-for></div></sc-if>
     <sc-if value="{{moveFromTo}}" hint-placeholder-val="{{ true }}">
     <div style="display: flex; flex-direction: column; gap: 8px;">
       <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">From</span>
@@ -937,14 +938,14 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
       </div>
     </div>
     </sc-if>
-    <div style="display: flex; flex-direction: column; gap: 8px;">
+    <sc-if value="{{mvAmtOn}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 8px;">
       <label for="move-amount" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474;">Amount</label>
       <div style="display: flex; align-items: center; gap: 10px; height: 64px; border-radius: 16px; border: 1.5px solid {{moveBorder}}; background: #FFFFFF; padding: 0 16px;">
         <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 22px; color: #586474;">RWF</span>
         <input id="move-amount" type="text" inputmode="numeric" pattern="[0-9]*" autofocus="autofocus" value="{{moveAmountText}}" onInput="{{onMoveAmount}}" placeholder="0" autocomplete="off" style="flex: 1; min-width: 0; height: 56px; border: 0; outline: none; background: transparent; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 28px; color: #0F1B2D; text-align: right;">
       </div>
       <span style="font-size: 14px; color: {{moveHintColor}};">{{moveHint}}</span>
-    </div>
+    </div></sc-if>
   </div>
   <div style="padding: 12px 20px 28px; border-top: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 10px;">
     <button onClick="{{moveContinue}}" disabled="{{moveBlocked}}" style="width: 100%; height: 54px; border: 0; border-radius: 16px; background: {{btnBg}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: pointer; opacity: {{moveOpacity}};">Continue</button>
@@ -3949,6 +3950,8 @@ class Component extends DCLogic {
       copyText(t, copiedMsg, key);
     };
     var MOMO = { name: 'MTN MoMo wallet', line: MY_EKASH + ' · MTN MoMo', mono: 'MoMo', bg: '#FDF0C2', fg: '#5C4300', inst: 'MTN MoMo', number: MY_EKASH, logo: 'logos/momo_icon.webp', noLogo: false };
+    var TOP_SRC = { momo: MOMO, airtel: { name: 'Airtel Money wallet', line: '073 991 2480 · Airtel Money', mono: 'AM', bg: '#FBE3E3', fg: '#7A1616', inst: 'Airtel Money', number: '073 991 2480', logo: 'logos/airtel_icon.webp', noLogo: false },
+      bk: { name: 'Bank of Kigali', line: 'Account •••• 4821 · Bank transfer', mono: 'BK', bg: '#DCEBFB', fg: '#0F3F66', inst: 'Bank of Kigali', number: '•••• 4821', logo: 'logos/bk.webp', noLogo: false } };
     var acctParty = function (k) { var a = ACCTS[k]; return { name: a.name, line: fmtAcct(a.number) + ' · Mulla', mono: a.mono, bg: '#DCEBFB', fg: '#0F3F66', inst: 'Mulla', number: fmtAcct(a.number), logo: 'logos/mulla.webp', noLogo: false }; };
     var owed = loan ? loan.total - loan.paid : 0;
     var gState = s.groupsState || {};
@@ -3962,7 +3965,7 @@ class Component extends DCLogic {
     var groupTotal = GLIST.reduce(function (a, g) { return a + g.saved; }, 0);
 
     // ---- navigation helpers
-    var openMove = function (kind, acct, amt) { return function () { set({ overlay: 'move', prev: ov, moveKind: kind, moveAcct: acct, moveAmt: amt ? String(amt) : '', pin: '' }); }; };
+    var openMove = function (kind, acct, amt) { return function () { set({ overlay: 'move', prev: ov, moveKind: kind, moveAcct: acct, moveAmt: amt ? String(amt) : '', pin: '', topSrc: null }); }; };
     var openAcct = function (k) { return function () { set({ overlay: 'acct', prev: ov, acctKey: k, acctMsg: '', acctTab: 'activity' }); }; };
     var openGroups = function () { set({ overlay: 'groups', prev: ov }); };
     var openBoard = function (gid) { return function () { set({ overlay: 'board', prev: ov === 'board' ? s.prev : ov, groupId: gid }); }; };
@@ -3972,7 +3975,7 @@ class Component extends DCLogic {
 
     // ---- move (top up / withdraw)
     var mk = s.moveKind, ma = s.moveAcct;
-    var moveFrom = mk === 'topup' ? (ma === 'current' ? MOMO : acctParty('current')) : acctParty(ma);
+    var moveFrom = mk === 'topup' ? (ma === 'current' ? (TOP_SRC[s.topSrc] || MOMO) : acctParty('current')) : acctParty(ma);
     var moveTo = mk === 'topup' ? acctParty(ma) : (ma === 'current' ? MOMO : acctParty('current'));
     if (ma === 'group') {
       var gp = { name: curGroup.name, line: curGroup.cadence, mono: curGroup.mono, bg: curGroup.bg, fg: curGroup.fg, inst: 'Mulla', number: fmtAcct(curGroup.number), logo: '', noLogo: true };
@@ -3987,7 +3990,7 @@ class Component extends DCLogic {
       moveTitle: mk === 'gwithdraw' ? 'Withdraw from group' : mk === 'grepay' ? 'Repay group loan' : mk === 'gborrow' ? 'Borrow from group' : mk === 'topup' ? 'Top up ' + (ma === 'group' ? curGroup.name : ACCTS[ma].name.toLowerCase()) : 'Withdraw',
       moveAmountText: mAmt > 0 ? mAmt.toLocaleString('en-US') : '',
       onMoveAmount: function (e) { set({ moveAmt: digitsOf(e.target.value) }); },
-      moveHint: mk === 'gwithdraw' ? (mOver ? 'You have ' + fmt(srcBal) + ' in this group' : 'Available in this group: ' + fmt(srcBal)) : mk === 'grepay' ? (mOver ? 'You owe ' + fmt(curGroup.debt || 0) + ' and can pay up to ' + fmt(srcBal) : 'You owe ' + fmt(curGroup.debt || 0)) : mk === 'gborrow' ? (mOver ? 'You can borrow up to ' + fmt(srcBal) : 'You can borrow up to ' + fmt(srcBal) + ' · repay within 3 months') : mOver ? 'That\'s more than you have in your ' + moveFrom.name.toLowerCase() : (srcBal === Infinity ? 'From your MTN MoMo wallet' : 'Available: ' + fmt(srcBal)),
+      moveHint: mk === 'gwithdraw' ? (mOver ? 'You have ' + fmt(srcBal) + ' in this group' : 'Available in this group: ' + fmt(srcBal)) : mk === 'grepay' ? (mOver ? 'You owe ' + fmt(curGroup.debt || 0) + ' and can pay up to ' + fmt(srcBal) : 'You owe ' + fmt(curGroup.debt || 0)) : mk === 'gborrow' ? (mOver ? 'You can borrow up to ' + fmt(srcBal) : 'You can borrow up to ' + fmt(srcBal) + ' · repay within 3 months') : mOver ? 'That\'s more than you have in your ' + moveFrom.name.toLowerCase() : (srcBal === Infinity ? 'From your ' + moveFrom.name : 'Available: ' + fmt(srcBal)),
       moveHintColor: mOver ? '#B42318' : '#586474', moveBorder: mOver ? '#B42318' : '#C9D2DE',
       moveBlocked: moveBlocked, moveOpacity: moveBlocked ? '0.45' : '1',
       moveContinue: function () { if (!moveBlocked) set({ overlay: 'confirm', confirmKind: 'move', pin: '' }); }
@@ -6341,6 +6344,22 @@ class Component extends DCLogic {
     (function () {
       V2.cards = (V2.cards || []).map(function (c) { return c.isCurrent ? Object.assign({}, c, { hasTop: true, topUp: openMove('topup', 'current') }) : c; });
       V2.agCards = (V2.agCards || []).map(function (c) { return Object.assign({}, c, { hasTop: true, topUp: V2.agFloatTop }); });
+    })();
+
+    // ================= v34: top up current account: pick the source first, no "To" =================
+    if (ov === 'confirm' && s.confirmKind === 'move' && s.moveKind === 'topup' && s.moveAcct === 'current') {
+      var tsrc = TOP_SRC[s.topSrc] || MOMO, tAmt = parseInt(String(s.moveAmt || '').replace(/\D/g, ''), 10) || 0;
+      V2.confirmRows = rowsOf([['Amount', fmt(tAmt)], ['Fee', 'Free'], ['From', tsrc.name], [s.topSrc === 'bk' ? 'Account' : 'Number', tsrc.number]]);
+    }
+    (function () {
+      var isTop = ov === 'move' && s.moveKind === 'topup' && s.moveAcct === 'current';
+      V2.mvSrcOn = isTop; V2.mvAmtOn = !isTop || !!s.topSrc;
+      if (!isTop) { V2.mvSrcs = []; return; }
+      V2.moveFromTo = false;
+      V2.mvSrcs = ['momo', 'airtel', 'bk'].map(function (k) { var x = TOP_SRC[k], on = s.topSrc === k;
+        return { name: x.name, line: x.line, logo: x.logo, isSel: on, sel: on ? 'true' : 'false', border: on ? '2px solid #0B95DC' : '1px solid #E5E7EB', bg: on ? '#F3F8FD' : '#FFFFFF',
+          dot: on ? '0' : '2px solid #C9D2DE', dotBg: on ? '#0B95DC' : 'transparent', pick: function () { set({ topSrc: k }); } }; });
+      if (!s.topSrc) { V2.moveBlocked = true; V2.moveOpacity = '0.45'; V2.moveContinue = function () {}; }
     })();
     return Object.assign(R, V2);
   }
