@@ -6361,6 +6361,13 @@ class Component extends DCLogic {
           dot: on ? '0' : '2px solid #C9D2DE', dotBg: on ? '#0B95DC' : 'transparent', pick: function () { set({ topSrc: k }); } }; });
       if (!s.topSrc) { V2.moveBlocked = true; V2.moveOpacity = '0.45'; V2.moveContinue = function () {}; }
     })();
+
+    // ================= v35: Recent shows the top 5 =================
+    (function () {
+      var r = (V2.recentTxns || []).slice(0, 5);
+      V2.recentTxns = r.map(function (t, i) { return Object.assign({}, t, { divider: i === r.length - 1 ? '0' : (t.divider && t.divider !== '0' ? t.divider : '1px solid #EBF0F5') }); });
+      V2.agRecent = (V2.agRecent || []).slice(0, 5);
+    })();
     return Object.assign(R, V2);
   }
 }
