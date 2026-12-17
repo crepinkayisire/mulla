@@ -913,7 +913,7 @@ html,body{margin:0;height:100%;background:#0F2A44;-webkit-text-size-adjust:100%}
     <span style="flex: 1; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 22px;">{{moveTitle}}</span>
   </div>
   <div class="mulla-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
-    <sc-if value="{{mvSrcOn}}" hint-placeholder-val="{{ false }}"><div role="radiogroup" aria-label="Top up from" style="display: flex; flex-direction: column; gap: 8px;"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Top up from</span><sc-for list="{{mvSrcs}}" as="m" hint-placeholder-count="3"><button role="radio" aria-checked="{{m.sel}}" onClick="{{m.pick}}" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: {{m.border}}; background: {{m.bg}}; cursor: pointer; color: #0F1B2D; font-family: inherit;"><img src="{{m.logo}}" alt="" style="width: 42px; height: 42px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid #E5E7EB; box-sizing: border-box;"><span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><span style="font-weight: 600; font-size: 16px;">{{m.name}}</span><span style="font-size: 14px; color: #586474;">{{m.line}}</span></span><span style="width: 24px; height: 24px; border-radius: 12px; box-sizing: border-box; border: {{m.dot}}; background: {{m.dotBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><sc-if value="{{m.isSel}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"></path></svg></sc-if></span></button></sc-for></div></sc-if>
+    <sc-if value="{{mvSrcOn}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px;"><label for="top-from" style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">Top up from</label><div style="display: flex; align-items: center; gap: 10px; height: 60px; border-radius: 16px; border: 1.5px solid {{tpBorder}}; background: #FFFFFF; padding: 0 12px 0 14px; box-sizing: border-box;"><sc-if value="{{tpLogoOn}}"><img src="{{tpLogo}}" alt="{{tpInst}}" style="width: 34px; height: 34px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 1px solid #E5E7EB; box-sizing: border-box;"></sc-if><input id="top-from" type="tel" inputmode="numeric" autocomplete="off" value="{{tpNum}}" onInput="{{onTpNum}}" placeholder="Phone or bank account number" style="flex: 1; min-width: 0; height: 52px; border: 0; outline: none; background: transparent; font-size: 18px; font-weight: 600; color: #0F1B2D; font-family: inherit;"><sc-if value="{{tpClearOn}}"><button onClick="{{tpClear}}" aria-label="Clear number" style="width: 32px; height: 32px; border: 0; border-radius: 16px; background: #EEF2F7; color: #586474; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></sc-if></div><span style="font-size: 14px; color: {{tpHintColor}};">{{tpHint}}</span><sc-if value="{{tpBankOn}}"><span style="font-size: 14px; font-weight: 600; color: #0F1B2D; margin-top: 4px;">Which bank?</span><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;"><sc-for list="{{tpBanks}}" as="b" hint-placeholder-count="5"><button onClick="{{b.pick}}" aria-pressed="{{b.sel}}" style="position: relative; height: 76px; border-radius: 14px; border: {{b.border}}; background: {{b.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; color: #0F1B2D; font-family: inherit; padding: 0 4px;"><img src="{{b.logo}}" alt="" style="width: 30px; height: 30px; border-radius: 8px; object-fit: cover;"><span style="font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">{{b.name}}</span><sc-if value="{{b.isSel}}"><span style="position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; border-radius: 9px; background: #0B95DC; color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"></path></svg></span></sc-if></button></sc-for></div></sc-if><sc-if value="{{tpMineOn}}"><div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px;"><sc-for list="{{tpMine}}" as="q" hint-placeholder-count="2"><button onClick="{{q.pick}}" style="height: 36px; padding: 0 12px 0 6px; border-radius: 18px; border: 1px solid #E5E7EB; background: #FFFFFF; display: flex; align-items: center; gap: 6px; cursor: pointer; color: #0F1B2D; font-size: 14px; font-weight: 600; font-family: inherit;"><img src="{{q.logo}}" alt="" style="width: 24px; height: 24px; border-radius: 12px; object-fit: cover;">{{q.label}}</button></sc-for></div></sc-if></div></sc-if>
     <sc-if value="{{moveFromTo}}" hint-placeholder-val="{{ true }}">
     <div style="display: flex; flex-direction: column; gap: 8px;">
       <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #586474; display: block; padding-bottom: 8px; border-bottom: 1px solid #E8ECF1;">From</span>
@@ -3950,8 +3950,21 @@ class Component extends DCLogic {
       copyText(t, copiedMsg, key);
     };
     var MOMO = { name: 'MTN MoMo wallet', line: MY_EKASH + ' · MTN MoMo', mono: 'MoMo', bg: '#FDF0C2', fg: '#5C4300', inst: 'MTN MoMo', number: MY_EKASH, logo: 'logos/momo_icon.webp', noLogo: false };
-    var TOP_SRC = { momo: MOMO, airtel: { name: 'Airtel Money wallet', line: '073 991 2480 · Airtel Money', mono: 'AM', bg: '#FBE3E3', fg: '#7A1616', inst: 'Airtel Money', number: '073 991 2480', logo: 'logos/airtel_icon.webp', noLogo: false },
-      bk: { name: 'Bank of Kigali', line: 'Account •••• 4821 · Bank transfer', mono: 'BK', bg: '#DCEBFB', fg: '#0F3F66', inst: 'Bank of Kigali', number: '•••• 4821', logo: 'logos/bk.webp', noLogo: false } };
+    // top-up source from a typed number: phone -> MTN/Airtel, otherwise a bank account
+    var topSrcOf = function () {
+      var d = String(s.topNum || '').replace(/\D/g, ''); if (/^2507/.test(d)) d = '0' + d.slice(3);
+      if (/^07/.test(d) || d.length < 8) {
+        if (!/^07\d{8}$/.test(d)) return { ok: false, phone: true, d: d };
+        var net = /^07[89]/.test(d) ? 'momo' : /^07[23]/.test(d) ? 'airtel' : null;
+        if (!net) return { ok: false, phone: true, d: d, bad: 'This isn\'t an MTN or Airtel number' };
+        var I = INST[net], num = agPhone(d);
+        return { ok: true, phone: true, d: d, key: net, name: I.name, line: num + ' · ' + I.name, inst: I.name, number: num, logo: I.logo, mono: I.mono, bg: I.bg, fg: I.fg, noLogo: false };
+      }
+      if (d.length > 16) return { ok: false, d: d, bad: 'That number is too long' };
+      var B = INST[s.topBank]; if (!B || B.kind !== 'Bank account') return { ok: false, bank: true, d: d };
+      var acc = d.replace(/(\d{4})(?=\d)/g, '$1 ');
+      return { ok: true, bank: true, d: d, key: s.topBank, name: B.name, line: acc + ' · ' + B.name, inst: B.name, number: acc, logo: B.logo, mono: B.mono, bg: B.bg, fg: B.fg, noLogo: false };
+    };
     var acctParty = function (k) { var a = ACCTS[k]; return { name: a.name, line: fmtAcct(a.number) + ' · Mulla', mono: a.mono, bg: '#DCEBFB', fg: '#0F3F66', inst: 'Mulla', number: fmtAcct(a.number), logo: 'logos/mulla.webp', noLogo: false }; };
     var owed = loan ? loan.total - loan.paid : 0;
     var gState = s.groupsState || {};
@@ -3965,7 +3978,7 @@ class Component extends DCLogic {
     var groupTotal = GLIST.reduce(function (a, g) { return a + g.saved; }, 0);
 
     // ---- navigation helpers
-    var openMove = function (kind, acct, amt) { return function () { set({ overlay: 'move', prev: ov, moveKind: kind, moveAcct: acct, moveAmt: amt ? String(amt) : '', pin: '', topSrc: null }); }; };
+    var openMove = function (kind, acct, amt) { return function () { set({ overlay: 'move', prev: ov, moveKind: kind, moveAcct: acct, moveAmt: amt ? String(amt) : '', pin: '', topNum: '', topBank: null }); }; };
     var openAcct = function (k) { return function () { set({ overlay: 'acct', prev: ov, acctKey: k, acctMsg: '', acctTab: 'activity' }); }; };
     var openGroups = function () { set({ overlay: 'groups', prev: ov }); };
     var openBoard = function (gid) { return function () { set({ overlay: 'board', prev: ov === 'board' ? s.prev : ov, groupId: gid }); }; };
@@ -3975,7 +3988,7 @@ class Component extends DCLogic {
 
     // ---- move (top up / withdraw)
     var mk = s.moveKind, ma = s.moveAcct;
-    var moveFrom = mk === 'topup' ? (ma === 'current' ? (TOP_SRC[s.topSrc] || MOMO) : acctParty('current')) : acctParty(ma);
+    var moveFrom = mk === 'topup' ? (ma === 'current' ? (topSrcOf().ok ? topSrcOf() : MOMO) : acctParty('current')) : acctParty(ma);
     var moveTo = mk === 'topup' ? acctParty(ma) : (ma === 'current' ? MOMO : acctParty('current'));
     if (ma === 'group') {
       var gp = { name: curGroup.name, line: curGroup.cadence, mono: curGroup.mono, bg: curGroup.bg, fg: curGroup.fg, inst: 'Mulla', number: fmtAcct(curGroup.number), logo: '', noLogo: true };
@@ -3990,7 +4003,7 @@ class Component extends DCLogic {
       moveTitle: mk === 'gwithdraw' ? 'Withdraw from group' : mk === 'grepay' ? 'Repay group loan' : mk === 'gborrow' ? 'Borrow from group' : mk === 'topup' ? 'Top up ' + (ma === 'group' ? curGroup.name : ACCTS[ma].name.toLowerCase()) : 'Withdraw',
       moveAmountText: mAmt > 0 ? mAmt.toLocaleString('en-US') : '',
       onMoveAmount: function (e) { set({ moveAmt: digitsOf(e.target.value) }); },
-      moveHint: mk === 'gwithdraw' ? (mOver ? 'You have ' + fmt(srcBal) + ' in this group' : 'Available in this group: ' + fmt(srcBal)) : mk === 'grepay' ? (mOver ? 'You owe ' + fmt(curGroup.debt || 0) + ' and can pay up to ' + fmt(srcBal) : 'You owe ' + fmt(curGroup.debt || 0)) : mk === 'gborrow' ? (mOver ? 'You can borrow up to ' + fmt(srcBal) : 'You can borrow up to ' + fmt(srcBal) + ' · repay within 3 months') : mOver ? 'That\'s more than you have in your ' + moveFrom.name.toLowerCase() : (srcBal === Infinity ? 'From your ' + moveFrom.name : 'Available: ' + fmt(srcBal)),
+      moveHint: mk === 'gwithdraw' ? (mOver ? 'You have ' + fmt(srcBal) + ' in this group' : 'Available in this group: ' + fmt(srcBal)) : mk === 'grepay' ? (mOver ? 'You owe ' + fmt(curGroup.debt || 0) + ' and can pay up to ' + fmt(srcBal) : 'You owe ' + fmt(curGroup.debt || 0)) : mk === 'gborrow' ? (mOver ? 'You can borrow up to ' + fmt(srcBal) : 'You can borrow up to ' + fmt(srcBal) + ' · repay within 3 months') : mOver ? 'That\'s more than you have in your ' + moveFrom.name.toLowerCase() : (srcBal === Infinity ? 'From ' + moveFrom.line : 'Available: ' + fmt(srcBal)),
       moveHintColor: mOver ? '#B42318' : '#586474', moveBorder: mOver ? '#B42318' : '#C9D2DE',
       moveBlocked: moveBlocked, moveOpacity: moveBlocked ? '0.45' : '1',
       moveContinue: function () { if (!moveBlocked) set({ overlay: 'confirm', confirmKind: 'move', pin: '' }); }
@@ -6346,20 +6359,31 @@ class Component extends DCLogic {
       V2.agCards = (V2.agCards || []).map(function (c) { return Object.assign({}, c, { hasTop: true, topUp: V2.agFloatTop }); });
     })();
 
-    // ================= v34: top up current account: pick the source first, no "To" =================
+    // ================= v34: top up current account: type the source number =================
     if (ov === 'confirm' && s.confirmKind === 'move' && s.moveKind === 'topup' && s.moveAcct === 'current') {
-      var tsrc = TOP_SRC[s.topSrc] || MOMO, tAmt = parseInt(String(s.moveAmt || '').replace(/\D/g, ''), 10) || 0;
-      V2.confirmRows = rowsOf([['Amount', fmt(tAmt)], ['Fee', 'Free'], ['From', tsrc.name], [s.topSrc === 'bk' ? 'Account' : 'Number', tsrc.number]]);
+      var tsrc = topSrcOf(), tAmt = parseInt(String(s.moveAmt || '').replace(/\D/g, ''), 10) || 0;
+      if (tsrc.ok) V2.confirmRows = rowsOf([['Amount', fmt(tAmt)], ['Fee', 'Free'], ['From', tsrc.name], [tsrc.bank ? 'Account' : 'Number', tsrc.number]]);
     }
     (function () {
       var isTop = ov === 'move' && s.moveKind === 'topup' && s.moveAcct === 'current';
-      V2.mvSrcOn = isTop; V2.mvAmtOn = !isTop || !!s.topSrc;
-      if (!isTop) { V2.mvSrcs = []; return; }
+      V2.mvSrcOn = isTop; V2.mvAmtOn = true; V2.tpBanks = []; V2.tpMine = [];
+      if (!isTop) return;
       V2.moveFromTo = false;
-      V2.mvSrcs = ['momo', 'airtel', 'bk'].map(function (k) { var x = TOP_SRC[k], on = s.topSrc === k;
-        return { name: x.name, line: x.line, logo: x.logo, isSel: on, sel: on ? 'true' : 'false', border: on ? '2px solid #0B95DC' : '1px solid #E5E7EB', bg: on ? '#F3F8FD' : '#FFFFFF',
-          dot: on ? '0' : '2px solid #C9D2DE', dotBg: on ? '#0B95DC' : 'transparent', pick: function () { set({ topSrc: k }); } }; });
-      if (!s.topSrc) { V2.moveBlocked = true; V2.moveOpacity = '0.45'; V2.moveContinue = function () {}; }
+      var src = topSrcOf(), d = src.d || '';
+      V2.mvAmtOn = !!src.ok;
+      V2.tpNum = s.topNum || '';
+      V2.onTpNum = function (e) { set({ topNum: e.target.value.replace(/[^\d +]/g, '').slice(0, 20) }); };
+      V2.tpClearOn = !!d; V2.tpClear = function () { set({ topNum: '', topBank: null }); };
+      V2.tpLogoOn = !!src.ok; V2.tpLogo = src.logo || ''; V2.tpInst = src.inst || '';
+      V2.tpBorder = src.bad ? '#B42318' : src.ok ? '#0B95DC' : '#C9D2DE';
+      V2.tpHint = src.bad ? src.bad : src.ok ? (src.phone ? src.name + ' number' : src.name + ' account') : src.bank ? 'Bank account number · choose the bank below' : d ? 'Keep typing: phone numbers have 10 digits' : 'Enter an MTN or Airtel number, or a bank account number';
+      V2.tpHintColor = src.bad ? '#B42318' : src.ok ? '#0F4C81' : '#586474';
+      V2.tpBankOn = !!src.bank;
+      V2.tpBanks = ['bk', 'equity', 'im', 'bpr', 'eco'].map(function (k) { var B = INST[k], on = s.topBank === k;
+        return { name: B.name.replace(/ Bank$|^Bank of /, '') || B.name, logo: B.logo, isSel: on, sel: on ? 'true' : 'false', border: on ? '2px solid #0B95DC' : '1px solid #E5E7EB', bg: on ? '#F3F8FD' : '#FFFFFF', pick: function () { set({ topBank: k }); } }; });
+      V2.tpMineOn = !d;
+      V2.tpMine = [{ label: 'My MTN MoMo', logo: INST.momo.logo, pick: function () { set({ topNum: MY_EKASH.replace(/\s/g, '') }); } }];
+      if (!src.ok) { V2.moveBlocked = true; V2.moveOpacity = '0.45'; V2.moveContinue = function () {}; }
     })();
 
     // ================= v35: Recent shows the top 5 =================
