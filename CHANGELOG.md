@@ -1,5 +1,9 @@
 # Changelog
 
+## Excellent credit score is green
+
+- The Excellent band is now green everywhere: the arc's last segment and marker, the score label, the tier card's dot and ticks, and "Excellent" factor ratings.
+
 ## What each credit score gets you
 
 - The Credit score page has a new "What each score gets you" section, right under the arc. It shows the four bands:
