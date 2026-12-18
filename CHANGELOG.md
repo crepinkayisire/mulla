@@ -1,5 +1,11 @@
 # Changelog
 
+## Same-size cards, Mulla icon in the header, initials back on Your accounts
+
+- The Home card, Savings card and Loans card are now all the same size as the Loans card. Top up, Set a target and the credit score button sit in the bottom-left corner of each card.
+- The top of Home shows the Mulla icon next to the account name and username, instead of initials.
+- Your accounts (and the Switch menu in My account) shows initials again instead of the person and store icons. If you picked an emoji avatar, your own account shows it.
+
 ## Account name and username replace the Mulla logo on Home
 
 - The top of Home now shows your avatar (initials or emoji), the account name with the blue verified badge, and the @username, instead of the Mulla logo.
