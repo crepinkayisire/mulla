@@ -1,0 +1,190 @@
+# Changelog
+
+## Lending, KYC, send and safety (personal profile)
+
+Scope: Aline Ingabire's personal account. Business and Agent were not changed beyond checking that they still load and switch.
+
+All business numbers now live in one object, `LENDING_RULES`, defined just above `INIT` in `index.html`. Each value is marked `// PLACEHOLDER – confirm with Compliance`. The loan maths (schedule, effective annual rate, late fees, early settlement, payment split, reminders) are small functions next to it: `lnSchedule`, `lnStatus`, `lnAllocate`, `lnMake`, `lnReminders` and `feeFor`.
+
+### Demo scenarios
+- To open the panel, long-press the Mulla logo on Home or go to `#demo`.
+- Scenarios:
+  - Loans: new user, active loan, overdue (in grace), late (after grace), defaulted, loan declined, loan under review, partly approved.
+  - KYC: KYC expired, KYC expiring soon, KYC valid.
+  - Money and network: low balance, offline, slow network (time-outs), MoMo payment fails, pending and failed payments.
+  - Session timeout.
+  - Reset everything.
+- While a loan is under review, the panel also offers **Approve** or **Decline**. A review also decides itself after 20 seconds and sends a notification.
+- Codes: any 6 digits work. `000000` gives the wrong-code state and `111111` gives the expired-code state.
+
+### 1. Credit decision and limits
+- Loans home shows "You can borrow up to RWF X" from the user's own limit (`s.limit`). It respects the hide-balance toggle.
+- The amount is checked against the lowest of three caps: the product maximum, the user's limit, and the eligibility cap (salary). The error names the cap that applies: limit, product, salary, or minimum.
+- A "How is my limit worked out?" sheet is available from Borrow and from Loans home.
+- The notification "Loan repayment reminder" is now **"Your borrowing limit"**. It reads the same limit value.
+- Repayment reminders appear only when something is due: 3 days before, on the due day, overdue, late, or defaulted.
+- After the code, there is a decision step:
+  - **Approved**: the existing success screen.
+  - **Under review**: Borrow is disabled with a reason, and a notification arrives when it's decided.
+  - **Declined**: shows the reason category, next steps, a retry date and a smaller-amount offer, with no blame.
+  - **Partly approved**: "We can lend RWF X", with Accept or Go back.
+
+### 2. Product eligibility
+- Working Capital is locked on a personal account and shows "Available on a business account", with **Switch account** and **Add a business** links.
+- Youth & Women: available if the user is aged 18–35 or female, read from Personal details.
+- Salary Advance:
+  - needs a salary paid in within the last 45 days;
+  - is capped at 50% of the last salary (RWF 180,000 gives RWF 90,000);
+  - is due on the next payday.
+- Overdraft says which account it covers (current account 4410 2286).
+- Locked products are greyed out with a reason for that product. None are hidden.
+
+### 3. KYC
+- There are three states: valid, expiring soon (within 30 days) and expired.
+- What each state allows comes from `LENDING_RULES.kyc.restrictions`. With an expired ID you can receive money and repay, but you can't borrow, and sends are capped.
+- An inline banner with **Renew KYC** opens the KYC flow and brings the user back to where they were.
+- The KYC screen shows, in order: status, expiry, what you can do, then the choice of document.
+- Home shows a banner when the ID is expired or expires within 30 days.
+- Aline's default is now a valid ID (expiry 14 Mar 2031). Use the demo panel for the other states.
+
+### 4. Cost disclosure and terms
+- Review shows:
+  - flat monthly rate;
+  - total interest;
+  - fees (shown even when zero);
+  - total to repay;
+  - effective annual rate (monthly IRR × 12);
+  - payments, with the last one adjusted for rounding (for example 5 × 36,333 + 1 × 36,335).
+- **See full schedule** opens a table with date, amount, principal, interest and balance after.
+- The lender is "Mulla Financial Services Ltd" everywhere.
+- The terms state the late fee (1% a week), its cap (10%) and the grace period (3 days).
+- Proof of use for loans of RWF 200,000 or more:
+  - a note on the review screen;
+  - an **Upload proof of use** task on the active loan (mocked).
+- **Download agreement** opens a printable HTML page.
+- The terms, code consent and key errors come from the `LOAN_STR` English and Kinyarwanda tables. Every Kinyarwanda string has a `TODO: professional translation` marker.
+
+### 5. Code confirmation (OTP)
+- **Send again** becomes available after a 30-second countdown.
+- A wrong code shows how many tries are left. After 3 wrong codes, the code step locks for 15 minutes and shows a link to call 4040.
+- The expired-code state has a **Send a new code** button.
+- An **I no longer have this number** sheet points to a Mulla agent or a call to 4040.
+- On review, you choose where the loan is paid: current account (default) or savings account.
+
+### 6. Active loan and repayment
+- Loans home shows:
+  - outstanding balance and how much is repaid;
+  - the next payment date and amount;
+  - links to **View schedule**, **Loan details** and **Download agreement**.
+- Borrow is disabled with a visible reason (`maxActiveLoans`).
+- Early settlement is the principal left, plus interest for the months that have started, plus fees. The screen shows "You save RWF X".
+- The minimum repayment is RWF 500, or the balance if it's lower.
+- Before you confirm, a breakdown shows where the payment goes: late fees, then interest, then principal.
+- Ways to pay:
+  - **Mulla current and savings accounts** (current is the default);
+  - **MTN MoMo** and **Airtel Money**, with a push prompt (pending, then received, failed or still waiting);
+  - **Pay at an agent**, with the loan account number and a reference.
+- Repaying from savings shows the savings balance and warns if the payment takes you below your savings goal.
+- Auto-repay settings:
+  - source and how often;
+  - day of the month;
+  - on or off;
+  - an explanation of retries.
+
+### 7. Late and default
+- Reminders arrive 3 days before the due date and on the due day.
+- **Overdue, within the grace period**: an amber banner on Home and Loans.
+- **After the grace period**: a Late payment screen with:
+  - the late fee, itemised;
+  - days overdue;
+  - the effect on your limit;
+  - **Pay now** and **Talk to us**.
+- **Ask for a new payment plan** goes through three steps: reason, plan (+1 to +3 months), then a request pending review.
+- **Defaulted**: a collections screen that is firm but kind. It shows:
+  - the amount to settle;
+  - that the loan is reported to the CRB;
+  - three ways to resolve it.
+
+### 8. Send money
+- When a typed number isn't on Mulla:
+  - the network is detected from the prefix (078/079 MTN, 072/073 Airtel);
+  - the user can **Send to MTN MoMo or Airtel Money**, with the fee shown, or **Invite to Mulla**;
+  - the "tap Next" text is removed.
+- **Not enough money** offers three actions: **Top up**, **Move from Savings** and **Use overdraft**.
+- Fees come from `LENDING_RULES.sendFees` for each destination: Mulla free, MoMo/Airtel 1% (minimum RWF 100), bank RWF 500. The fee and total show on the form, the confirm screen and the receipt.
+- Per-payment and daily limits follow the KYC tier. When you're close to the daily limit, the remaining amount shows.
+- A warning appears if the same amount went to the same person within 24 hours.
+- Paying a request keeps its context: who asked, how much and what for. It adds **Decline** and **Remind me later**, and the amount field is labelled "Requested amount".
+
+### 9. Transactions, support and safety
+- Transaction details:
+  - **Report a problem** opens a form and creates a ticket with a reference and status;
+  - sends have a **Send again** option.
+- Pending and Failed payments explain what happens next. Failed payments have **Try again**.
+- Help and support adds:
+  - **I lost my phone** (freeze or unfreeze your account, confirmed with your PIN);
+  - **Report fraud**;
+  - **My tickets**.
+- Sign-in security:
+  - after 3 wrong PINs, sign-in locks for 5 minutes;
+  - a session-timeout screen appears after 5 minutes without activity;
+  - **Forgot PIN** checks your ID number and date of birth, then a code, then sets a new PIN.
+
+### 10. Savings and groups
+- The Savings page lists personal savings, Abaturanyi Savings and Umuryango Family Fund. Each group links to its existing group view.
+- It shows the interest ("No interest"), the withdrawal rules and an optional savings goal with progress. Set the goal with **Set a savings goal**.
+
+### 11. Global
+- **Offline**: a banner shows. Every money-moving entry point (send, pay, buy, top up, save, withdraw, borrow, repay) opens an explanation sheet instead. The browser's own offline/online events also switch this on and off.
+- **Slow network**: a send shows "Still waiting… we'll notify you" and a Pending transaction.
+- **New user**:
+  - "No transactions yet";
+  - "Make a few payments to unlock your first loan";
+  - no contacts, with a hint to type a number or an @alias.
+- Disabled buttons have a visible reason nearby: Borrow, Continue, and the Send limits.
+
+## Values that need a decision (all in `LENDING_RULES`)
+
+| Rule | Current value |
+| --- | --- |
+| Lender name / regulator | Mulla Financial Services Ltd / National Bank of Rwanda |
+| Support phone / email | 4040 / support@mulla.rw |
+| Default credit limit / new-user limit | RWF 150,000 / RWF 0 |
+| Minimum loan | RWF 5,000 |
+| Max active loans | 1 |
+| Loan fee | RWF 0 |
+| Grace period | 3 days |
+| Late fee | 1% of overdue amount per week, capped at 10% of the overdue payment |
+| Limit cut while late | 50% |
+| Default (collections) after | 90 days overdue |
+| Reminder | 3 days before due |
+| Proof of use | Loans of RWF 200,000 or more, within 30 days |
+| Minimum repayment | RWF 500 |
+| Early settlement method | Pro-rata: interest only for months started |
+| Review time / retry after decline | "within 2 working hours" / 30 days |
+| Auto-repay retries | 2 retries, every 24 hours, partial collection allowed |
+| Working Capital | max RWF 500,000, 2.5%/month, 3/6/12 months, business accounts only |
+| Youth & Women | max RWF 300,000, 1.5%/month, 3/6 months, female or aged 18–35 |
+| Overdraft | max RWF 150,000, 3%/month, 30 days, covers current account |
+| Salary Advance | 50% of last salary, 2.5%/month, repaid next payday, salary seen in last 45 days |
+| KYC "expiring soon" window | 30 days |
+| KYC restrictions | expired: receive yes, repay yes, borrow no, send tier "limited" |
+| Send tiers | full: RWF 1,000,000 per payment, RWF 2,000,000 a day; limited: RWF 20,000 / RWF 20,000 |
+| "Close to limit" note | at 80% of the daily limit |
+| Send fees | Mulla free; MoMo/Airtel 1% (min RWF 100); bank RWF 500 flat |
+| Duplicate check window | 24 hours |
+| OTP | 6 digits, resend after 30 s, 3 attempts, 15 min lock, 5 min expiry |
+| PIN / session | 3 attempts, 5 min lock, 5 min idle timeout |
+| Savings | 0% interest; withdraw any time to current account, free |
+| MoMo approval wait | 12 seconds |
+| Restructure options | +1, +2 or +3 months |
+| Partial-approval offer / decline smaller offer | 60% / 50% of the amount asked for (in the decision code) |
+
+## Not finished, or mocked
+- **Kinyarwanda**: every string in `LOAN_STR.rw` needs a professional translation. Only the loan terms, code consent and key loan errors are translated. The rest of the app is still English when Kinyarwanda is chosen.
+- **Mocked steps**: proof-of-use upload, Add a business, invites, the ticket replies and the Forgot PIN reset. The sign-in PIN stays 12345.
+- **Decisions**: credit decisions come from the demo panel, not from a scoring model. The decline reason is a fixed example ("Recent income").
+- **Limit cut**: a late payment explains the 50% limit cut, but doesn't change the stored limit.
+- **Overdraft**: works like a short loan. It is not an automatic cover on the current account balance.
+- **Session timeout**: runs on a real 5-minute idle timer. Reloading the page resets it.
+- **Send limits**: the daily total counts today's sends in the activity list only.
