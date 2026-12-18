@@ -1,5 +1,10 @@
 # Changelog
 
+## Account number on the Home card
+
+- The Current account card shows "Ac No. 1234 5678" in the bottom right, in line with Top up, with a copy button (a tick shows once copied).
+- The number comes from the signed-in account, for both personal and business.
+
 ## Home card back to the Savings/Loans style
 
 - Reverted the single balance card: Home again shows the "Current account" card with the same layout as the Savings and Loans cards (title, balance, Top up bottom left).
