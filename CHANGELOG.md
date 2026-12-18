@@ -1,5 +1,30 @@
 # Changelog
 
+## Usernames, a new colour palette, avatars, verified badge and a new Invite friends page
+
+- **Create account** (Add account and the first account after sign-up):
+  - "Alias" is now **Username**. It fills in as you type the account name (Travel fund → `travel.fund`, Aline Ingabire → `aline.ingabire`), and you can still edit it.
+  - Under the field it says whether the username is available ("✓ @travel.fund is available") or taken (in red). You can't create the account with a taken username.
+  - Currencies are RWF, USD, EUR and GBP only.
+  - The explainer text is gone, the colour swatches are centred under the card, and the whole form fits on one screen without scrolling.
+- **New colours:** Blue, Indigo, Teal, Coral and Berry. Each account type gets the same colour in a different shade: lighter for personal, deeper for business.
+  - The same palette is in My account → Appearance → Home wallpaper. Picking one changes the current account's background and card straight away, and each account keeps its own colour. Your own photo is still an option.
+  - Business accounts with no colour chosen use the deep blue.
+- **Avatar:** your 2-letter initials show by default. My account → Avatar lets you pick an emoji avatar instead (15 options, with skin tone) or go back to initials. The avatar shows on the Home card next to the account name.
+- **Blue verified badge:** shows once your ID is verified and you've topped up at least RWF 5,000 in total. It appears next to your name on the Home card, in My account and in the account switcher.
+- **Switch account** (the switch sheet and the My account Switch dropdown): each row shows only the account name and username, with a person icon for personal accounts and a store icon for business and agent accounts.
+- **Cards:** Top up (Home), Set a target (Savings) and the credit score pill (Loans) now sit under the amount. The cards are a little taller.
+- **New user Home (Welcome to Mulla):** no Send / Buy / Save / Loans buttons, and the sheet stays put instead of scrolling.
+- **Gender:** Female or Male only, in sign-up and Personal details.
+- **Invite friends** (now just under Security in My account):
+  - You get **RWF 500 for each new friend whose ID is verified**. This replaces the RWF 1,000 top-up rule.
+  - The invite code and link each have a copy icon next to them.
+  - Share invite link is the main button. Invite by phone number is the second button under it.
+  - The only link under "Your invite" is "See what your friend sees".
+  - "How it works" has three illustrated steps.
+  - An invited friend's welcome says "Verify your ID to activate your account". In the prototype a new person's ID check finishes about 12 seconds after sign-up. Then they get "Your account is active" and the inviter gets +RWF 500 and "You earned RWF 500".
+- **No more simulated notifications:** no automatic payment request for new users, no push banners, and no "Simulate a notification" menu in the demo panel. The short notification titles and the new-user notifications stay.
+
 ## Create account: type toggle on top, colours under the card, lighter business colours
 
 - The Personal / Business toggle is now the first thing on the form, above the card preview.
