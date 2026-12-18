@@ -1,5 +1,24 @@
 # Changelog
 
+## Mulla invites with a referral bonus; no keyboard until you tap a field
+
+- **Invite friends** (My account → Invite friends · "Earn RWF 1,000"):
+  - Shows how much you've earned, your invite code and link (e.g. `ALINE24`, mulla.rw/i/ALINE24), Copy link, Invite by phone number and Share invite link.
+  - "How it works" has three steps.
+  - "Your invites" lists each friend with their status: Invited, then Joined (waiting for a RWF 1,000 top-up), then Active (+ RWF 1,000 bonus paid). Tap a pending invite to send a reminder.
+- **The friend's side:** opening an invite link (`#invite=ALINE24`) shows "Aline Ingabire invited you to Mulla", the invite code, three perks, **Accept invite** and "I already have Mulla".
+  - Accepting starts sign-up with the code ("Aline Ingabire invited you with code ALINE24").
+  - The new account's welcome says "Top up RWF 1,000 or more to activate your account."
+- **Becoming active:** when the friend completes a top-up of RWF 1,000 or more:
+  - Their account becomes active, with a "Your account is active" notification.
+  - The inviter gets RWF 1,000 in their current account ("Referral bonus · Kevin Mugabo").
+  - The inviter also gets "You earned RWF 1,000" and, earlier, "Kevin Mugabo joined Mulla" notifications.
+- **Each person keeps their own money:** switching between people (Aline, a new sign-up, etc.) now keeps each one's balance, transactions, loan and notifications separate.
+- **Demo panel:** "A friend you invited tops up" (Claudine becomes active) and "Open an invite link".
+- The send flow's "Invite to Mulla" link now carries your invite code.
+- Values are placeholders in `LENDING_RULES.referral` (bonus RWF 1,000, minimum top-up RWF 1,000).
+- **No keyboard pop-up:** no field focuses itself anymore. The keyboard opens only when you tap an input, on amount, phone, code and form screens.
+
 ## Multiple accounts again; first account uses the create-account screen
 
 - **Accounts:** the one personal + one business limit is reverted. "+ Add account" opens the create-account form again, and you can add as many accounts as you like. Automatic repayments stay optional.
