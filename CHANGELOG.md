@@ -1,5 +1,17 @@
 # Changelog
 
+## Savings target, category search, list fonts, payment details
+
+- **Your accounts (switcher):** the tick next to the current account is gone. The highlighted border, alias and red badges stay.
+- **Savings card:** a "Target" button in the top-left opens the goal editor ("Set a target" when there is none). A progress bar sits under the amount, with "X% · RWF … to go" below it. The separate "Your goal" block further down the page was removed.
+- **Choose a category (Send and Request):** the field is now typeable. It filters categories by name and by keyword (typing "taxi" shows Transport). When nothing matches exactly, it offers `Add "…"` with a guessed emoji (school 🎓, rent 🏠, taxi 🚕, tax 🧾 and so on; 🏷️ if there's no match). Enter picks or adds; Escape closes.
+- **Analytics arc:** "Left over" / "More out than in" now reads "Balance".
+- **Lists:** titles are 16px/500 and amounts 14px/600 everywhere, matching Home → Recent. This covers the agent lists, the analytics category list, the loan history, menus and the account switcher.
+- **Payment details and shared receipt:**
+  - Own accounts show as owner name + last 4 digits (e.g. `Aline Ingabire •••• 2286`). Contacts get the last 4 digits of their number.
+  - The Type row is removed, and Date is renamed Timestamp.
+  - Status pill: "Transfer completed" (green), "Transfer failed" (red), "Pending authorization" (orange). It is the same on the shared receipt page and the receipt image.
+
 ## Lending, KYC, send and safety (personal profile)
 
 Scope: Aline Ingabire's personal account. Business and Agent were not changed beyond checking that they still load and switch.
