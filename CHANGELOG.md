@@ -1,5 +1,20 @@
 # Changelog
 
+## Credit score, loans info, farmer loan, USSD *505#, new-user contacts
+
+- **Welcome (new user):** the welcome now sits straight on the white sheet, with no card. The illustration no longer catches touches. This should fix the swipe-to-scroll problem on iPhone, which couldn't be reproduced here.
+- **New user's All contacts:** "My contacts" (phonebook) comes first, followed by 9 recently called numbers. Tapping a number starts a send to it.
+- **Automatic savings:** the Quarterly option is removed.
+- **USSD:** the short code is now `*505#` (`LENDING_RULES.ussdCode`). The "Sent by USSD" sheet has one primary button, e.g. "Dial *505*1*0739916604*5000#".
+- **Icons:** received money shows a blue plus. Anything loan-related (disbursement, repayment, group loan) shows the Loans icon.
+- **Loans ⓘ:** opens "How loans work". It lists each product with its amounts, terms and rate, plus costs, grace period, late fees and early repayment.
+- **How savings work:** Interest 10% p.a., Withdrawals Instant, Withdrawal fee Free, Target (editable) and Auto-savings (Active/Inactive, tap to change).
+- **Loan products:** each has an emoji. Overdraft is renamed Personal loan. There is a new 🌾 Farmer Loan, with placeholder terms: RWF 50,000–1,000,000, 3/6/12 months, 2% a month.
+- **Credit score:**
+  - A pill on the Loans card shows the score and band, e.g. "Credit score 809 · Excellent".
+  - Tapping it opens the details: score, a 300–850 bar, five factors and tips.
+  - It's worked out from the demo data by `creditScore()`, a placeholder model.
+
 ## Offline USSD, RWF 20 send fee, new icons, savings info, welcome card
 
 - **Proof of loan use removed:** no upload step or banners, and no mention of it in loan terms or loan details.
