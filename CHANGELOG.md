@@ -1,5 +1,9 @@
 # Changelog
 
+## Welcome screen on smaller phones
+
+- On smaller phones (like the iPhone SE), the Welcome to Mulla sheet can scroll just enough to reach Get started. On standard phones it still fits and doesn't scroll.
+
 ## Usernames, a new colour palette, avatars, verified badge and a new Invite friends page
 
 - **Create account** (Add account and the first account after sign-up):

@@ -8916,7 +8916,7 @@ class Component extends DCLogic {
       });
       // ---- new user home: no action buttons and a sheet that doesn't scroll
       var welcome = !!V2.homeWelcome && (s.tab || 'home') === 'home';
-      V2.homeActsOn = !welcome; V2.mainOvf = welcome ? 'hidden' : 'auto'; V2.homeSheetMin = welcome ? '0' : '100vh';
+      V2.homeActsOn = !welcome; V2.mainOvf = 'auto'; V2.homeSheetMin = welcome ? '0' : '100vh';
       // ---- no simulated push banners
       V2.pushOn = false;
       // ---- a new person's ID check finishes a few seconds after sign-up
