@@ -1,5 +1,17 @@
 # Changelog
 
+## What each credit score gets you
+
+- The Credit score page has a new "What each score gets you" section, right under the arc. It shows the four bands:
+  - Poor (300–579)
+  - Fair (580–669)
+  - Good (670–739)
+  - Excellent (740–850)
+- Each band lists what it unlocks: borrowing limit, products, interest discount and decision speed. Your band is highlighted with "You're here".
+- If you aren't at the top band, a note says how many points you need for the next one and what it unlocks.
+- Users without a score see the same list.
+- The values live in `LENDING_RULES.scoreTiers` and are placeholders for Risk to confirm.
+
 ## Idle timeout goes straight to the PIN screen
 
 - After the idle timeout, the app opens the "Hi, Aline · Enter your 5-digit PIN" screen directly. The "You've been signed out" page is no longer shown.
