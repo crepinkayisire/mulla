@@ -1,5 +1,9 @@
 # Changelog
 
+## Even spacing inside the account cards
+
+- On every account card, the space between the title and "Available balance" (or "Saved", "You can borrow up to", "Outstanding balance") now matches the space between the amount and the button below it.
+
 ## Back to the single account cards, now with titles
 
 - The stacked cards on Home are gone. Home is back to the single current-account card, and the savings and loans cards are back on their own pages.
