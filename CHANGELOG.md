@@ -1,5 +1,9 @@
 # Changelog
 
+## Home card back to the Savings/Loans style
+
+- Reverted the single balance card: Home again shows the "Current account" card with the same layout as the Savings and Loans cards (title, balance, Top up bottom left).
+
 ## Single balance card on Home
 
 - Home now shows one balance card for personal and business accounts; the Savings and Loans cards and the "Current account" title are gone.
