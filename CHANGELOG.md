@@ -1,5 +1,18 @@
 # Changelog
 
+## Home balance is now a wallet-style stack of account cards
+
+- The balance area on Home (personal and business accounts) is a stack of three overlapping cards, from back to front: **Savings account**, **Loans account**, **Current account**. The current account is in front by default.
+- All three cards are the same size, the same blue and the same shape. The cards behind show only their top 44px, with the account name on the left and the balance on the right. There are no gaps, no shrinking widths, no extra colours and no dots.
+- **Current account:** Available balance with the show/hide eye, and Top up.
+- **Savings account:** Total savings, with Add savings and Withdraw.
+- **Loans account:** Outstanding balance, with Repay and View loans.
+- Tap a card's visible strip to slide it to the front with a short spring animation (about 360ms). The card that was in front moves directly behind it. The stack always stays the same height.
+- If your phone is set to reduce motion, cards switch places without animating.
+- Amounts come from your real accounts: current balance, savings, and what you still owe on your loan. The business demo account uses sample amounts (RWF 1,250,000 saved, RWF 750,000 owed).
+- Mulla remembers which card you brought to the front for each account. Demo scenarios start again with the current account in front.
+- Unchanged: the header, Send / Buy / Save / Loans, Approvals and Recent. The agent account keeps its single float card.
+
 ## Same-size cards, Mulla icon in the header, initials back on Your accounts
 
 - The Home card, Savings card and Loans card are now all the same size as the Loans card. Top up, Set a target and the credit score button sit in the bottom-left corner of each card.
