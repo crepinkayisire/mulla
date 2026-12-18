@@ -1,5 +1,11 @@
 # Changelog
 
+## Back to the single account cards, now with titles
+
+- The stacked cards on Home are gone. Home is back to the single current-account card, and the savings and loans cards are back on their own pages.
+- Every card has a title at the top: **Current account** on Home, **Savings account** and **Loans account** on their pages, and **Float account** for agents. Group cards keep showing the group's name.
+- The cards stay the same size, with Top up, Set a target and the credit score button in the bottom-left corner. The loans card with an active loan has slightly tighter spacing so everything fits.
+
 ## Home balance is now a wallet-style stack of account cards
 
 - The balance area on Home (personal and business accounts) is a stack of three overlapping cards, from back to front: **Savings account**, **Loans account**, **Current account**. The current account is in front by default.
