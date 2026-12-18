@@ -1,5 +1,13 @@
 # Changelog
 
+## Multiple accounts again; first account uses the create-account screen
+
+- **Accounts:** the one personal + one business limit is reverted. "+ Add account" opens the create-account form again, and you can add as many accounts as you like. Automatic repayments stay optional.
+- **Sign-up:** after you confirm your PIN, the "You're all set" summary is skipped.
+  - You go straight to "Create your account", the same screen as Add account: live card preview, name, alias, currency dropdown, account type and colour.
+  - Name and alias are prefilled from your details (e.g. Kevin Mugabo, @kevin.mugabo).
+- **The new user's home:** it uses the colour, currency, name and alias you chose. It starts empty (RWF 0, balance shown) with the Welcome to Mulla screen and the new-user notifications.
+
 ## Optional auto-repayments, one personal and one business account per person
 
 - **Automatic repayments are optional again:**
