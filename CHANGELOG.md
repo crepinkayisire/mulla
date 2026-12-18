@@ -1,5 +1,22 @@
 # Changelog
 
+## New accounts, account switcher, notifications
+
+- **Add account:**
+  - Create account sits at the end of the form instead of floating.
+  - Currency is a dropdown (flag, code and name).
+  - New Colour picker: 5 pastel gradients for personal accounts (Sky, Lilac, Peach, Mint, Rose) and 5 dark ones for business (Midnight, Graphite, Plum, Forest, Ink blue). The preview card updates as you pick.
+- **The new account:** Home uses the chosen gradient and shows the chosen currency (e.g. "USD 0.00"), with the balance visible. Recent and All transactions show the Welcome to Mulla screen.
+- **My account:** a "Switch" dropdown in the title lists every account. Picking one switches to it and stays on My account.
+- **MoMo/Airtel PIN prompt:** the yellow MTN MoMo header band is removed.
+- **Analytics arc:** thinner (10 px) and wider, with more room and a larger font for the Balance figure.
+- **Notifications:**
+  - Titles are now just the action and the amount, with the details in the subtitle. For example, "Payment request for RWF 6,000" / "From Divine Uwase · Lunch on Friday", and "Spending report · November 2026".
+  - Loan reminders and decisions follow the same style ("Payment due: RWF …", "Loan of RWF … approved").
+  - New users and new accounts get their own notifications ("Welcome to Mulla", "Borrowing limit: RWF 0") instead of Aline's.
+  - **Simulated notifications:** a push banner slides in at the top. A new user gets "Payment request for RWF 25,000" a few seconds after landing. The demo panel has "Simulate a notification" (money received, which also credits the account; payment request; spending report). Tapping the banner opens Notifications.
+- The New user scenario now shows the balance (RWF 0). Scenarios clear simulated notifications.
+
 ## Excellent credit score is green
 
 - The Excellent band is now green everywhere: the arc's last segment and marker, the score label, the tier card's dot and ticks, and "Excellent" factor ratings.
