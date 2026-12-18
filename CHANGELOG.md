@@ -1,5 +1,24 @@
 # Changelog
 
+## Offline USSD, RWF 20 send fee, new icons, savings info, welcome card
+
+- **Proof of loan use removed:** no upload step or banners, and no mention of it in loan terms or loan details.
+- **Offline = USSD:** sending, paying, saving and repaying stay available when offline.
+  - Each payment is recorded as "Sent by USSD" (pending), and a sheet shows the USSD string, e.g. `*909*1*0739916604*5000#`, with "Open phone dialer".
+  - Home shows "Offline · using USSD" with "Check balance by USSD".
+  - The short code is `LENDING_RULES.ussdCode`, currently a placeholder `*909#`.
+- **Send fee:** a flat RWF 20 to send anywhere (Mulla, eKash, MoMo, Airtel, bank). It is shown on the form, confirm, receipt and payment details. Wording that said sends were free was updated.
+- **Not enough money:** the "Move from Savings" option is gone. Top up and Use overdraft remain.
+- **Loans and savings never hide amounts.** The eye only hides the current-account balance.
+- **Transaction icons:**
+  - sent: paper plane (red);
+  - received: landing paper plane (blue);
+  - purchases: shopping bag;
+  - savings: savings purse;
+  - loans: unchanged.
+- **Savings page:** the "Your savings" and "How it works" sections are removed. An ⓘ button in the top-right opens a "How savings work" page.
+- **Welcome card:** before the first transaction, Home shows the "Welcome to Mulla" card in place of Recent. "Get started" opens Top up. It replaces the earlier welcome banner and empty-state text.
+
 ## Savings target, category search, list fonts, payment details
 
 - **Your accounts (switcher):** the tick next to the current account is gone. The highlighted border, alias and red badges stay.
