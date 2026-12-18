@@ -1,5 +1,12 @@
 # Changelog
 
+## Account name and username replace the Mulla logo on Home
+
+- The top of Home now shows your avatar (initials or emoji), the account name with the blue verified badge, and the @username, instead of the Mulla logo.
+- Tap it to switch accounts. This works the same on personal, business and agent accounts.
+- The cards no longer show the name and username. They show only the balance, Top up and any red pending badge (top right), and are shorter as a result.
+- Long-press your name to open the demo panel. It used to be a long-press on the logo.
+
 ## Welcome screen on smaller phones
 
 - On smaller phones (like the iPhone SE), the Welcome to Mulla sheet can scroll just enough to reach Get started. On standard phones it still fits and doesn't scroll.
