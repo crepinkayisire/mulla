@@ -1,5 +1,12 @@
 # Changelog
 
+## Create account: type toggle on top, colours under the card, lighter business colours
+
+- The Personal / Business toggle is now the first thing on the form, above the card preview.
+- The colour swatches sit on the right, just below the card, as a compact row of 5. The "Colour" and "Account type" labels are gone.
+- Business colours are lighter and muted instead of near-black: Navy, Slate, Plum, Forest and Teal. White text stays readable.
+- This applies to both Add account and the first account after sign-up.
+
 ## Mulla invites with a referral bonus; no keyboard until you tap a field
 
 - **Invite friends** (My account → Invite friends · "Earn RWF 1,000"):
