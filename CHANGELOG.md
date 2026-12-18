@@ -1,5 +1,13 @@
 # Changelog
 
+## Single balance card on Home
+
+- Home now shows one balance card for personal and business accounts; the Savings and Loans cards and the "Current account" title are gone.
+- "Available balance" with the show/hide toggle sits top left, the balance is large underneath, and the white Mulla logo is top right.
+- Bottom row: "Ac No. 1234 5678" with a copy button (shows a tick once copied) on the left, "+ Top up" on the right.
+- The account number comes from the signed-in account (custom accounts use their own number).
+- The card keeps its 188px size and glass style. Everything else on Home is unchanged.
+
 ## Even spacing inside the account cards
 
 - On every account card, the space between the title and "Available balance" (or "Saved", "You can borrow up to", "Outstanding balance") now matches the space between the amount and the button below it.
