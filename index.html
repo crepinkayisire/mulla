@@ -6870,7 +6870,21 @@ class Component extends DCLogic {
       if (V2.kycCaps && V2.kycCaps[0]) V2.kycCaps[0] = Object.assign({}, V2.kycCaps[0], { name: kdoc === 'passport' ? 'Photo of your passport' : 'Photo of your ID', sub: V2.kycCaps[0].done ? 'Captured' : kdoc === 'passport' ? 'The page with your photo' : 'Front of the card' });
       if (V2.kycNeedsDocs) V2.kycAsk = kdoc === 'passport' ? 'Take a photo of the page with your photo, then a selfie so we can match it to you.' : 'Take a photo of the front of your national ID, then a selfie so we can match it to you.';
       if (V2.kycRows && s.kycDoc) V2.kycRows = V2.kycRows.map(function (r) { return r.label === 'Document' ? Object.assign({}, r, { value: kdoc === 'passport' ? 'Passport' : 'National ID (NIDA)' }) : r; });
+    // ---- every old entry point opens the new flows
+      self.__kvMap = function (p) {
+        if (!p || typeof p !== 'object') return p;
+        var r = null;
+        if (p.overlay === 'loan') r = p.loanMode === 'repay' && owed > 0 ? ['ln-repay-src', {}] : ['ln-product', {}];
+        else if (p.overlay === 'loanApply' || p.overlay === 'loanTerms' || p.overlay === 'loanPlan') r = ['ln-product', {}];
+        else if (p.overlay === 'move' && p.moveAcct === 'savings') r = p.moveKind === 'withdraw' ? ['sv-wd', { dest: 'current', amt: p.moveAmt || '', pin: '' }] : ['sv-save', { src: 'current', amt: p.moveAmt || '', pin: '' }];
+        else if (p.gScr === 'auto' && (p.apKey === 'savP' || p.apKey === 'loanP')) r = [p.apKey === 'savP' ? 'sv-auto' : 'ln-auto', autoInit(p.apKey)];
+        else if (p.overlay === 'requestVia') return p;
+        if (!r) return p;
+        return { kv: r[0], kvStack: [], kvd: r[1], kvSheet: null, kvShareMsg: '' };
+      };
+      if (!self.__kvPatched) { self.__kvPatched = true; var _ss = self.setState.bind(self); self.setState = function (p, cb) { if (self.__kvMap) p = self.__kvMap(p); return _ss(p, cb); }; }
     })();
+
     return Object.assign(R, V2);
   }
 }
