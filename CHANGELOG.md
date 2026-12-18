@@ -1,5 +1,15 @@
 # Changelog
 
+## Optional auto-repayments, one personal and one business account per person
+
+- **Automatic repayments are optional again:**
+  - After borrowing, Done goes to the loan page with no forced "Set up repayments" step.
+  - The "Set up now" banner is gone.
+  - Auto-repay can be turned on or off at any time from the Auto-repay button.
+- **Accounts per person:** each identity can have one personal account and one business account.
+  - "+ Add account" only offers the type you don't have yet.
+  - If you already have both (as Aline does), it opens "Open another account". This explains the rule and has a "Sign up with a new number" button that starts sign-up with a different phone number or email.
+
 ## New accounts, account switcher, notifications
 
 - **Add account:**

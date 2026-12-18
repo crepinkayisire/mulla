@@ -8012,7 +8012,7 @@ class Component extends DCLogic {
           V.go = function () { g0(); self.setState(function (p) { var ap = Object.assign({}, p.autoPay || {}); if (ap.loanP) ap.loanP = Object.assign({}, ap.loanP, { day: dy }); return { autoPay: ap }; }); };
         }
         // ---- automatic repayments are required while a loan is active
-        if (scr === 'ln-auto' && V && !V43 && (K.required || (owed > 0 && K.wasOn))) {
+        if (false) {
           if (K.required) { V.title = 'Set up repayments'; V.noBack = true; V.secs = [noteSec('Automatic repayments are required for every Mulla loan. Choose where we take your payments from and how often, so you never miss one.', 'info')].concat(V.secs); }
           else V.secs = V.secs.concat([noteSec('You can change how we collect your repayments, but you can\'t turn them off while you have a loan.', 'plain')]);
           V.cta2 = '';
@@ -8528,11 +8528,11 @@ class Component extends DCLogic {
       var AP = s.autoPay || {}, autoOn = !!(AP.loanP && AP.loanP.on), hasLoan = !!(s.loan && (owed || 0) > 0);
       var needAuto = function (inst) { var c = AP.loanP || {};
         return { kv: 'ln-auto', kvStack: [], kvd: { apk: 'loanP', src: c.src || 'current', freq: c.freq || 'monthly', mode: 'fixed', amt: inst ? String(inst) : (c.amt ? String(c.amt) : ''), pct: '', wasOn: false, required: true }, kvSheet: null }; };
-      if (pers && ov === 'done' && s.doneKind === 'loanBorrow' && !autoOn) {
+      if (false) {
         var inst = s.loan && (s.loan.installment || (s.loan.sched && s.loan.sched.base)) || 0;
         V2.finish = function () { set(Object.assign({ overlay: 'acct', acctKey: 'loan', afterDone: null, prev: null, amountStr: '', pin: '', receiptHidden: false, shareMsg: '', reqMode: false }, needAuto(inst))); };
       }
-      if (pers && hasLoan && !autoOn && V2.accHeroOn && (s.acctKey || '') === 'loan' && H43) {
+      if (false) {
         var bs = [H43.bannerSec('warn', 'Set up automatic repayments', 'Every loan needs automatic repayments, so you never miss a payment.', [{ label: 'Set up now', go: function () { set(needAuto(s.loan.installment || 0)); } }])];
         V2.accSecs = bs.concat(V2.accSecs || []); V2.accSecsOn = true;
       }
@@ -8616,6 +8616,29 @@ class Component extends DCLogic {
       V2.pushIn = !!(pn && pn.type === 'in'); V2.pushReq = !!(pn && pn.type === 'req'); V2.pushRep = !!(pn && pn.type === 'report');
       V2.pushOpen = function () { set({ pushN: null, overlay: 'notifs', prev: null, notifCat: 'all' }); };
       V2.pushClose = function () { set({ pushN: null }); };
+    })();
+    // ================= v52: one personal and one business account per person =================
+    (function () {
+      var H = H43, lid = s.loginId || 'aline', lu0 = LOGIN_ACCOUNTS.filter(function (a) { return a.id === lid; })[0] || {};
+      var customs = (s.customAccts || {})[lid] || [];
+      var owned = {}; (lu0.profiles || [{ id: 'personal' }]).forEach(function (p) { if (p.id === 'personal' || p.id === 'business') owned[p.id] = true; });
+      customs.forEach(function (c) { owned[c.type || 'personal'] = true; });
+      var missing = ['personal', 'business'].filter(function (t) { return !owned[t]; });
+      var signUp = V2.addLoginAccount || R.addLoginAccount;
+      V2.openNewAcct = function () {
+        if (!missing.length) { set({ overlay: null, kvSheet: 'acctLimit', kvSheetD: {} }); return; }
+        set({ overlay: null, gScr: 'newAcct', gStack: [null], naName: '', naAlias: '', naCur: 'RWF', naType: missing[0], naGrad: null, naCurOpen: false });
+      };
+      if (V2.gsNewAcct && missing.length) {
+        V2.naTypes = (V2.naTypes || []).filter(function (t) { return missing.indexOf(/Business/.test(t.label) ? 'business' : 'personal') >= 0; });
+        V2.naTypesN = String(V2.naTypes.length || 1);
+      }
+      if (s.kvSheet === 'acctLimit' && H) {
+        V2.kvSheetOn = true; V2.kvSheetTitle = 'Open another account'; V2.kvSheetOpts = []; V2.kvSheetHasSecs = true;
+        V2.kvSheetSecs = [H.parasSec('', ['Each person can have one personal account and one business account. You already have both.', 'To open another account, sign up with a different phone number or email.']),
+          H.sec('', { isBtn: true, label: 'Sign up with a new number', go: function () { set({ kvSheet: null, kvSheetD: null }); if (signUp) signUp(); } })];
+        V2.kvSheetClose = function () { set({ kvSheet: null, kvSheetD: null }); };
+      }
     })();
     return Object.assign(R, V2);
   }
