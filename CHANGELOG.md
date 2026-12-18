@@ -1,5 +1,10 @@
 # Changelog
 
+## Idle timeout goes straight to the PIN screen
+
+- After the idle timeout, the app opens the "Hi, Aline · Enter your 5-digit PIN" screen directly. The "You've been signed out" page is no longer shown.
+- The timeout now also applies while a flow screen is open. Forgot PIN is the exception.
+
 ## Request link, required auto-repayments, score arc, Mulla USSD sheet
 
 - **Welcome (new user):** the orbit lines around the Mulla icon are removed. The sparkles stay.

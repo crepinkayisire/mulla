@@ -8302,7 +8302,7 @@ class Component extends DCLogic {
         else if (id === 'pushFail') u.scnPush = 'fail';
         else if (id === 'txStates') { var ni = INIT.nextId; u.txns = [{ id: ni, kind: 'out', title: 'To Divine Uwase', at: n - 20 * 60000, amount: -15000, note: '', items: null, status: 'Pending', pendingWhy: 'Pending · we\'ll notify you' },
           { id: ni + 1, kind: 'out', title: 'To Eric Mugisha', at: n - 3 * 3600000, amount: -8000, note: '', items: null, status: 'Failed', failWhy: 'the receiving bank didn\'t respond' }].concat(INIT.txns); u.nextId = ni + 2; }
-        else if (id === 'timeout') Object.assign(u, { kv: 'ss-timeout' });
+        else if (id === 'timeout') Object.assign(u, { kv: null, kvStack: [], kvd: {}, overlay: null, kvSheet: null, stage: 'pin', loginPin: '', loginErr: '' });
         self.setState(u);
       };
       // ---- long-press the logo, or open #demo
@@ -8316,7 +8316,7 @@ class Component extends DCLogic {
         ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { document.addEventListener(ev, lpEnd, true); });
         self.__lastAct = Date.now();
         ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, function () { self.__lastAct = Date.now(); }, true); });
-        setInterval(function () { var c = self.S ? self.S() : {}; if (c.stage === 'app' && !c.kv && Date.now() - self.__lastAct > LENDING_RULES.security.sessionTimeoutMinutes * 60000) { self.__lastAct = Date.now(); self.setState({ kv: 'ss-timeout', kvStack: [], kvd: {}, overlay: null, kvSheet: null }); } }, 15000);
+        setInterval(function () { var c = self.S ? self.S() : {}; if (c.stage === 'app' && !/^fp-/.test(c.kv || '') && Date.now() - self.__lastAct > LENDING_RULES.security.sessionTimeoutMinutes * 60000) { self.__lastAct = Date.now(); self.setState({ kv: null, kvStack: [], kvd: {}, overlay: null, kvSheet: null, stage: 'pin', loginPin: '', loginErr: '' }); } }, 15000);
       }
     })();
     // ================= v44: savings target, category search, payment details =================
