@@ -1,5 +1,20 @@
 # Changelog
 
+## Request link, required auto-repayments, score arc, Mulla USSD sheet
+
+- **Welcome (new user):** the orbit lines around the Mulla icon are removed. The sparkles stay.
+- **Send and Request toggle:** the Send/Request tabs are removed.
+  - Send money has a blue "Request" link in the top-right of the header.
+  - Request money has a "Send" link in the same place.
+  - This applies to the recipient picker and both forms.
+- **Recently called (new user):** 5 of the 9 numbers now show a saved phonebook name (Mama, Patrick Habineza, Uncle Jean, Claire Uwimana, Landlord - Habimana). Their row shows the number and when they were called.
+- **Automatic repayments are required:**
+  - After a loan is paid out, Done opens "Set up repayments", pre-filled with the instalment amount. It has no skip and no turn-off.
+  - While a loan is active, automatic repayments can be changed but not turned off.
+  - If a borrower has a loan without automatic repayments, the Loans page shows a "Set up now" banner.
+- **Credit score:** the bar is now a semicircle arc in four colour bands (Poor, Fair, Good, Excellent) with a marker. The score and band sit inside the arc.
+- **Offline sheet:** the title is now "Use Mulla USSD". A short line explains that the payment goes through USSD because you're offline. Below it is the "Dial *505*…#" button.
+
 ## Credit score, loans info, farmer loan, USSD *505#, new-user contacts
 
 - **Welcome (new user):** the welcome now sits straight on the white sheet, with no card. The illustration no longer catches touches. This should fix the swipe-to-scroll problem on iPhone, which couldn't be reproduced here.
