@@ -1,5 +1,13 @@
 # Changelog
 
+## Pay multiple people
+
+- Send money: "+ Add notes" is replaced by "+ Add another recipient" (personal and business owners; not shown for Pay, Buy, Request or employee logins).
+- It opens a new "Pay multiple people" screen. The person you picked is already there with the amount you typed, and the contact picker opens for the next person.
+- Add people from your contacts or by typing a full phone number. Each person gets their own amount and can be removed.
+- Total includes the usual send fees. Continue needs at least two people, an amount for everyone and enough balance.
+- Check and confirm lists each person and amount, then the fee and total. After your PIN, the receipt shows the same breakdown and each payment appears separately in Recent.
+
 ## Account number removed from the Home card
 
 - Removed "Ac No." and its copy button from the Current account card; Top up stays bottom left.
