@@ -1,5 +1,14 @@
 # Changelog
 
+## New card layout
+
+- Home, Savings and Loans cards now follow the new mockup:
+  - top left: the account title (Current account, Savings account or Loans account), with the account number and currency under it (e.g. 4410 2286 · RWF);
+  - top right: the card's action button (Top up, Set a target or Score 809);
+  - bottom left: the balance label with the show/hide toggle, and the amount.
+- Numbers and currencies come from the signed-in account; business shows its own number.
+- Card size, glass style and everything else are unchanged.
+
 ## Pay multiple people
 
 - Send money: "+ Add notes" is replaced by "+ Add another recipient" (personal and business owners; not shown for Pay, Buy, Request or employee logins).
