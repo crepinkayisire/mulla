@@ -1,5 +1,9 @@
 # Changelog
 
+## Account number removed from the Home card
+
+- Removed "Ac No." and its copy button from the Current account card; Top up stays bottom left.
+
 ## Account number on the Home card
 
 - The Current account card shows "Ac No. 1234 5678" in the bottom right, in line with Top up, with a copy button (a tick shows once copied).
